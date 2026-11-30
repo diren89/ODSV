@@ -47,7 +47,7 @@ GROUPS = [
     ('Daten', ['table', 'chart', 'analysis', 'label3d']),
     ('Rückmeldung', ['callout', 'badge', 'toast', 'empty-loading', 'tooltip']),
     ('Formulare', ['form']),
-    ('Navigation', ['navigation', 'sheet', 'footer']),
+    ('Navigation', ['navigation', 'pager', 'sheet', 'footer']),
     ('Marke', ['signet']),
 ]
 BY_ID = {c['id']: c for c in COMPS}

@@ -25,15 +25,23 @@ icons = js('catalog/icons.json')['icons']
 signets = js('catalog/signets.json')['signets']
 layouts = js('catalog/pptx-layouts.json')['layouts']
 lint = rd('tools/lint-html.js')
-rules = sorted(set(re.findall(r"add\('(?:error|warn)',\s*'([a-z-]+)'", lint)))
+rules = sorted(set(re.findall(r"add\('(?:error|warn)',\s*'([a-z-]+)'", lint)) | set(re.findall(r"rule: '([a-z-]+)'", lint)))
 agents, spec, llms, api = rd('AGENTS.md'), rd('SPEC.md'), rd('llms.txt'), rd('catalog/js-api.md')
 
 # 1) Version
 for f, pat in [('README.md', r'^# .*v(\d+\.\d+\.\d+)'), ('AGENTS.md', r'ODSV (\d+\.\d+\.\d+) ist'), ('SPEC.md', r'^# .*v(\d+\.\d+\.\d+)'),
-               ('llms.txt', r'^# .*?(\d+\.\d+\.\d+)'), ('web/odsv.js', r"version: '(\d+\.\d+\.\d+)'")]:
+               ('llms.txt', r'^# .*?(\d+\.\d+\.\d+)'), ('web/odsv.js', r"version: '(\d+\.\d+\.\d+)'"),
+               ('web/odsv.css', r'/\* odsv:css v(\d+\.\d+\.\d+) \*/'), ('tokens/tokens.css', r'/\* odsv:tokens v(\d+\.\d+\.\d+) \*/'),
+               ('web/index.html', r'<dt>Version</dt><dd>(\d+\.\d+\.\d+)</dd>'), ('README.md', r'Aktuelle Version: \*\*(\d+\.\d+\.\d+)\*\*')]:
     m = re.search(pat, rd(f), re.M)
     if not m: err(f'{f}: Versionsangabe nicht gefunden')
     elif m.group(1) != version: err(f'{f}: Version {m.group(1)} ≠ tokens.json {version}')
+
+m1 = re.search(r'^\| \*\*(\d+\.\d+\.\d+)\*\* \| ([\d.]+) \|', rd('README.md'), re.M)
+m2 = re.search(r'^\*\*v(\d+\.\d+\.\d+) \(([\d.]+)\)\*\*', spec, re.M)
+if not (m1 and m2): err('README Releasenotes oder SPEC 14: oberster Eintrag nicht gefunden')
+elif (m1.group(1), m1.group(2)) != (m2.group(1), m2.group(2)) or m1.group(1) != version:
+    err(f'Releasenotes ({m1.group(1)}, {m1.group(2)}) ≠ SPEC 14 ({m2.group(1)}, {m2.group(2)}) oder ≠ tokens.json {version}')
 
 # 2) Zahlen
 facts = {'Komponenten': len(comps), 'Diagrammformen': len(charts), 'Icon-Namen': len(icons), 'Signets': len(signets), 'Folienlayouts': len(layouts), 'Regel-IDs': len(rules)}

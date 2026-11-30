@@ -62,7 +62,8 @@
 <div class="odsv-app">
   <aside class="odsv-sidebar" aria-label="Bereiche"><nav aria-label="Hauptnavigation"><ul class="odsv-sidebar__nav"><li><a class="odsv-sidebar__link" href="#" aria-current="page"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-chart"/></svg><span class="odsv-sidebar__text">Übersicht</span></a></li><li><a class="odsv-sidebar__link" href="#"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-wrench"/></svg><span class="odsv-sidebar__text">Vorgänge</span></a></li><li><a class="odsv-sidebar__link" href="#"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-user"/></svg><span class="odsv-sidebar__text">Kunden</span></a></li><li><a class="odsv-sidebar__link" href="#"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-calendar"/></svg><span class="odsv-sidebar__text">Termine</span></a></li><li><a class="odsv-sidebar__link" href="#"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-settings"/></svg><span class="odsv-sidebar__text">Einstellungen</span></a></li></ul></nav></aside>
   <main class="odsv-app__main" id="inhalt">
-    <div class="odsv-stack odsv-stack--6">
+    <div class="odsv-stack odsv-stack--8"><!-- Rhythmus (SPEC 5.2): zwischen Hauptblöcken space-8, im Block space-3, Kopf space-6 -->
+      <div class="odsv-stack odsv-stack--6">
       <header class="odsv-cluster odsv-cluster--between odsv-cluster--start">
         <div class="odsv-hgroup odsv-hgroup--compact">
           <p class="odsv-eyebrow">Registrierungen</p>
@@ -81,6 +82,7 @@
         <button type="button" class="odsv-pill" aria-pressed="false">Web</button>
         <button type="button" class="odsv-pill" aria-pressed="false">iOS</button>
         <button type="button" class="odsv-pill" aria-pressed="false">Android</button>
+      </div>
       </div>
 
       <section aria-label="Kennzahlen">
@@ -142,6 +144,16 @@
           </div>
           <p class="odsv-empty odsv-small" id="empty" hidden>Keine Vorgänge mit diesem Status. Anderen Reiter wählen.</p>
         </div>
+      </section>
+
+      <section class="odsv-stack odsv-stack--3" aria-labelledby="h-fragen">
+        <h2 class="odsv-h4" id="h-fragen">Offene Fragen</h2>
+        <p class="odsv-small odsv-muted">Beispieldaten – bis zur nächsten Abstimmung zu klären.</p>
+        <ol class="odsv-list odsv-list--numbered odsv-card">
+          <li>Gilt der Vorzeitraum oder das Vorjahr als Vergleich?</li>
+          <li>Wer gibt die Zielwerte für die Abschlussquote frei?</li>
+          <li>Werden offene Vorgänge nach 30 Tagen automatisch geschlossen?</li>
+        </ol>
       </section>
     </div>
   </main>

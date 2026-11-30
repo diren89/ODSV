@@ -1,4 +1,4 @@
-# ODSV – Design-System, Spezifikation v1.2.0
+# ODSV – Design-System, Spezifikation v1.3.0
 
 Stand 17.11.2026 · Quelle der Wahrheit für Werte: `tokens/tokens.json` · Diese Datei beschreibt Regeln, nicht Werte. Wo beides steht, gilt das Token.
 
@@ -233,6 +233,8 @@ Abstände folgen dem **4er-Raster** `space.*` (4 · 8 · 12 · 16 · 20 · 24 ·
 - **Dashboard-Karten nutzen `radius.card-sm` (20 px) und `layout.card-padding-compact` (16 px)**, nicht 28/24 – große Radien verschwenden bei kleinen Kacheln Fläche.
 - Übliche Spannen: KPI 3 Spalten (md: 6, mobil: 12) · Diagramm 6 oder 8 · Tabelle 12 · Filterzeile 12.
 - Reihenfolge von oben: Seitenkopf (Dreiklang, kompakt) → Filterzeile → KPI-Reihe → Diagramme → Tabelle. Eine Seite, eine Frage.
+- **Vertikaler Rhythmus:** zwischen den Hauptblöcken der Seite `space.8` (32 px, `.odsv-stack--8`), innerhalb eines Blocks `space.3` (12 px, `.odsv-stack--3`: Überschrift → Inhalt → Fußnote). Der Kopf (Navigation bzw. Pager + Headline-Gruppe, auf Dashboards mit Filterzeile) ist **ein** Block mit `space.6` (24 px) innen. Hauptblöcke sind: Kopf, KPI-Reihe, Banner-Callout, Diagramm-Raster, Tabelle, offene Fragen. 24 px zwischen Hauptblöcken wirkt auf Seiten mit vielen Blöcken gedrängt.
+- Detailseiten zu einem Eintrag: 7.5.
 - Dichte siehe 7.4.
 
 ### 5.3 Folie 16:9
@@ -354,6 +356,7 @@ Für alle Komponenten gilt, wenn nichts anderes steht:
 | Fehler | `status.danger.border` | Kreuz + „Falsch“/„Fehler“ | falsche Ausführung, Systemfehler |
 
 - **Anatomie:** Karte · Kopfzeile mit Icon 20 px (gefüllt in Statusfarbe) und Label (`text.label`, weiß) · Titel optional · Text 16–17 px in `text.body` · optional Liste mit Punkten in Statusfarbe. Fläche bleibt `surface.1`; `status.*.subtle` nur für kompakte Banner und Badges.
+- **Platz auf der Seite:** Callouts mit eigener Aussage stehen als **eigener Block zwischen Sektionen** (im Rhythmus von 5.2), nicht innerhalb eines Tabpanels und nicht unter einer Tabellen- oder Diagrammfußnote – dort wirken sie eingeklemmt und werden als Fußnote gelesen. Ein Hinweis, der nur eine Zahl einer Grafik erklärt („Anteile gerundet“), darf in der Diagrammkarte stehen.
 - **Warnung, Zusatzregeln:** steht **vor** dem Schritt, den sie betrifft; volle Textlänge; nie einklappbar, nie in Versalien, nie nur als Icon; höchstens drei Regeln je Karte, das Wichtigste zuerst.
 - **Barrierefreiheit:** Statuswort als Text. Statische Hinweise brauchen keine Rolle; nachträglich erscheinende Fehler `role="alert"`, Bestätigungen `role="status"`.
 
@@ -366,6 +369,7 @@ Für alle Komponenten gilt, wenn nichts anderes steht:
 ### 6.15 Navigation / Top-Bar
 
 - **Anatomie:** klebend, Höhe 72 px (ab `lg` 76 px), Fläche `surface.bar` mit `blur.bar` 20 px, `z.topbar` · Website: Kapitelleiste + Zeile (Kapitelname, Leistenlink) · Dashboard: Wortmarke links, Bereichs-Tabs mittig, Werkzeuge rechts (Suche, Zeitraum, Konto).
+- **Wortmarke:** höchstens ca. 24 Zeichen (`.odsv-brand__name` bricht nicht um). Seitentitel gehören in die Headline-Gruppe, nicht in die Top-Bar; lint-Regel `wortmarke`. Ausnahme: Trägt die Top-Bar eines Dashboards den Projekttitel, setzt `.odsv-brand--title` die Marke mehrzeilig (`flex: 1 1 auto`, `min-width: 0`), statt die Seite zu verbreitern. Auf Detailseiten verlinkt die Wortmarke zurück zur Übersicht.
 - **Varianten:** Seitenleiste (Dashboard ab `lg`): Einträge 44 px, Icon 22 px + Text 15 px; aktiv: `surface.2`, weißer Text, 3 px gelber Strich links; eingeklappt nur Icons mit Tooltip.
 - **Barrierefreiheit:** `header` + `nav` mit Namen; Sprunglink „Zum Inhalt“ als erstes Element (`z.skip`, gelbe Fläche). `aria-current="page"` am aktiven Eintrag. `scroll-padding-top` = Leistenhöhe + 12 px. Ohne `backdrop-filter` deckende Fläche.
 
@@ -395,7 +399,7 @@ Für alle Komponenten gilt, wenn nichts anderes steht:
 
 - **Anatomie:** Höhe 24 px (Chip-Größe 28 px), Radius Pille, Innenabstand 0/10 px, Text `text.chip` (11 px, Versalien, 0,12 em).
 - **Varianten:** neutral (`surface.overlay` + Rand `border.strong`, Text weiß) · Akzent (Fläche Gelb, Text Schwarz) · Status (Fläche `status.*.subtle`, Rand `status.*.border`, Text `status.*.text`, mit Punkt oder Icon) · gefüllt (Fläche `status.*.base`, Text `status.*.on`) · Zähler (rund, mind. 20 px).
-- **Regeln:** ein bis zwei Wörter. Badges sind nicht klickbar (klickbar = Chip mit 44 px).
+- **Regeln:** ein bis zwei Wörter, höchstens ca. 20 Zeichen; längere Status als Text, nicht als Badge. Badges sind nicht klickbar (klickbar = Chip mit 44 px). In einer KPI-Kachel bricht ein Badge um (`white-space: normal`), statt die Kachel und mobil die Seite zu verbreitern.
 - **Barrierefreiheit:** Statuswort immer als Text; Zähler bekommen Kontext („3 neue Meldungen“).
 
 ### 6.20 Label für 3D und Diagramme
@@ -434,7 +438,9 @@ Für alle Komponenten gilt, wenn nichts anderes steht:
 ### 6.25 Weitere Bausteine
 
 - **Listen-Karte:** Punkte 7 px in `accent.fill`, Zeilen durch Haarlinien getrennt. Nummerierte Liste: Ziffer 20 px/600 weiß in 32-px-Spalte.
-- **Fakten-Liste:** `dl` mit Label oben und Wert darunter, Haarlinie je Eintrag; ab `lg` zweispaltig.
+- **Offene Fragen / nächste Schritte:** immer eine eigene Sektion, nie Fließtext am Seitenende: `section` mit `h2.odsv-h4`, optional einleitendes `p.odsv-small`, darunter `ol.odsv-list.odsv-list--numbered.odsv-card`. Eine lose Liste ohne Fläche geht neben Karten optisch unter.
+- **Fakten-Liste:** `dl` mit Label oben und Wert darunter, Haarlinie je Eintrag; ab `lg` zweispaltig. Liste und Fakten bleiben oben bündig (`align-content: start`), auch wenn eine Rasterzelle die Karte auf die Höhe der Nachbarspalte streckt.
+- **Pager:** Navigationszeile einer Detailseite (7.5): `nav.odsv-pager` mit `aria-label`, drei leise Links `__prev` · `__up` (Übersicht) · `__next`, Pfeile als Text mit `aria-hidden`, `rel="prev|next"`; unten mit `.odsv-pager--bottom` (Haarlinie oben). Fehlt ein Nachbar, bleibt ein leeres `span` an seiner Stelle.
 - **Chips:** siehe 6.17. **Wortmarke:** `text.wordmark`, unten links auf der Signet-Karte und im Fuß.
 - **Fußbereich:** Haarlinie oben, 13 px in `text.muted`, Quellenliste mit weißen Links, nummerierte Anmerkungen.
 - **Toast** (neu): unten mittig, `surface.overlay`, Radius 14, 15 px, höchstens zwei Zeilen, verschwindet nach 5 s, `role="status"`; für Fehler stattdessen Callout an Ort und Stelle.
@@ -460,6 +466,7 @@ Für alle Komponenten gilt, wenn nichts anderes steht:
 | **KPI mit Ziel** | Wert · Zähl-Leiste oder Balken zum Ziel · „82 % von 1.200“ | Fortschritt auf ein Ziel |
 | **KPI mit Sparkline** | Wert · Linie 4:1, 2 px, ohne Achsen, letzter Punkt markiert | Verlauf ohne Details |
 | **KPI-Gruppe** | 2 × 2 mit Haarlinien in einer Karte, Wert 17 px/600 | Eckdaten, nicht messend |
+| **Status-KPI** | Label · Badge statt Wert (≤ ca. 20 Zeichen) · Notiz mit Begründung; mehr als ein Wort im Badge: unter `lg` volle Breite (`odsv-col-12`) | Status oder Empfehlung zu einem Eintrag, z. B. auf Detailseiten |
 
 Regeln: höchstens **6 KPIs** je Seite sichtbar · jede Zahl mit Einheit, Zeitraum und Bezug der Veränderung · Vergleich immer benannt („ggü. Vormonat“) · große Zahlen kürzen (1,2 Mio.), exakter Wert im Tooltip und in der Tabelle · fehlender Wert: Halbgeviertstrich „–“ mit Erklärung, nie „0“.
 
@@ -492,6 +499,21 @@ Regeln: höchstens **6 KPIs** je Seite sichtbar · jede Zahl mit Einheit, Zeitra
 | dicht | 32 px | 13 px | 12 px | 36/28 px | Tabellen mit vielen Zeilen, nur Zeigergerät |
 
 Die Dichte ist eine Einstellung der Seite (`data-density="comfortable|compact|dense"`), nicht einzelner Karten. Auf Touch-Geräten gilt immer „bequem“. Unter 13 px Text wird nie gegangen; Achsentext 12 px ist die einzige Ausnahme.
+
+
+### 7.5 Detailseiten
+
+Drill-down von einer Dashboard-Tabelle: eine Seite je Eintrag. Vorlage `templates/detail.html`. Reihenfolge, im Rhythmus von 5.2:
+
+1. **Top-Bar** wie im Dashboard; die Wortmarke verlinkt zurück zur Übersicht.
+2. **Kopf** (ein Block, `space.6` innen): Pager `← vorheriger · Übersicht · nächster →` (6.25), darunter Headline-Gruppe kompakt – Eyebrow = Objektart, `h1` = kurze Kennung (≤ 24 Zeichen), Zweitsatz = Langtitel.
+3. **KPI-Reihe** mit 4 Kacheln; Status- oder Empfehlungs-KPIs als Status-KPI (7.2).
+4. **Banner-Callout „Kurz gesagt“** mit 2–4 Sätzen als eigener Block (6.13).
+5. **Zwei Spalten ab `lg`:** links Eckdaten als `dl.odsv-facts.odsv-card` (5 Spalten) mit Quellenzeile, rechts Bild oder Vorschau (7 Spalten, höchstens 640 px breit). Mobil untereinander.
+6. **Offene Fragen** als eigene Sektion (6.25).
+7. **Pager unten** mit `.odsv-pager--bottom`.
+
+Regeln: dieselbe Reihenfolge auf allen Detailseiten eines Dashboards; fehlende Werte als „–“ mit Notiz (7.2).
 
 ---
 
@@ -1072,6 +1094,8 @@ Semantische Versionierung `MAJOR.MINOR.PATCH`, Stand in `tokens.json → $extens
 - Entfernte Tokens bleiben eine MINOR-Version lang als Alias mit `$deprecated` erhalten.
 - Jede Änderung besteht `check_tokens.py`, bevor sie veröffentlicht wird.
 - Produkte nennen die verwendete Version (Kommentar in der CSS-Datei, Notizfeld im Folienmaster).
+
+**v1.3.0 (30.11.2026)** – Dashboards mit Detailseiten. Neue Vorlage `templates/detail.html` und Komponente Pager (`odsv-pager`, `--bottom`, `__prev|__up|__next`) für Detailseiten (7.5). Vertikaler Rhythmus für Dashboards (5.2): Hauptblöcke `space.8`, im Block `space.3`, Kopf `space.6`; die Dashboard-Vorlage nutzt ihn und zeigt eine Sektion „Offene Fragen“. Muster „Offene Fragen“ als nummerierte Listen-Karte (6.25), Platzregel für Callouts (6.13), Status-KPI (7.2), Badge höchstens ca. 20 Zeichen (6.19), Wortmarke höchstens ca. 24 Zeichen mit Ausnahme `odsv-brand--title` (6.15). Korrekturen: `odsv-facts` und `odsv-list` bleiben in gestreckten Rasterzellen oben bündig; Badges in KPI-Kacheln brechen um statt mobil seitlich zu scrollen. Werkzeuge: Marker `/* odsv:tokens vX */` und `/* odsv:css vX */`, an denen `lint-html.js` auch eingebettete Fassungen erkennt; `tools/inline.js` erzeugt eine Einzeldatei; neue lint-Regel `wortmarke`; `tools/lint-test.js`. Keine Token-Änderung.
 
 **v1.2.0 (23.11.2026)** – Neues Themen-Signet Schwarm (`odsv-signet-swarm`, Gruppe Technik): vier Flugbahnen laufen spiralförmig auf den gelben Punkt zu (Multi-Agent, Koordination, Orchestrierung, Teamarbeit). Aus derselben Grammatik wie die übrigen Signets, Grammatik-Check bestanden. Betrifft Sprite, Katalog, Website und Folien-Signets (`pptx/signets/swarm-*.png`). Keine Token-Änderung.
 

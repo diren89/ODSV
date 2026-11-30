@@ -99,6 +99,7 @@ def build():
     reduced.append((name(('motion', 'duration', 'spin')), '3000ms'))
     reduced += [(name(('motion', 'distance', k)), '0px') for k in tok['motion']['distance']]
     css = [
+        '/* odsv:tokens v%s */' % ver,  # Marker: tools/lint-html.js erkennt daran auch eingebettete Fassungen (<style>)
         '/* ODSV Design-Tokens v%s – ERZEUGT aus tokens.json (tools/build_tokens.py). Nicht von Hand ändern. */' % ver,
         '/* :root = dunkles Theme (Standard) · [data-theme="light"] = helles Theme · @media print = hell + Druck */',
         block(':root, [data-theme="dark"]', [('color-scheme', 'dark')] + base),
