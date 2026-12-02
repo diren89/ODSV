@@ -20,6 +20,7 @@ Dieses Repository ist das ODSV-Design-System (Websites, Dashboards, Präsentatio
 | Signets | `tools/build_signets.py` |
 | Folien | `pptx/odsv_pptx.py`, `tokens/pptx.json` |
 | Website | `tools/build_site.py`, `tools/site/site.css`, `tools/site/site.js` |
+| Prüf- und Hilfswerkzeuge | `tools/lint-html.js` (Regeln) mit Tests in `tools/lint-test.js`, `tools/check_docs.py`, `tools/inline.js` (Einzeldatei) |
 
 **Erzeugt (nie von Hand ändern):** `catalog/*.json`, `catalog/COMPONENTS.md`, `web/tokens.css`, `tokens/tokens.css`, `web/signets/*.svg`, `pptx/signets/*.png`, `site/` (nicht eingecheckt).
 

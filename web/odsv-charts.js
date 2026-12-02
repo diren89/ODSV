@@ -1,4 +1,4 @@
-/* ODSV v1.1 – Diagramm-Helfer (optional, ohne Bibliothek). Zeichnet reines SVG in einen Container
+/* ODSV v1.3 – Diagramm-Helfer (optional, ohne Bibliothek). Zeichnet reines SVG in einen Container
    und gestaltet ausschließlich über odsv.css-Klassen (Token-Farben, Achsen-Typo).
    Formen (SPEC 7.3):
      line       Verlauf über Zeit, bis 4 Reihen; Anmerkungen, Zielwert, Endbeschriftung

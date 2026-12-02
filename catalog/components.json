@@ -1,5 +1,5 @@
 {
- "version": "1.2.0",
+ "version": "1.3.0",
  "generated_by": "tools/build_catalog.py",
  "states": [
   "is-active",
@@ -635,6 +635,7 @@
     "positive"
    ],
    "variants": {
+    "Status-KPI": "statt Wert ein .odsv-badge plus .odsv-kpi__note (Status, Empfehlung); das Badge bricht in der Kachel um",
     "kpi--lead": "Leit-KPI (größer)",
     "kpi--lg": "große Zahl",
     "kpi__value--accent": "Zahl in Akzentfarbe (eine je Gruppe)",
@@ -653,7 +654,8 @@
    "js": "",
    "content_limits": {
     "label": "1–3 Wörter",
-    "note": "Bezug, z. B. „ggü. Vormonat“"
+    "note": "Bezug, z. B. „ggü. Vormonat“",
+    "Status-Badge": "≤ ca. 20 Zeichen; mehr als ein Wort: Status-KPI unter lg in voller Breite (odsv-col-12)"
    },
    "reference": "web/index.html#kpi",
    "examples": [
@@ -671,6 +673,11 @@
      "title": "Spec-Gruppe (2 × 2)",
      "captions": [],
      "html": "<dl class=\"odsv-specs\">\n<div class=\"odsv-spec\"><dt class=\"odsv-spec__label\">Dauer</dt><dd class=\"odsv-spec__value\">ca. 15 Minuten</dd></div>\n<div class=\"odsv-spec\"><dt class=\"odsv-spec__label\">Aufwand</dt><dd class=\"odsv-spec__value\">Gering</dd></div>\n<div class=\"odsv-spec\"><dt class=\"odsv-spec__label\">Version</dt><dd class=\"odsv-spec__value\">1.0</dd></div>\n<div class=\"odsv-spec\"><dt class=\"odsv-spec__label\">Gilt für</dt><dd class=\"odsv-spec__value\"><em>Web</em> &amp; Mobil</dd></div>\n</dl>"
+    },
+    {
+     "title": "Status-KPI (Badge statt Wert)",
+     "captions": [],
+     "html": "<div class=\"odsv-grid odsv-grid--dashboard\">\n<div class=\"odsv-col-6 odsv-col-lg-3\"><dl class=\"odsv-kpi\">\n<dt class=\"odsv-kpi__label\">Einträge</dt>\n<dd class=\"odsv-kpi__value\">48</dd>\n<dd class=\"odsv-kpi__row\"><span class=\"odsv-kpi__note\">Quelle: Beispieldaten</span></dd>\n</dl></div>\n<div class=\"odsv-col-6 odsv-col-lg-3\"><dl class=\"odsv-kpi\">\n<dt class=\"odsv-kpi__label\">Empfehlung</dt>\n<dd><span class=\"odsv-badge odsv-badge--warning\"><svg aria-hidden=\"true\" class=\"odsv-icon\"><use href=\"#odsv-icon-warning\"></use></svg>Prüfen, dann umstellen</span></dd>\n<dd class=\"odsv-kpi__row\"><span class=\"odsv-kpi__note\">Zwei Angaben fehlen noch.</span></dd>\n</dl></div>\n</div>"
     }
    ]
   },
@@ -1127,14 +1134,15 @@
     "aria-pressed=\"true\" (Pill)": "aktiver Filter"
    },
    "rules": [
-    "Status-Badges mit __dot oder Icon plus Wort."
+    "Status-Badges mit __dot oder Icon plus Wort.",
+    "Längere Status (über ca. 20 Zeichen) als Text, nicht als Badge. In KPI-Kacheln bricht ein Badge um, statt die Seite zu verbreitern."
    ],
    "a11y": [
     "Pill ist <button aria-pressed>."
    ],
    "js": "",
    "content_limits": {
-    "label": "1–2 Wörter"
+    "label": "1–2 Wörter, ≤ ca. 20 Zeichen"
    },
    "reference": "web/index.html#badges",
    "examples": [
@@ -1353,6 +1361,7 @@
    ],
    "classes": [
     "odsv-brand",
+    "odsv-brand--title",
     "odsv-brand__mark",
     "odsv-brand__name",
     "odsv-nav",
@@ -1398,9 +1407,11 @@
     "collapsed",
     "stacked",
     "static",
+    "title",
     "wide"
    ],
    "variants": {
+    "brand--title": "Ausnahme: Top-Bar trägt einen Projekttitel statt einer kurzen Marke; bricht mehrzeilig um",
     "topbar--static": "nicht klebend",
     "topbar--wide": "breit (Dashboard)",
     "nav--stacked": "untereinander",
@@ -1411,14 +1422,17 @@
    },
    "rules": [
     "Erster Link der Seite: .odsv-skip „Zum Inhalt“.",
-    "Mobil: Navigation hinter Menü-Button."
+    "Mobil: Navigation hinter Menü-Button.",
+    "Wortmarke (.odsv-brand__name) höchstens ca. 24 Zeichen; Seitentitel gehören in die Headline-Gruppe. Trägt die Top-Bar einen Projekttitel, .odsv-brand--title setzen (lint-Regel wortmarke).",
+    "Auf Detailseiten verlinkt die Wortmarke zurück zur Übersicht."
    ],
    "a11y": [
     "<nav aria-label>, aria-current=\"page\"."
    ],
    "js": "data-odsv-nav-toggle (mobiles Menü, aria-expanded) · data-odsv-theme-toggle (Theme, gespeichert).",
    "content_limits": {
-    "item": "1–2 Wörter"
+    "item": "1–2 Wörter",
+    "Wortmarke": "≤ ca. 24 Zeichen (sonst brand--title)"
    },
    "reference": "web/index.html#navigation",
    "examples": [
@@ -1428,9 +1442,69 @@
      "html": "<header class=\"odsv-topbar odsv-topbar--static\">\n<div class=\"odsv-topbar__inner\">\n<a class=\"odsv-brand\" href=\"#navigation\"><span class=\"odsv-brand__name\">Produktname</span></a>\n<nav aria-label=\"Hauptnavigation\" class=\"odsv-topbar__nav\" id=\"demo-nav\">\n<ul class=\"odsv-nav\">\n<li><a aria-current=\"page\" class=\"odsv-nav__link\" href=\"#navigation\">Übersicht</a></li>\n<li><a class=\"odsv-nav__link\" href=\"#navigation\">Berichte</a></li>\n<li><a class=\"odsv-nav__link\" href=\"#navigation\">Hilfe</a></li>\n</ul>\n</nav>\n<div class=\"odsv-topbar__actions\">\n<button aria-controls=\"demo-nav\" aria-expanded=\"false\" aria-label=\"Menü\" class=\"odsv-icon-btn odsv-topbar__toggle\" data-odsv-nav-toggle=\"\" type=\"button\"><svg aria-hidden=\"true\" class=\"odsv-icon\"><use href=\"#odsv-icon-menu\"></use></svg></button>\n</div>\n</div>\n</header>"
     },
     {
+     "title": "Top-Bar mit Projekttitel (Ausnahme)",
+     "captions": [],
+     "html": "<header class=\"odsv-topbar odsv-topbar--static\">\n<div class=\"odsv-topbar__inner\">\n<a class=\"odsv-brand odsv-brand--title\" href=\"#navigation\"><span class=\"odsv-brand__name\">Auswertung Beispielprojekt Nord 2026</span></a>\n<div class=\"odsv-topbar__actions\">\n<button aria-label=\"Suche öffnen\" class=\"odsv-icon-btn\" type=\"button\"><svg aria-hidden=\"true\" class=\"odsv-icon\"><use href=\"#odsv-icon-search\"></use></svg></button>\n</div>\n</div>\n</header>"
+    },
+    {
      "title": "Seitenleiste (Dashboard ab 1024 px)",
      "captions": [],
      "html": "<nav aria-label=\"Bereiche\" style=\"max-width:264px\">\n<ul class=\"odsv-sidebar__nav\">\n<li><a aria-current=\"page\" class=\"odsv-sidebar__link\" href=\"#navigation\"><svg aria-hidden=\"true\" class=\"odsv-icon\"><use href=\"#odsv-icon-chart\"></use></svg><span class=\"odsv-sidebar__text\">Übersicht</span></a></li>\n<li><a class=\"odsv-sidebar__link\" href=\"#navigation\"><svg aria-hidden=\"true\" class=\"odsv-icon\"><use href=\"#odsv-icon-wrench\"></use></svg><span class=\"odsv-sidebar__text\">Aufträge</span></a></li>\n<li><a class=\"odsv-sidebar__link\" href=\"#navigation\"><svg aria-hidden=\"true\" class=\"odsv-icon\"><use href=\"#odsv-icon-settings\"></use></svg><span class=\"odsv-sidebar__text\">Einstellungen</span></a></li>\n</ul>\n</nav>"
+    }
+   ]
+  },
+  {
+   "id": "pager",
+   "name": "Pager (Detailseiten)",
+   "use": "Navigationszeile einer Detailseite: vorheriger Eintrag · Übersicht · nächster Eintrag, oben im Kopf und unten durch Haarlinie abgesetzt.",
+   "avoid": "Seitennummern langer Listen (dafür Tabelle mit Filter); mehr als drei Ziele in der Zeile.",
+   "root_classes": [
+    "odsv-pager"
+   ],
+   "classes": [
+    "odsv-pager",
+    "odsv-pager--bottom",
+    "odsv-pager__next",
+    "odsv-pager__prev",
+    "odsv-pager__up"
+   ],
+   "elements": [
+    "next",
+    "prev",
+    "up"
+   ],
+   "modifiers": [
+    "bottom"
+   ],
+   "variants": {
+    "pager--bottom": "unten auf der Seite, Haarlinie oben",
+    "pager__prev|__up|__next": "die drei Ziele; fehlt ein Nachbar, bleibt ein leeres <span> an seiner Stelle"
+   },
+   "states": {},
+   "rules": [
+    "Aufbau: <nav class=\"odsv-pager\" aria-label=\"Einträge blättern\"> mit drei Links .odsv-link.odsv-link--muted plus __prev, __up, __next.",
+    "Pfeile als Text (← →) mit aria-hidden, Ziel als Kennung des Nachbarn („A-1047“), Mitte „Übersicht“.",
+    "rel=\"prev\" und rel=\"next\" an den Nachbarn."
+   ],
+   "a11y": [
+    "<nav> mit eigenem aria-label, damit Screenreader ihn von der Hauptnavigation unterscheiden.",
+    "Linktext nennt das Ziel; die Pfeile sind dekorativ."
+   ],
+   "js": "",
+   "content_limits": {
+    "Ziel": "Kennung, 1–2 Wörter"
+   },
+   "reference": "web/index.html#pager",
+   "examples": [
+    {
+     "title": "Kopf und Fuß",
+     "captions": [],
+     "html": "<div class=\"odsv-stack odsv-stack--6\">\n<nav aria-label=\"Einträge blättern\" class=\"odsv-pager\">\n<a class=\"odsv-link odsv-link--muted odsv-pager__prev\" href=\"#pager\" rel=\"prev\"><span aria-hidden=\"true\">←</span> A-1047</a>\n<a class=\"odsv-link odsv-link--muted odsv-pager__up\" href=\"#pager\">Übersicht</a>\n<a class=\"odsv-link odsv-link--muted odsv-pager__next\" href=\"#pager\" rel=\"next\">A-1049 <span aria-hidden=\"true\">→</span></a>\n</nav>\n<nav aria-label=\"Einträge blättern, unten\" class=\"odsv-pager odsv-pager--bottom\">\n<a class=\"odsv-link odsv-link--muted odsv-pager__prev\" href=\"#pager\" rel=\"prev\"><span aria-hidden=\"true\">←</span> A-1047</a>\n<a class=\"odsv-link odsv-link--muted odsv-pager__up\" href=\"#pager\">Übersicht</a>\n<a class=\"odsv-link odsv-link--muted odsv-pager__next\" href=\"#pager\" rel=\"next\">A-1049 <span aria-hidden=\"true\">→</span></a>\n</nav>\n</div>"
+    },
+    {
+     "title": "Erster Eintrag (ohne Vorgänger)",
+     "captions": [],
+     "html": "<nav aria-label=\"Einträge blättern\" class=\"odsv-pager\">\n<span class=\"odsv-pager__prev\"></span>\n<a class=\"odsv-link odsv-link--muted odsv-pager__up\" href=\"#pager\">Übersicht</a>\n<a class=\"odsv-link odsv-link--muted odsv-pager__next\" href=\"#pager\" rel=\"next\">A-1002 <span aria-hidden=\"true\">→</span></a>\n</nav>"
     }
    ]
   },
@@ -2197,7 +2271,7 @@
   {
    "id": "list-facts",
    "name": "Liste und Fakten",
-   "use": "Aufzählung (Punkte gelb) oder nummerierte Liste; Fakten als <dl>.",
+   "use": "Aufzählung (Punkte gelb) oder nummerierte Liste; Fakten als <dl>; offene Fragen und Entscheidungsbedarf als nummerierte Listen-Karte in eigener Sektion.",
    "avoid": "Mehr als 7 Punkte ohne Gliederung.",
    "root_classes": [
     "odsv-list",
@@ -2220,7 +2294,9 @@
    },
    "states": {},
    "rules": [
-    "Als Karte: zusätzlich .odsv-card an <ul>/<ol>/<dl>."
+    "Als Karte: zusätzlich .odsv-card an <ul>/<ol>/<dl>.",
+    "Offene Fragen / nächste Schritte: eigene <section> mit <h2 class=\"odsv-h4\">, optional <p class=\"odsv-small\"> als Einleitung, darunter <ol class=\"odsv-list odsv-list--numbered odsv-card\">; nie als Fließtext am Seitenende.",
+    "Liste und Fakten bleiben oben bündig, auch wenn eine Rasterzelle sie auf die Höhe der Nachbarspalte streckt (align-content: start)."
    ],
    "a11y": [
     "Echte Listen-Elemente (<ul>, <ol>, <dl>) – Screenreader zählen die Einträge.",
@@ -2235,7 +2311,17 @@
     {
      "title": "Liste und Fakten",
      "captions": [],
-     "html": "<div class=\"odsv-grid\">\n<div class=\"odsv-col-12 odsv-col-md-6\"><ul class=\"odsv-list odsv-card\"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>\n<div class=\"odsv-col-12 odsv-col-md-6\"><ol class=\"odsv-list odsv-list--numbered odsv-card\"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>\n<div class=\"odsv-col-12\"><dl class=\"odsv-facts odsv-facts--cols odsv-card\"><div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>\n</div>"
+     "html": "<div class=\"odsv-grid\">\n<div class=\"odsv-col-12 odsv-col-md-6\"><ul class=\"odsv-list odsv-card\"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>\n<div class=\"odsv-col-12 odsv-col-md-6\"><ol class=\"odsv-list odsv-list--numbered odsv-card\"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>\n<div class=\"odsv-col-12\"><dl class=\"odsv-facts odsv-facts--cols odsv-card\"><div><dt>Version</dt><dd>1.3.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>\n</div>"
+    },
+    {
+     "title": "Liste: offene Fragen als eigene Sektion",
+     "captions": [],
+     "html": "<section aria-labelledby=\"h-fragen-demo\" class=\"odsv-stack odsv-stack--3\">\n<h2 class=\"odsv-h4\" id=\"h-fragen-demo\">Offene Fragen</h2>\n<p class=\"odsv-small odsv-muted\">Bis zur nächsten Abstimmung zu klären.</p>\n<ol class=\"odsv-list odsv-list--numbered odsv-card\">\n<li>Welcher Zeitraum gilt als Vergleich?</li>\n<li>Wer gibt die Zielwerte frei?</li>\n<li>Werden fehlende Angaben nachgereicht oder als „–“ gezeigt?</li>\n</ol>\n</section>"
+    },
+    {
+     "title": "Liste und Fakten neben hoher Spalte (5/7)",
+     "captions": [],
+     "html": "<div class=\"odsv-grid\">\n<div class=\"odsv-col-12 odsv-col-lg-5\"><dl class=\"odsv-facts odsv-card\"><div><dt>Kennung</dt><dd>A-1048</dd></div><div><dt>Art</dt><dd>Vorgang</dd></div><div><dt>Erfasst</dt><dd>17.11.2026</dd></div><div><dt>Umfang</dt><dd>24 Seiten</dd></div><div><dt>Status</dt><dd>in Prüfung</dd></div></dl></div>\n<div class=\"odsv-col-12 odsv-col-lg-7\"><div class=\"odsv-card odsv-card--inset\" style=\"min-height:560px\"><p class=\"odsv-small odsv-muted\">Hohe Nachbarspalte, z. B. Bild oder Vorschau</p></div></div>\n</div>"
     }
    ]
   },

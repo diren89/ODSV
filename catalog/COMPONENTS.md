@@ -1,4 +1,4 @@
-# ODSV 1.2.0 – Komponentenkatalog
+# ODSV 1.3.0 – Komponentenkatalog
 
 > Erzeugt von `tools/build_catalog.py` aus `catalog/src/components.meta.py`, `web/odsv.css` und `web/index.html`. Nicht von Hand ändern.
 > Maschinenlesbar: `catalog/components.json`. Gültige Klassen: `catalog/classes.json`.
@@ -24,6 +24,7 @@
 | [Formularfelder](#form) | `.odsv-field` `.odsv-input` `.odsv-select` `.odsv-textarea` … | Eingaben mit sichtbarem Label, Hinweis und Fehler am Feld. |
 | [Tooltip](#tooltip) | `.odsv-tooltip` | Benennt Icon-Buttons oder ergänzt Unwichtiges. |
 | [Navigation und Top-Bar](#navigation) | `.odsv-topbar` `.odsv-brand` `.odsv-nav` `.odsv-sidebar` … | Klebende Top-Bar mit Wortmarke, Navigation, Aktionen; Seitenleiste fürs Dashboard ab 1024 px. |
+| [Pager (Detailseiten)](#pager) | `.odsv-pager` | Navigationszeile einer Detailseite: vorheriger Eintrag · Übersicht · nächster Eintrag, oben im Kopf und unten durch Haarlinie abgesetzt. |
 | [Bottom-Sheet](#sheet) | `.odsv-sheet` | Abschluss-Aufforderung (im Fluss) oder modale Rückfrage. |
 | [Icon-Kachel](#tile) | `.odsv-tile` | App-Icon-artige Kachel über Karten oder Headline-Gruppen. |
 | [Leer- und Ladezustand](#empty-loading) | `.odsv-empty` `.odsv-skeleton` `.odsv-spinner` | Sagt, was fehlt und was als Nächstes geht; Skelett/Ladekreis beim Laden. |
@@ -31,7 +32,7 @@
 | [Analyse-Diagramme](#analysis) | `.odsv-data-cell` `.odsv-data-cell-text` `.odsv-data-bubble` `.odsv-data-outlier` … | Verteilung, Zusammenhang, Abweichung, Rang, Trichter, Heatmap und viele Reihen analysieren. |
 | [Labels für 3D und Diagramme](#label3d) | `.odsv-label3d` `.odsv-marker` `.odsv-stage` `.odsv-leader` … | Pillen mit Hinweislinie über 3D-Bühnen oder Illustrationen; nummerierte Marken für schmale Flächen. |
 | [Signet und Wortmarke](#signet) | `.odsv-signet-card` `.odsv-signet` `.odsv-signet-arc` `.odsv-signet-dot` … | Markenmoment (Hero, Titelfolie): Basis- oder Themen-Signet (KI, Netzwerk, Daten, Code, Schwarm, Berge, Fahrrad, Outdoor, Route). |
-| [Liste und Fakten](#list-facts) | `.odsv-list` `.odsv-facts` | Aufzählung (Punkte gelb) oder nummerierte Liste; Fakten als <dl>. |
+| [Liste und Fakten](#list-facts) | `.odsv-list` `.odsv-facts` | Aufzählung (Punkte gelb) oder nummerierte Liste; Fakten als <dl>; offene Fragen und Entscheidungsbedarf als nummerierte Listen-Karte in eigener Sektion. |
 | [Headline-Gruppe](#hgroup) | `.odsv-hgroup` | Dreiklang Eyebrow → Headline → Zweitsatz als Block, optional mit Icon-Kachel. |
 | [Toast](#toast) | `.odsv-toast` | Kurze Bestätigung nach einer Handlung („Stand gespeichert“). |
 | [Fußbereich](#footer) | `.odsv-footer` | Stand, Quellen, Impressum links; Wortmarke rechts. |
@@ -285,6 +286,7 @@
 
 | Klasse/Variante | Bedeutung |
 |---|---|
+| `Status-KPI` | statt Wert ein .odsv-badge plus .odsv-kpi__note (Status, Empfehlung); das Badge bricht in der Kachel um |
 | `kpi--lead` | Leit-KPI (größer) |
 | `kpi--lg` | große Zahl |
 | `kpi__value--accent` | Zahl in Akzentfarbe (eine je Gruppe) |
@@ -303,7 +305,7 @@
 
 - Trend nie nur über Farbe: Icon und Vorzeichen/Wort.
 
-**Inhaltsgrenzen:** label: 1–3 Wörter · note: Bezug, z. B. „ggü. Vormonat“
+**Inhaltsgrenzen:** label: 1–3 Wörter · note: Bezug, z. B. „ggü. Vormonat“ · Status-Badge: ≤ ca. 20 Zeichen; mehr als ein Wort: Status-KPI unter lg in voller Breite (odsv-col-12)
 
 **Beispiel – KPI-Reihe mit Trend** (weitere in `components.json`, live: `web/index.html#kpi`)
 
@@ -679,12 +681,13 @@
 **Regeln**
 
 - Status-Badges mit __dot oder Icon plus Wort.
+- Längere Status (über ca. 20 Zeichen) als Text, nicht als Badge. In KPI-Kacheln bricht ein Badge um, statt die Seite zu verbreitern.
 
 **Barrierefreiheit**
 
 - Pill ist <button aria-pressed>.
 
-**Inhaltsgrenzen:** label: 1–2 Wörter
+**Inhaltsgrenzen:** label: 1–2 Wörter, ≤ ca. 20 Zeichen
 
 **Beispiel – Badges** (weitere in `components.json`, live: `web/index.html#badges`)
 
@@ -831,6 +834,7 @@
 
 | Klasse/Variante | Bedeutung |
 |---|---|
+| `brand--title` | Ausnahme: Top-Bar trägt einen Projekttitel statt einer kurzen Marke; bricht mehrzeilig um |
 | `topbar--static` | nicht klebend |
 | `topbar--wide` | breit (Dashboard) |
 | `nav--stacked` | untereinander |
@@ -844,6 +848,8 @@
 
 - Erster Link der Seite: .odsv-skip „Zum Inhalt“.
 - Mobil: Navigation hinter Menü-Button.
+- Wortmarke (.odsv-brand__name) höchstens ca. 24 Zeichen; Seitentitel gehören in die Headline-Gruppe. Trägt die Top-Bar einen Projekttitel, .odsv-brand--title setzen (lint-Regel wortmarke).
+- Auf Detailseiten verlinkt die Wortmarke zurück zur Übersicht.
 
 **Barrierefreiheit**
 
@@ -851,7 +857,7 @@
 
 **Verhalten (odsv.js):** data-odsv-nav-toggle (mobiles Menü, aria-expanded) · data-odsv-theme-toggle (Theme, gespeichert).
 
-**Inhaltsgrenzen:** item: 1–2 Wörter
+**Inhaltsgrenzen:** item: 1–2 Wörter · Wortmarke: ≤ ca. 24 Zeichen (sonst brand--title)
 
 **Beispiel – Top-Bar** (weitere in `components.json`, live: `web/index.html#navigation`)
 
@@ -871,6 +877,50 @@
 </div>
 </div>
 </header>
+```
+
+<a id="pager"></a>
+## Pager (Detailseiten)
+
+**Wofür:** Navigationszeile einer Detailseite: vorheriger Eintrag · Übersicht · nächster Eintrag, oben im Kopf und unten durch Haarlinie abgesetzt.
+
+**Nicht für:** Seitennummern langer Listen (dafür Tabelle mit Filter); mehr als drei Ziele in der Zeile.
+
+| Klasse/Variante | Bedeutung |
+|---|---|
+| `pager--bottom` | unten auf der Seite, Haarlinie oben |
+| `pager__prev|__up|__next` | die drei Ziele; fehlt ein Nachbar, bleibt ein leeres <span> an seiner Stelle |
+
+**Elemente:** `__next`, `__prev`, `__up`
+
+**Regeln**
+
+- Aufbau: <nav class="odsv-pager" aria-label="Einträge blättern"> mit drei Links .odsv-link.odsv-link--muted plus __prev, __up, __next.
+- Pfeile als Text (← →) mit aria-hidden, Ziel als Kennung des Nachbarn („A-1047“), Mitte „Übersicht“.
+- rel="prev" und rel="next" an den Nachbarn.
+
+**Barrierefreiheit**
+
+- <nav> mit eigenem aria-label, damit Screenreader ihn von der Hauptnavigation unterscheiden.
+- Linktext nennt das Ziel; die Pfeile sind dekorativ.
+
+**Inhaltsgrenzen:** Ziel: Kennung, 1–2 Wörter
+
+**Beispiel – Kopf und Fuß** (weitere in `components.json`, live: `web/index.html#pager`)
+
+```html
+<div class="odsv-stack odsv-stack--6">
+<nav aria-label="Einträge blättern" class="odsv-pager">
+<a class="odsv-link odsv-link--muted odsv-pager__prev" href="#pager" rel="prev"><span aria-hidden="true">←</span> A-1047</a>
+<a class="odsv-link odsv-link--muted odsv-pager__up" href="#pager">Übersicht</a>
+<a class="odsv-link odsv-link--muted odsv-pager__next" href="#pager" rel="next">A-1049 <span aria-hidden="true">→</span></a>
+</nav>
+<nav aria-label="Einträge blättern, unten" class="odsv-pager odsv-pager--bottom">
+<a class="odsv-link odsv-link--muted odsv-pager__prev" href="#pager" rel="prev"><span aria-hidden="true">←</span> A-1047</a>
+<a class="odsv-link odsv-link--muted odsv-pager__up" href="#pager">Übersicht</a>
+<a class="odsv-link odsv-link--muted odsv-pager__next" href="#pager" rel="next">A-1049 <span aria-hidden="true">→</span></a>
+</nav>
+</div>
 ```
 
 <a id="sheet"></a>
@@ -1202,7 +1252,7 @@
 <a id="list-facts"></a>
 ## Liste und Fakten
 
-**Wofür:** Aufzählung (Punkte gelb) oder nummerierte Liste; Fakten als <dl>.
+**Wofür:** Aufzählung (Punkte gelb) oder nummerierte Liste; Fakten als <dl>; offene Fragen und Entscheidungsbedarf als nummerierte Listen-Karte in eigener Sektion.
 
 **Nicht für:** Mehr als 7 Punkte ohne Gliederung.
 
@@ -1214,6 +1264,8 @@
 **Regeln**
 
 - Als Karte: zusätzlich .odsv-card an <ul>/<ol>/<dl>.
+- Offene Fragen / nächste Schritte: eigene <section> mit <h2 class="odsv-h4">, optional <p class="odsv-small"> als Einleitung, darunter <ol class="odsv-list odsv-list--numbered odsv-card">; nie als Fließtext am Seitenende.
+- Liste und Fakten bleiben oben bündig, auch wenn eine Rasterzelle sie auf die Höhe der Nachbarspalte streckt (align-content: start).
 
 **Barrierefreiheit**
 
@@ -1228,7 +1280,7 @@
 <div class="odsv-grid">
 <div class="odsv-col-12 odsv-col-md-6"><ul class="odsv-list odsv-card"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>
 <div class="odsv-col-12 odsv-col-md-6"><ol class="odsv-list odsv-list--numbered odsv-card"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>
-<div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
+<div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>1.3.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
 </div>
 ```
 

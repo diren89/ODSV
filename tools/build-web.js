@@ -7,7 +7,7 @@ fs.copyFileSync(path.join(root, 'tokens/tokens.css'), path.join(root, 'web/token
 let sprite = fs.readFileSync(path.join(root, 'web/icons.svg'), 'utf8')
   .replace(/<\?xml[^>]*\?>/, '').replace(/<!--[\s\S]*?-->/g, '').trim()
   .replace(/^<svg[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" class="odsv-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">');
-for (const f of ['web/index.html', 'web/examples/website.html', 'web/examples/dashboard.html', 'templates/website.html', 'templates/dashboard.html']) {
+for (const f of ['web/index.html', 'web/examples/website.html', 'web/examples/dashboard.html', 'templates/website.html', 'templates/dashboard.html', 'templates/detail.html']) {
   const p = path.join(root, f);
   if (!fs.existsSync(p)) continue;
   let h = fs.readFileSync(p, 'utf8');
