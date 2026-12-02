@@ -22,6 +22,7 @@ Dieses Repository ist das ODSV-Design-System (Websites, Dashboards, Präsentatio
 | Website | `tools/build_site.py`, `tools/site/site.css`, `tools/site/site.js` |
 | Agent-CLI | `tools/odsv.py` (liest nur `catalog/`; Begriffslisten `SYN_*` beim Hinzufügen von Komponenten/Diagrammen ergänzen) |
 | Vibe-Tests | `tests/vibe/` (`prompts.json`, verdeckte `expected.json`, `run.py`, `score.py`) |
+| Prüf- und Hilfswerkzeuge | `tools/lint-html.js` (Regeln) mit Tests in `tools/lint-test.js`, `tools/check_docs.py`, `tools/inline.js` (Einzeldatei) |
 
 **Erzeugt (nie von Hand ändern):** `catalog/*.json`, `catalog/COMPONENTS.md`, `web/tokens.css`, `tokens/tokens.css`, `web/signets/*.svg`, `pptx/signets/*.png`, `site/` (nicht eingecheckt).
 

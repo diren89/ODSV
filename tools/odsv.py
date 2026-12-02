@@ -21,7 +21,7 @@ TEMPLATES = [
      'templates/deck_example.py', 'Folien mit pptx/odsv_pptx.py (Deck); Layouts: python3 tools/odsv.py list layouts',
      ['d.check() muss leer sein', 'd.render_png(ordner) und jede PNG ansehen']),
     ('dashboard', ['dashboard', 'cockpit', 'monitoring', 'kennzahl', 'kpi', 'statistik', 'auswertung', 'metrik', 'reporting', 'umfrage', 'befragung'],
-     'templates/dashboard.html', 'templates/dashboard.html kopieren; KPI-Reihe oben, Diagramme mit ODSVCharts, jede Zahl mit Quelle',
+     'templates/dashboard.html', 'templates/dashboard.html kopieren; KPI-Reihe oben, Diagramme mit ODSVCharts, jede Zahl mit Quelle; Detailseiten aus templates/detail.html',
      ['node tools/lint-html.js seite.html → 0 Fehler', 'node tools/audit.js seite.html (390/1440 px, dunkel/hell)']),
     ('dokument', ['dokument', 'dokumente', 'word', 'docx', 'pdf', 'brief', 'memo'],
      None, 'helles Theme (SPEC 3.2): Text #000, Akzent nur als Linie #8A7200 oder Text #6B5800',
@@ -53,6 +53,7 @@ BASE = {'website': ['navigation', 'hgroup', 'typography', 'layout', 'button', 'c
 
 # Begriff (Wortanfang) → Komponenten-IDs. Ergänzt die Volltextsuche um Alltagswörter.
 SYN_COMP = {
+    'detail': ['pager'], 'blätter': ['pager'], 'offene fragen': ['list-facts'], 'nächste schritte': ['list-facts'],
     'faq': ['accordion'], 'fragen': ['accordion'], 'kontakt': ['form'], 'formular': ['form'], 'anmeld': ['form'], 'registrier': ['form'],
     'eingabe': ['form'], 'login': ['form'], 'suche': ['form'], 'schritt': ['step', 'progress'], 'anleitung': ['step', 'callout', 'checklist'],
     'ablauf': ['step'], 'onboarding': ['step', 'progress', 'checklist'], 'checkliste': ['checklist'], 'aufgabe': ['checklist'],
@@ -224,7 +225,7 @@ def selfcheck():
                              ('Seite zum Entdecken von Wanderwegen', 'website', None), ('Dokumentation für eine API', 'website', None),
                              ('Erfahrungsbericht einer Radreise', 'website', None), ('Steckbrief für ein Produkt', 'website', None),
                              ('Antragsformular für einen Ausweis', 'website', 'form'), ('Dashboard: Tickets je Wochentag', 'dashboard', 'heatmap'),
-                             ('Memo an das Team als Word-Datei', 'dokument', None)]:
+                             ('Memo an das Team als Word-Datei', 'dokument', None), ('Dashboard mit Detailseiten je Vorgang', 'dashboard', 'pager')]:
         r = build(probe); ids = [x['id'] for x in r['komponenten'] + r['diagramme']] + [r['signet']]
         if probe.startswith('Dashboard: Tickets') and 'line' in ids: bad.append('Wochentag darf nicht zu line führen')
         if r['art'] != art or (must and must not in ids): bad.append(f'build „{probe}“ → {r["art"]}, {ids}')

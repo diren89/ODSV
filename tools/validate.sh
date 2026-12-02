@@ -14,6 +14,7 @@ step "CSS: nur Tokens";                 node tools/check-css.js | tail -4
 step "Doku gegen Code";              python3 tools/check_docs.py
 step "Agent-CLI und Vibe-Tests";    python3 tools/odsv.py check && python3 tests/vibe/score.py --selbsttest
 step "Website erzeugen";               python3 tools/build_site.py
-step "HTML-Regeln (lint)";              node tools/lint-html.js web/index.html web/examples/website.html web/examples/dashboard.html templates/website.html templates/dashboard.html ${EXTRA[@]+"${EXTRA[@]}"}
+step "HTML-Regeln (lint)";              node tools/lint-html.js web/index.html web/examples/website.html web/examples/dashboard.html templates/website.html templates/dashboard.html templates/detail.html ${EXTRA[@]+"${EXTRA[@]}"}
+step "Lint-Regeln testen";             node tools/lint-test.js
 if [[ $FULL == 1 ]]; then step "Playwright-Audit";  node tools/audit.js | awk -F'|' '{print $1,$2,$3,$4,$5}'; fi
 printf '\n✔ ODSV-Prüfung bestanden\n'

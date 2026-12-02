@@ -1,5 +1,6 @@
+/* odsv:css v1.4.0 */
 /* ==========================================================================
-   ODSV v1.1 – Komponentenbibliothek (Web)
+   ODSV v1.3 – Komponentenbibliothek (Web)
    Voraussetzung: tokens.css VOR dieser Datei einbinden.
    Regeln: nur var(--odsv-…) – keine Farbwerte, Klassen-Präfix .odsv-.
    Private Hilfsvariablen heißen --p / --_x (kein odsv-Präfix, nur lokal).
@@ -327,6 +328,7 @@ code, kbd, samp, pre { font-family: var(--odsv-text-code-family); font-size: var
   line-height: var(--odsv-text-kpi-small-leading); color: var(--odsv-color-text-primary); font-variant-numeric: tabular-nums;
   display: flex; align-items: baseline; gap: var(--odsv-space-1); flex-wrap: wrap;
 }
+.odsv-kpi .odsv-badge { white-space: normal; overflow-wrap: break-word; justify-self: start; padding-block: var(--odsv-space-1); line-height: var(--odsv-font-leading-snug); }
 .odsv-kpi--lg .odsv-kpi__value { font-size: var(--odsv-text-kpi-size); line-height: var(--odsv-text-kpi-leading); }
 .odsv-kpi--lead .odsv-kpi__value, .odsv-kpi__value--accent { color: var(--odsv-color-accent-text); }
 .odsv-kpi__goal { display: grid; gap: var(--odsv-space-2); margin-top: var(--odsv-space-1); }
@@ -675,9 +677,17 @@ th.odsv-table__num { text-align: right; }
 }
 .odsv-topbar.is-open .odsv-topbar__nav { display: block; }
 .odsv-brand { display: inline-flex; align-items: center; gap: var(--odsv-space-3); color: var(--odsv-color-text-primary); text-decoration: none; flex: none; }
+.odsv-brand--title { flex: 1 1 auto; min-width: 0; }
+.odsv-brand--title .odsv-brand__name { min-width: 0; white-space: normal; overflow-wrap: break-word; text-wrap: balance; }
 .odsv-brand__mark { width: var(--odsv-space-8); height: var(--odsv-space-8); border-radius: var(--odsv-radius-sm); }
 .odsv-brand__name { font-family: var(--odsv-text-wordmark-family); font-size: var(--odsv-text-wordmark-size); font-weight: var(--odsv-text-wordmark-weight); letter-spacing: var(--odsv-text-wordmark-tracking); text-transform: uppercase; line-height: var(--odsv-text-wordmark-leading); white-space: nowrap; }
 .odsv-wordmark { font-family: var(--odsv-text-wordmark-family); font-size: var(--odsv-text-wordmark-size); font-weight: var(--odsv-text-wordmark-weight); letter-spacing: var(--odsv-text-wordmark-tracking); text-transform: uppercase; line-height: var(--odsv-text-wordmark-leading); color: var(--odsv-color-text-primary); }
+.odsv-pager { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--odsv-space-4); font-size: var(--odsv-font-size-14); }
+.odsv-pager__prev, .odsv-pager__up, .odsv-pager__next { min-width: 0; gap: var(--odsv-space-1); overflow-wrap: break-word; }
+.odsv-pager__prev { justify-self: start; }
+.odsv-pager__up { justify-self: center; }
+.odsv-pager__next { justify-self: end; text-align: right; }
+.odsv-pager--bottom { border-top: var(--odsv-border-width-hairline) solid var(--odsv-color-border-subtle); padding-top: var(--odsv-space-4); }
 .odsv-nav { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .odsv-nav__link {
   display: flex; align-items: center; min-height: var(--odsv-size-row-comfortable); color: var(--odsv-color-text-muted); text-decoration: none;
@@ -885,14 +895,14 @@ button.odsv-legend__item { background: none; border: 0; padding: var(--odsv-spac
 .odsv-hgroup--compact .odsv-sub { font-size: var(--odsv-font-size-15); }
 .odsv-hgroup .odsv-tile { margin-bottom: var(--odsv-space-2); }
 
-.odsv-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.odsv-list { display: grid; align-content: start; margin: 0; padding: 0; list-style: none; }
 .odsv-list > li { position: relative; padding: var(--odsv-space-3) 0 var(--odsv-space-3) var(--odsv-space-6); border-bottom: var(--odsv-border-width-hairline) solid var(--odsv-color-border-subtle); }
 .odsv-list > li:last-child { border-bottom: 0; }
 .odsv-list > li::before { content: ""; position: absolute; left: 0; top: calc(var(--odsv-space-3) + 0.55em); width: var(--odsv-size-bullet); height: var(--odsv-size-bullet); border-radius: var(--odsv-radius-pill); background: var(--odsv-color-accent-fill); }
 .odsv-list--numbered { counter-reset: odsv-n; }
 .odsv-list--numbered > li { padding-left: var(--odsv-space-8); counter-increment: odsv-n; }
 .odsv-list--numbered > li::before { content: counter(odsv-n); width: auto; height: auto; top: var(--odsv-space-3); background: none; border-radius: 0; font-size: var(--odsv-font-size-20); font-weight: var(--odsv-font-weight-semibold); line-height: 1.2; color: var(--odsv-color-text-primary); font-variant-numeric: tabular-nums; }
-.odsv-facts { display: grid; margin: 0; }
+.odsv-facts { display: grid; align-content: start; margin: 0; }
 .odsv-facts > div { display: grid; gap: var(--odsv-space-1); padding: var(--odsv-space-4) 0; border-bottom: var(--odsv-border-width-hairline) solid var(--odsv-color-border-subtle); }
 .odsv-facts > div:last-child { border-bottom: 0; }
 /* Liste/Fakten als Karte: Innenabstand der Karte behalten, Kartenrhythmus nicht auf Listeneinträge anwenden */

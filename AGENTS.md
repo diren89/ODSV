@@ -1,6 +1,6 @@
 # ODSV – Anleitung für AI-Agents
 
-ODSV 1.3.0 ist ein dunkles, markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Es setzt auf gesperrte Versalien-Headlines, genau einen gelben Akzent, dunkle Karten mit großen Radien und Line-Art. Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
+ODSV 1.4.0 ist ein dunkles, markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Es setzt auf gesperrte Versalien-Headlines, genau einen gelben Akzent, dunkle Karten mit großen Radien und Line-Art. Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
 
 <!-- odsv-cli -->
 **Schnellster Einstieg:** `python3 tools/odsv.py build "<Zweck>"` nennt Vorlage, Komponenten, Diagrammformen, Signet und Prüfschritte für dein Vorhaben. Details ohne Volltext: `component <id>`, `chart <id>`, `search <Begriff>`, `list`; `--json` für Maschinen. Die CLI liest nur `catalog/`, braucht nur Python und fragt nie zurück. Die Regeln dieser Datei gelten weiter.
@@ -42,6 +42,8 @@ Was soll entstehen?
 │         Verlauf → line · Kategorien → hbars · wenige Zeitpunkte → bars/columns · Teile+Summe → columns stacked
 │         Verteilung → histogram/boxplot · Zusammenhang → scatter · Abweichung → diverging
 │         zwei Dimensionen → heatmap · zwei Zeitpunkte → slope · Ablauf → funnel · viele Reihen → multiples
+├─ Detailseite zu einem Eintrag (Drill-down aus einer Dashboard-Tabelle)
+│    → templates/detail.html kopieren · Aufbau SPEC 7.5 · Pager oben und unten · Status-KPI statt Wert
 ├─ Präsentation / Folien (.pptx)
 │    → pptx/odsv_pptx.py (Deck) · Beispiel templates/deck_example.py · d.check() + render_png ansehen
 ├─ Dokument (Docs, Word, PDF)
@@ -58,7 +60,7 @@ Ist ein Artifact-Typ der Plattform vorgeschrieben (Slides, Dashboard, Docs, Desi
 
 In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 
-1. `tokens.css` und `odsv.css` einbinden, `odsv.js` im `<head>` ohne `defer`, `<html lang="de" data-theme="dark">` (einbindung).
+1. `tokens.css` und `odsv.css` einbinden – per `<link>` oder eingebettet mit `tools/inline.js` –, `odsv.js` im `<head>` ohne `defer`, `<html lang="de" data-theme="dark">` (einbindung). Keine Fehler in der Konsole (konsole).
 2. Nur Klassen aus `catalog/classes.json` (klasse). Keine Farben im `style`-Attribut, nur `var(--odsv-…)` (token).
 3. Genau **ein** `.odsv-btn--primary` je Ansicht (Sektion, Dialog) (primaer).
 4. Buttons: Verb plus Ziel, nie „OK“, „Weiter“ oder „Hier klicken“ (buttontext). Jedes Bedienelement hat einen Namen (name).
@@ -69,6 +71,7 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 9. Warnungen nie im Akkordeon und nie gekürzt (warnung). Status immer mit Icon und Wort, nie nur über Farbe.
 10. Kein seitliches Scrollen bei 390 px (ueberlauf). Auf Touch sind alle Ziele mindestens 44 px groß (erledigt `odsv.css`).
 11. Icons dekorativ mit `aria-hidden="true"`, allein stehend mit Namen (icon). Höchstens eine gelbe Icon-Kachel je Ansicht (akzent).
+12. Wortmarke in der Top-Bar höchstens ca. 24 Zeichen; Seitentitel gehören in die Headline-Gruppe, Projekttitel nur mit `.odsv-brand--title` (wortmarke).
 
 ### 3.1 Meldung → Behebung
 
@@ -76,7 +79,7 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 
 | Regel | Stufe | Auslöser | Behebung |
 |---|---|---|---|
-| `einbindung` | Fehler / Warnung | `tokens.css` oder `odsv.css` fehlt; `lang="de"` fehlt | `<link>` auf beide CSS im `<head>`, `<html lang="de" data-theme="dark">` |
+| `einbindung` | Fehler / Warnung | `tokens.css` oder `odsv.css` fehlt; `lang="de"` fehlt | `<link>` auf beide CSS im `<head>` oder eingebettet mit `tools/inline.js` (Marker `/* odsv:tokens */`, `/* odsv:css */`); `<html lang="de" data-theme="dark">` |
 | `klasse` | Fehler | Klasse mit `odsv-` nicht in `catalog/classes.json` | Klasse aus dem Katalog nehmen; nie eigene `odsv-*`-Klassen erfinden, eigene Klassen ohne Präfix |
 | `token` | Fehler / Warnung | Farbe im `style`-Attribut bzw. Hex/rgb in `<style>` | `var(--odsv-…)` aus `catalog/tokens.flat.json` |
 | `primaer` | Fehler | mehr als ein `.odsv-btn--primary` in einer Sektion/einem Dialog | weitere auf `--secondary` oder `--ghost` |
@@ -93,7 +96,9 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 | `formular` | Fehler | Feld ohne `<label>` | `<label for>` bzw. `.odsv-field__label` |
 | `warnung` | Fehler | Warn-Callout im Akkordeon | Warnung vor den Schritt, voll ausgeschrieben |
 | `akzent` | Warnung | mehrere gelbe Icon-Kacheln (`.odsv-tile--accent`) | eine behalten, Rest `.odsv-tile` |
-| `ueberlauf` | Fehler | Seite scrollt seitlich (390 px) | breite Inhalte in `.odsv-table-wrap`/`.odsv-scroll-x`, Raster mobil `odsv-col-12` |
+| `wortmarke` | Warnung | `.odsv-brand__name` länger als 24 Zeichen ohne `.odsv-brand--title` | kurze Marke, Seitentitel in die Headline-Gruppe; Projekttitel mit `.odsv-brand--title` |
+| `konsole` | Fehler | Fehler in der Browser-Konsole (Skript, fehlende Datei) | Pfade zu `odsv.js`/`odsv-charts.js` prüfen, Skriptfehler beheben |
+| `ueberlauf` | Fehler | Seite scrollt seitlich (390 px) | breite Inhalte in `.odsv-table-wrap`/`.odsv-scroll-x`, Raster mobil `odsv-col-12`; lange Badges als Text, Status-KPI mit mehreren Wörtern mobil `odsv-col-12` |
 
 ## 4. Nicht tun
 
@@ -115,6 +120,10 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 3. Inhalte nach den Grenzen in Abschnitt 6 schreiben.
 4. `node tools/lint-html.js deine-seite.html` ausführen, bis 0 Fehler stehen. Warnungen begründet stehen lassen oder beheben.
 5. Sichtprüfung bei 390 und 1440 px in beiden Themes, z. B. mit `node tools/audit.js deine-seite.html` (Screenshots in `web/_audit/`).
+
+**Seitenrhythmus (Dashboard, Detailseite):** außen `.odsv-stack--8` zwischen den Hauptblöcken (Kopf, KPI-Reihe, Banner-Callout, Diagramme, Tabelle, offene Fragen), innerhalb eines Blocks `.odsv-stack--3`, der Kopf selbst `.odsv-stack--6` (SPEC 5.2). Callouts mit eigener Aussage als eigener Block, nie im Tabpanel oder unter einer Fußnote; offene Fragen als eigene Sektion mit nummerierter Listen-Karte.
+
+**Einzeldatei zum Weitergeben:** `node tools/inline.js seite.html > seite.standalone.html` bettet `tokens.css`, `odsv.css`, `odsv.js` und `odsv-charts.js` ein; Bilder bleiben relative Dateien und müssen mitgegeben werden. Die eingebettete Fassung besteht `lint-html.js` wie die Quellfassung.
 
 **Diagramm (Web)**
 1. Form wählen: Aufgabe der Daten in `catalog/charts.json` → `task`; `avoid` und `limits` prüfen (z. B. `line` bis 4 Reihen, `donut` bis 3 Teile).
@@ -166,7 +175,8 @@ d.save('out.pptx'); d.render_png('vorschau')   # danach jede PNG ansehen
 | Zweitsatz | 1 Satz, ≤ 90 Zeichen |
 | Fließtext | Absätze ≤ 4 Sätze, Zeilenlänge ≤ 640 px |
 | Button | 1–3 Wörter, Verb + Ziel |
-| Badge, Tab, Segment | 1–2 Wörter |
+| Badge, Tab, Segment | 1–2 Wörter; Badge ≤ ca. 20 Zeichen, sonst Text |
+| Wortmarke (Top-Bar) | ≤ ca. 24 Zeichen; Seitentitel in die Headline-Gruppe |
 | Folie | 1 Aussage, ≤ 5 Aufzählungspunkte |
 | Diagrammtitel | Aussage, ≤ 60 Zeichen; darunter Einheit, Fuß mit Quelle |
 | KPI | Label + Wert + Einheit + Trend (Icon + Wort) + Bezug; höchstens 6 je Seite |
@@ -202,6 +212,9 @@ Zahlen: deutsches Format (1.284; 2,1), Einheit mit geschütztem Leerzeichen, „
 | Bildzeichen in Text, Button, Navigation | `icon` |
 | dekoratives Symbol über Karte oder Headline | `tile` |
 | Aufzählung, nummerierte Liste, Eckdaten (`<dl>`) | `list-facts` |
+| Offene Fragen, nächste Schritte | `list-facts`: nummerierte Listen-Karte als eigene Sektion (`h2.odsv-h4`, optional `p.odsv-small`) |
+| Detailseite zu einem Eintrag | `templates/detail.html` (SPEC 7.5) |
+| blättern zwischen Detailseiten | `pager` (oben im Kopf, unten `--bottom`) |
 | Seitenkopf mit Navigation, Seitenleiste | `navigation` |
 | kurze Erklärung beim Zeigen/Fokus | `tooltip` |
 | kurze Bestätigung nach einer Handlung | `toast` (blendet die Anwendung aus) |
@@ -215,6 +228,7 @@ Zahlen: deutsches Format (1.284; 2,1), Einheit mit geschütztem Leerzeichen, „
 - [ ] `node tools/lint-html.js …` meldet 0 Fehler (Web) bzw. `d.check()` ist leer (Folien).
 - [ ] Sichtprüfung erledigt: Web bei 390 und 1440 px dunkel und hell; Folien als PNG, jede einzeln.
 - [ ] Nichts überlappt, nichts ist abgeschnitten, Karten einer Zeile sind gleich hoch.
+- [ ] Seitenrhythmus nach SPEC 5.2: Hauptblöcke `.odsv-stack--8`, im Block `.odsv-stack--3`, Kopf `.odsv-stack--6`.
 - [ ] Jede Zahl hat Einheit und Quelle; Beispieldaten sind gekennzeichnet.
 - [ ] Genau ein Akzent je Ansicht; der Signet-Verlauf höchstens einmal.
 - [ ] Jedes Diagramm: Form passt zur Aufgabe (SPEC 7.3), `label` mit Aussage, Tabellen-Button, Tastatur geprüft.

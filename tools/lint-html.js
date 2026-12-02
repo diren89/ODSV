@@ -20,9 +20,12 @@ function rules(valid) {
   const all = [...document.querySelectorAll('body *')].filter(e => !e.closest('template,svg,script,style,.docs-snippet'));
 
   // 1 Einbindung
+  // Eingebunden heißt: per <link> oder eingebettet als <style> mit dem Marker der erzeugten Datei (/* odsv:tokens vX */, /* odsv:css vX */; tools/inline.js)
   const css = [...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.getAttribute('href') || '');
-  if (!css.some(h => /tokens\.css$/.test(h))) add('error', 'einbindung', null, 'tokens.css ist nicht eingebunden.');
-  if (!css.some(h => /odsv\.css$/.test(h))) add('error', 'einbindung', null, 'odsv.css ist nicht eingebunden.');
+  const inl = [...document.querySelectorAll('style')].map(s => s.textContent);
+  const has = (file, marker) => css.some(h => new RegExp(file.replace('.', '\\.') + '$').test(h)) || inl.some(t => new RegExp('/\\*\\s*odsv:' + marker + '\\b').test(t));
+  if (!has('tokens.css', 'tokens')) add('error', 'einbindung', null, 'tokens.css ist nicht eingebunden (<link> oder eingebettet mit Marker /* odsv:tokens */).');
+  if (!has('odsv.css', 'css')) add('error', 'einbindung', null, 'odsv.css ist nicht eingebunden (<link> oder eingebettet mit Marker /* odsv:css */).');
   if (!document.documentElement.lang) add('warn', 'einbindung', null, '<html lang="de"> fehlt.');
   // 2 Unbekannte Klassen
   const unknown = {};
@@ -63,7 +66,9 @@ function rules(valid) {
   document.querySelectorAll('details .odsv-callout--warning, details .odsv-callout--danger').forEach(c => add('error', 'warnung', c, 'Warnung im Akkordeon – Warnungen nie einklappen.'));
   // 11 Akzent sparsam: gelbe Kacheln/Zahlen
   const tiles = [...document.querySelectorAll('.odsv-tile--accent')].filter(vis); if (tiles.length > 3) add('warn', 'akzent', null, `${tiles.length} gelbe Icon-Kacheln – Gelb nur für den Hauptmoment.`);
-  // 12 Überlauf
+  // 12 Wortmarke: kurze Marke, Seitentitel gehören in die Headline-Gruppe (Ausnahme: .odsv-brand--title)
+  document.querySelectorAll('.odsv-brand__name').forEach(n => { const t = txt(n); if (t.length > 24 && !n.closest('.odsv-brand--title')) add('warn', 'wortmarke', n, `Wortmarke hat ${t.length} Zeichen (Ziel ≤ 24) – Seitentitel in die Headline-Gruppe oder .odsv-brand--title setzen.`); });
+  // 13 Überlauf
   if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) add('error', 'ueberlauf', null, 'Seite scrollt seitlich.');
   return out;
 }

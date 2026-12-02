@@ -1,4 +1,4 @@
-# ODSV Design-System 1.3.0
+# ODSV Design-System 1.4.0
 
 > ODSV (OneDay Super Visuals) ist ein dunkles, markenneutrales Design-System für Websites, Dashboards und Präsentationen: gesperrte Versalien-Headlines, ein gelber Akzent (#FFE94D), dunkle Karten (#1C1C1E, Radius 28), Line-Art, segmentierte Fortschrittsleiste. Sprache Deutsch. Werte nur über CSS-Variablen `--odsv-*`, Klassen nur aus `catalog/classes.json`.
 
@@ -8,7 +8,7 @@ Einstieg für Agents: AGENTS.md (Entscheidungsbaum, Muss-Regeln, Lint-Meldung �
 
 ## Referenz
 - [AGENTS.md](AGENTS.md): Anleitung für AI-Agents
-- [catalog/components.json](catalog/components.json): 31 Komponenten mit Zweck, Abgrenzung, Klassen, Varianten, Zuständen, Regeln, A11y, Inhaltsgrenzen, Beispiel-HTML; lesbar: [catalog/COMPONENTS.md](catalog/COMPONENTS.md)
+- [catalog/components.json](catalog/components.json): 32 Komponenten mit Zweck, Abgrenzung, Klassen, Varianten, Zuständen, Regeln, A11y, Inhaltsgrenzen, Beispiel-HTML; lesbar: [catalog/COMPONENTS.md](catalog/COMPONENTS.md)
 - [catalog/charts.json](catalog/charts.json): 14 Diagrammformen von `ODSVCharts` – Aufgabe der Daten, wann/nicht, Optionen mit Typ/Pflicht/Standard, Grenzen, Beispielaufruf, Markup
 - [catalog/classes.json](catalog/classes.json): alle gültigen Klassen
 - [catalog/tokens.flat.json](catalog/tokens.flat.json): alle Tokens mit Wert (dunkel/hell) und Beschreibung
@@ -21,12 +21,13 @@ Einstieg für Agents: AGENTS.md (Entscheidungsbaum, Muss-Regeln, Lint-Meldung �
 
 ## Bausteine
 - [web/tokens.css](web/tokens.css), [web/odsv.css](web/odsv.css), [web/odsv.js](web/odsv.js), [web/odsv-charts.js](web/odsv-charts.js), [web/icons.svg](web/icons.svg)
-- [templates/website.html](templates/website.html), [templates/dashboard.html](templates/dashboard.html), [templates/deck_example.py](templates/deck_example.py)
+- [templates/website.html](templates/website.html), [templates/dashboard.html](templates/dashboard.html), [templates/detail.html](templates/detail.html), [templates/deck_example.py](templates/deck_example.py)
 - [pptx/ODSV-Vorlage.potx](pptx/ODSV-Vorlage.potx), [pptx/odsv_pptx.py](pptx/odsv_pptx.py)
 
 ## Prüfen
 - `python3 tools/odsv.py`: CLI für Agents (build, search, component, chart, list)
 - `python3 tests/vibe/score.py`: Vibe-Tests bewerten, Ablauf in [tests/vibe/README.md](tests/vibe/README.md)
-- `node tools/lint-html.js seite.html`: ODSV-Regeln für erzeugtes HTML (18 Regel-IDs, Behebung in AGENTS.md 3.1)
+- `node tools/lint-html.js seite.html`: ODSV-Regeln für erzeugtes HTML (20 Regel-IDs, Behebung in AGENTS.md 3.1)
 - `bash tools/validate.sh [--full]`: alles erzeugen und prüfen, auch die Doku gegen den Code (`tools/check_docs.py`)
+- `node tools/inline.js seite.html > seite.standalone.html`: Einzeldatei zum Weitergeben (ODSV-Dateien eingebettet, besteht lint-html)
 - `python3 tools/build_site.py`: Website nach `site/` (Storys je Komponente, Grundlagen, Richtlinien)
