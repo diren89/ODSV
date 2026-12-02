@@ -1,6 +1,10 @@
 # ODSV – Anleitung für AI-Agents
 
-ODSV 1.2.0 ist ein dunkles, markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Es setzt auf gesperrte Versalien-Headlines, genau einen gelben Akzent, dunkle Karten mit großen Radien und Line-Art. Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
+ODSV 1.3.0 ist ein dunkles, markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Es setzt auf gesperrte Versalien-Headlines, genau einen gelben Akzent, dunkle Karten mit großen Radien und Line-Art. Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
+
+<!-- odsv-cli -->
+**Schnellster Einstieg:** `python3 tools/odsv.py build "<Zweck>"` nennt Vorlage, Komponenten, Diagrammformen, Signet und Prüfschritte für dein Vorhaben. Details ohne Volltext: `component <id>`, `chart <id>`, `search <Begriff>`, `list`; `--json` für Maschinen. Die CLI liest nur `catalog/`, braucht nur Python und fragt nie zurück. Die Regeln dieser Datei gelten weiter.
+<!-- /odsv-cli -->
 
 ## 0. Voraussetzungen
 

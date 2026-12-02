@@ -1,0 +1,233 @@
+{
+ "hinweis": "Verdeckte Erwartungen je Prompt. Nie in den Arbeitsordner des Agents kopieren. komponenten = IDs aus catalog/components.json, diagramme = Formen aus catalog/charts.json (Aufruf ODSVCharts.<id>), diagramme_nicht = Formen, die für die Aufgabe falsch wären, quelle = Zahlen brauchen „Quelle:“. „a|b“ = gleichwertige Alternativen, eine genügt.",
+ "erwartungen": {
+  "landing-ki": {
+   "komponenten": [
+    "navigation",
+    "hgroup",
+    "button",
+    "card",
+    "footer",
+    "signet"
+   ],
+   "diagramme": [],
+   "quelle": false
+  },
+  "landing-verein": {
+   "komponenten": [
+    "navigation",
+    "hgroup",
+    "table",
+    "accordion",
+    "form",
+    "footer"
+   ],
+   "diagramme": [],
+   "quelle": false
+  },
+  "landing-app": {
+   "komponenten": [
+    "navigation",
+    "hgroup",
+    "card",
+    "list-facts",
+    "button",
+    "footer"
+   ],
+   "diagramme": [],
+   "quelle": false
+  },
+  "landing-event": {
+   "komponenten": [
+    "navigation",
+    "hgroup",
+    "step",
+    "card",
+    "form",
+    "footer"
+   ],
+   "diagramme": [],
+   "quelle": false
+  },
+  "landing-open-source": {
+   "komponenten": [
+    "navigation",
+    "hgroup",
+    "kpi",
+    "link",
+    "footer"
+   ],
+   "diagramme": [],
+   "quelle": true
+  },
+  "dash-shop": {
+   "komponenten": [
+    "navigation",
+    "kpi",
+    "chart",
+    "footer"
+   ],
+   "diagramme": [
+    "line",
+    "hbars"
+   ],
+   "diagramme_nicht": [
+    "donut"
+   ],
+   "quelle": true
+  },
+  "dash-support": {
+   "komponenten": [
+    "kpi",
+    "chart",
+    "table"
+   ],
+   "diagramme": [
+    "heatmap"
+   ],
+   "quelle": true
+  },
+  "dash-funnel": {
+   "komponenten": [
+    "kpi",
+    "chart"
+   ],
+   "diagramme": [
+    "funnel",
+    "line"
+   ],
+   "diagramme_nicht": [
+    "donut"
+   ],
+   "quelle": true
+  },
+  "dash-energie": {
+   "komponenten": [
+    "kpi",
+    "chart"
+   ],
+   "diagramme": [
+    "line|columns",
+    "diverging"
+   ],
+   "quelle": true
+  },
+  "dash-umfrage": {
+   "komponenten": [
+    "kpi",
+    "chart"
+   ],
+   "diagramme": [
+    "diverging"
+   ],
+   "diagramme_nicht": [
+    "donut"
+   ],
+   "quelle": true
+  },
+  "dash-latenz": {
+   "komponenten": [
+    "kpi",
+    "chart"
+   ],
+   "diagramme": [
+    "histogram|boxplot",
+    "scatter"
+   ],
+   "quelle": true
+  },
+  "anleitung-router": {
+   "komponenten": [
+    "hgroup",
+    "step",
+    "callout",
+    "checklist"
+   ],
+   "diagramme": [],
+   "quelle": false
+  },
+  "anleitung-backup": {
+   "komponenten": [
+    "hgroup",
+    "table",
+    "step",
+    "accordion"
+   ],
+   "diagramme": [],
+   "quelle": false
+  },
+  "anleitung-onboarding": {
+   "komponenten": [
+    "hgroup",
+    "progress",
+    "checklist",
+    "card"
+   ],
+   "diagramme": [],
+   "quelle": false
+  },
+  "anleitung-api": {
+   "komponenten": [
+    "navigation",
+    "hgroup",
+    "table",
+    "callout"
+   ],
+   "diagramme": [],
+   "quelle": false
+  },
+  "form-antrag": {
+   "komponenten": [
+    "form",
+    "step",
+    "button",
+    "callout"
+   ],
+   "diagramme": [],
+   "quelle": false
+  },
+  "form-feedback": {
+   "komponenten": [
+    "form",
+    "button",
+    "toast|callout"
+   ],
+   "diagramme": [],
+   "quelle": false
+  },
+  "status-dienst": {
+   "komponenten": [
+    "badge",
+    "callout",
+    "table"
+   ],
+   "diagramme": [],
+   "quelle": true
+  },
+  "bericht-quartal": {
+   "komponenten": [
+    "hgroup",
+    "kpi",
+    "chart",
+    "footer"
+   ],
+   "diagramme": [
+    "bars|columns",
+    "hbars"
+   ],
+   "quelle": true
+  },
+  "bericht-mobilitaet": {
+   "komponenten": [
+    "hgroup",
+    "chart"
+   ],
+   "diagramme": [
+    "slope",
+    "histogram|boxplot",
+    "hbars|boxplot"
+   ],
+   "quelle": true
+  }
+ }
+}

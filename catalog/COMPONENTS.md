@@ -1,4 +1,4 @@
-# ODSV 1.2.0 – Komponentenkatalog
+# ODSV 1.3.0 – Komponentenkatalog
 
 > Erzeugt von `tools/build_catalog.py` aus `catalog/src/components.meta.py`, `web/odsv.css` und `web/index.html`. Nicht von Hand ändern.
 > Maschinenlesbar: `catalog/components.json`. Gültige Klassen: `catalog/classes.json`.
@@ -1228,7 +1228,7 @@
 <div class="odsv-grid">
 <div class="odsv-col-12 odsv-col-md-6"><ul class="odsv-list odsv-card"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>
 <div class="odsv-col-12 odsv-col-md-6"><ol class="odsv-list odsv-list--numbered odsv-card"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>
-<div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
+<div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>1.3.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
 </div>
 ```
 

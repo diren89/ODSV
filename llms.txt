@@ -1,6 +1,8 @@
-# ODSV Design-System 1.2.0
+# ODSV Design-System 1.3.0
 
 > ODSV (OneDay Super Visuals) ist ein dunkles, markenneutrales Design-System für Websites, Dashboards und Präsentationen: gesperrte Versalien-Headlines, ein gelber Akzent (#FFE94D), dunkle Karten (#1C1C1E, Radius 28), Line-Art, segmentierte Fortschrittsleiste. Sprache Deutsch. Werte nur über CSS-Variablen `--odsv-*`, Klassen nur aus `catalog/classes.json`.
+
+Schnellster Einstieg: `python3 tools/odsv.py build "<Zweck>"` (Vorlage, Komponenten, Diagramme, Prüfschritte; `--json`).
 
 Einstieg für Agents: AGENTS.md (Entscheidungsbaum, Muss-Regeln, Lint-Meldung → Behebung, Arbeitsablauf, Inhaltsgrenzen, Absicht → Komponente, Definition of Done, „Wenn etwas fehlt“). Arbeiten im Repo selbst: CLAUDE.md (Quellen vs. erzeugte Dateien, Einrichtung), Beiträge per Pull Request nach CONTRIBUTING.md. Gerendert: https://diren89.github.io/odsv/
 
@@ -23,6 +25,8 @@ Einstieg für Agents: AGENTS.md (Entscheidungsbaum, Muss-Regeln, Lint-Meldung �
 - [pptx/ODSV-Vorlage.potx](pptx/ODSV-Vorlage.potx), [pptx/odsv_pptx.py](pptx/odsv_pptx.py)
 
 ## Prüfen
+- `python3 tools/odsv.py`: CLI für Agents (build, search, component, chart, list)
+- `python3 tests/vibe/score.py`: Vibe-Tests bewerten, Ablauf in [tests/vibe/README.md](tests/vibe/README.md)
 - `node tools/lint-html.js seite.html`: ODSV-Regeln für erzeugtes HTML (18 Regel-IDs, Behebung in AGENTS.md 3.1)
 - `bash tools/validate.sh [--full]`: alles erzeugen und prüfen, auch die Doku gegen den Code (`tools/check_docs.py`)
 - `python3 tools/build_site.py`: Website nach `site/` (Storys je Komponente, Grundlagen, Richtlinien)

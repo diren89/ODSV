@@ -1,0 +1,26 @@
+{
+ "hinweis": "Varianten je Lauf. dateien = was aus dem Repo in den Arbeitsordner kopiert wird. agents_md: voll | ohne-cli (Block zwischen <!-- odsv-cli --> und <!-- /odsv-cli --> entfernt) | keine. regeln: alle (alle Lint-Regeln zählen) | generisch (nur Regeln, die auch für reines HTML gelten).",
+ "varianten": {
+  "cli": {
+   "beschreibung": "ODSV mit Agent-CLI (tools/odsv.py)",
+   "agents_md": "voll",
+   "dateien": ["AGENTS.md", "SPEC.md", "llms.txt", "catalog", "templates", "web/tokens.css", "web/odsv.css", "web/odsv.js", "web/odsv-charts.js", "web/icons.svg", "web/signets", "tools/lint-html.js", "tools/odsv.py", "pptx/odsv_pptx.py"],
+   "vorspann": "Du arbeitest mit dem Design-System ODSV in diesem Ordner. Lies AGENTS.md und nutze python3 tools/odsv.py für Vorlage, Komponenten und Diagramme.",
+   "regeln": "alle"
+  },
+  "doku": {
+   "beschreibung": "ODSV nur mit Doku, ohne CLI",
+   "agents_md": "ohne-cli",
+   "dateien": ["AGENTS.md", "SPEC.md", "llms.txt", "catalog", "templates", "web/tokens.css", "web/odsv.css", "web/odsv.js", "web/odsv-charts.js", "web/icons.svg", "web/signets", "tools/lint-html.js", "pptx/odsv_pptx.py"],
+   "vorspann": "Du arbeitest mit dem Design-System ODSV in diesem Ordner. Lies AGENTS.md.",
+   "regeln": "alle"
+  },
+  "ohne": {
+   "beschreibung": "reines HTML ohne Design-System (Vergleichswert)",
+   "agents_md": "keine",
+   "dateien": [],
+   "vorspann": "Baue mit reinem HTML, CSS und JavaScript, ohne externe Bibliotheken.",
+   "regeln": "generisch"
+  }
+ }
+}

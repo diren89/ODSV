@@ -1,4 +1,4 @@
-# ODSV – Design-System, Spezifikation v1.2.0
+# ODSV – Design-System, Spezifikation v1.3.0
 
 Stand 17.11.2026 · Quelle der Wahrheit für Werte: `tokens/tokens.json` · Diese Datei beschreibt Regeln, nicht Werte. Wo beides steht, gilt das Token.
 
@@ -1073,6 +1073,8 @@ Semantische Versionierung `MAJOR.MINOR.PATCH`, Stand in `tokens.json → $extens
 - Jede Änderung besteht `check_tokens.py`, bevor sie veröffentlicht wird.
 - Produkte nennen die verwendete Version (Kommentar in der CSS-Datei, Notizfeld im Folienmaster).
 
+**v1.3.0 (02.12.2026)** – Agenten-Schnittstelle. Neue CLI `tools/odsv.py` (nur Standardbibliothek): `build "<Zweck>"` empfiehlt Vorlage, Komponenten, Diagrammformen, Signet und Prüfschritte aus den Katalogfeldern `use`, `avoid` und `task`; `search`, `component`, `chart`, `list`, jeweils mit `--json`. Neue Vibe-Tests in `tests/vibe/`: 20 Aufgaben mit verdeckten Erwartungen, Varianten mit CLI, nur mit Doku und ohne Design-System, Abnutzung über bis zu 10 Runden, maschinelle Bewertung über `lint-html.js`, erwartete Komponenten und Diagrammformen. `validate.sh` prüft CLI und Bewerter. Keine Token-, Klassen- oder Komponentenänderung.
+
 **v1.2.0 (23.11.2026)** – Neues Themen-Signet Schwarm (`odsv-signet-swarm`, Gruppe Technik): vier Flugbahnen laufen spiralförmig auf den gelben Punkt zu (Multi-Agent, Koordination, Orchestrierung, Teamarbeit). Aus derselben Grammatik wie die übrigen Signets, Grammatik-Check bestanden. Betrifft Sprite, Katalog, Website und Folien-Signets (`pptx/signets/swarm-*.png`). Keine Token-Änderung.
 
 **v1.1.0 (17.11.2026)** – Datenanalyse. `odsv-charts.js` bekommt die Formen aus 7.3, die bisher nur beschrieben waren: `columns` (gruppiert, gestapelt, 100 %), `hbars`, `diverging`, `funnel`, `histogram`, `boxplot`, `scatter` (Trend, Blasen), `heatmap`, `slope`, `multiples`; `line` mit Ereignis, Zielwert und Endbeschriftung. Für alle Formen gilt: Bedienung per Tastatur mit Ansage, Tabellenansicht, Legende als Schalter (8.3). Neue Klassen: Paletten `odsv-dv-seq-*` und `odsv-dv-div-*`, Marken `odsv-data-*`, `odsv-chart__tools`, `__table`, `__multiples`. Neue Komponente „Analyse-Diagramme“ im Katalog. Keine Token-Änderung.
@@ -1092,9 +1094,12 @@ ODSV ist so aufgebaut, dass Agents ohne Rückfragen korrekt bauen und sich selbs
 | Werte mit Bedeutung | `catalog/tokens.flat.json` |
 | Folien befüllen | `catalog/pptx-layouts.json` + `pptx/odsv_pptx.py` |
 | Startpunkt | `templates/` |
+| Empfehlung je Vorhaben | `python3 tools/odsv.py build "<Zweck>"` |
+| Abfrage statt Volltext | `python3 tools/odsv.py search|component|chart|list` (`--json`) |
 | Selbstprüfung Web | `node tools/lint-html.js seite.html` (Regel-IDs entsprechen AGENTS.md Abschnitt 3; Exit-Code 1 bei Fehlern) |
 | Selbstprüfung Folien | `Deck.check()` + `Deck.render_png()` |
 | Gesamtprüfung | `bash tools/validate.sh [--full]` |
+| Wirkung der Doku messen | Vibe-Tests: `python3 tests/vibe/run.py` und `tests/vibe/score.py` (Ablauf in `tests/vibe/README.md`) |
 
 **Gleichlauf:** Der Katalog entsteht aus CSS, Referenzseite und `components.meta.py`. Eine neue CSS-Wurzel ohne Katalogeintrag lässt `validate.sh` scheitern. So können Beschreibung und Code nicht auseinanderlaufen.
 

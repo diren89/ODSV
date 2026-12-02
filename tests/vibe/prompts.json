@@ -1,0 +1,25 @@
+{
+ "hinweis": "Aufgaben für die Vibe-Tests. Der Agent sieht nur das Feld prompt; die Erwartungen stehen in expected.json und werden nie in den Arbeitsordner kopiert.",
+ "prompts": [
+  {"id": "landing-ki", "kategorie": "Landingpage", "prompt": "Baue eine Landingpage für ein KI-Werkzeug, das Besprechungsnotizen zusammenfasst. Mit Nutzenversprechen, drei Vorteilen, einer Preisübersicht mit zwei Tarifen und einer Handlungsaufforderung."},
+  {"id": "landing-verein", "kategorie": "Landingpage", "prompt": "Erstelle eine Startseite für einen Sportverein mit Angeboten, Trainingszeiten als Tabelle, häufigen Fragen und einem Kontaktformular."},
+  {"id": "landing-app", "kategorie": "Landingpage", "prompt": "Baue eine Produktseite für eine Fahrrad-Navigations-App mit Funktionen, technischen Eckdaten und einem Download-Aufruf."},
+  {"id": "landing-event", "kategorie": "Landingpage", "prompt": "Erstelle eine Seite für eine eintägige Fachkonferenz mit Programm in Schritten, Sprecherinnen und Sprechern als Karten, Anmeldeformular und Anfahrt."},
+  {"id": "landing-open-source", "kategorie": "Landingpage", "prompt": "Baue eine Projektseite für eine Open-Source-Bibliothek mit Schnellstart, Code-Beispiel, Kennzahlen zur Community und Links zur Dokumentation."},
+  {"id": "dash-shop", "kategorie": "Dashboard", "prompt": "Baue ein Dashboard für einen Onlineshop: Umsatz, Bestellungen, Warenkorbwert und Retourenquote als Kennzahlen, Umsatzverlauf der letzten 12 Monate und die fünf stärksten Produktkategorien."},
+  {"id": "dash-support", "kategorie": "Dashboard", "prompt": "Erstelle ein Dashboard für ein Support-Team mit offenen Tickets, mittlerer Lösungszeit, Tickets je Wochentag und Uhrzeit sowie einer Tabelle der ältesten offenen Fälle."},
+  {"id": "dash-funnel", "kategorie": "Dashboard", "prompt": "Zeige als Dashboard, wie viele Besucher einer Website sich registrieren, ein Probeabo starten und bezahlen. Mit Quoten je Schritt und Entwicklung der Abschlussquote über 6 Monate."},
+  {"id": "dash-energie", "kategorie": "Dashboard", "prompt": "Baue ein Energie-Dashboard für ein Bürogebäude: Verbrauch je Monat im Vergleich zum Vorjahr, Abweichung vom Plan je Etage und Anteil der Energiequellen."},
+  {"id": "dash-umfrage", "kategorie": "Dashboard", "prompt": "Stelle die Ergebnisse einer Mitarbeiterbefragung dar: Zustimmung zu acht Aussagen auf einer Fünferskala, Teilnahmequote und Vergleich mit dem Vorjahr."},
+  {"id": "dash-latenz", "kategorie": "Dashboard", "prompt": "Baue ein Betriebs-Dashboard für eine Web-API mit Verfügbarkeit, Fehlerrate, Verteilung der Antwortzeiten und dem Zusammenhang zwischen Last und Antwortzeit."},
+  {"id": "anleitung-router", "kategorie": "Anleitung", "prompt": "Schreibe eine Schritt-für-Schritt-Anleitung, wie man einen WLAN-Router einrichtet. Mit Sicherheitshinweis zum Standardpasswort und einer Checkliste am Ende."},
+  {"id": "anleitung-backup", "kategorie": "Anleitung", "prompt": "Erstelle eine Hilfeseite zur Datensicherung am Laptop mit drei Methoden zum Vergleich, Schritten je Methode und häufigen Fragen."},
+  {"id": "anleitung-onboarding", "kategorie": "Anleitung", "prompt": "Baue eine Onboarding-Seite für neue Teammitglieder mit Fortschritt über vier Kapitel, Aufgaben zum Abhaken und Ansprechpersonen."},
+  {"id": "anleitung-api", "kategorie": "Anleitung", "prompt": "Erstelle eine Entwicklerdoku-Seite für eine REST-Schnittstelle mit Authentifizierung, Endpunkten als Tabelle, Codebeispielen und Fehlercodes."},
+  {"id": "form-antrag", "kategorie": "Formular", "prompt": "Baue ein Antragsformular für einen Parkausweis in drei Schritten mit Pflichtfeldern, Hinweisen, Fehlermeldungen und einer Zusammenfassung vor dem Absenden."},
+  {"id": "form-feedback", "kategorie": "Formular", "prompt": "Erstelle eine Feedback-Seite mit Bewertung, Freitext, Auswahl des Themas und einer Bestätigung nach dem Absenden."},
+  {"id": "status-dienst", "kategorie": "Status", "prompt": "Baue eine Statusseite für einen Cloud-Dienst mit aktuellem Zustand je Komponente, einer laufenden Störung mit Verlauf und der Verfügbarkeit der letzten 90 Tage."},
+  {"id": "bericht-quartal", "kategorie": "Bericht", "prompt": "Erstelle einen Quartalsbericht als Webseite für ein kleines Unternehmen: Kernaussage, vier Kennzahlen, Umsatz je Quartal, Kosten je Bereich und Ausblick."},
+  {"id": "bericht-mobilitaet", "kategorie": "Bericht", "prompt": "Erstelle eine Auswertung zum Pendelverhalten in einer Stadt: Verkehrsmittel vorher und nachher im Vergleich, Wegelängen als Verteilung und Pendelzeiten je Stadtteil."}
+ ]
+}

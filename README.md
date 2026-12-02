@@ -1,4 +1,4 @@
-# ODSV – Design-System v1.2.0
+# ODSV – Design-System v1.3.0
 
 Dunkel, gesperrte Versalien, ein gelber Akzent. Für Websites, Dashboards und Präsentationen.
 
@@ -15,18 +15,20 @@ Dunkel, gesperrte Versalien, ein gelber Akzent. Für Websites, Dashboards und Pr
 | `web/` | `odsv.css`, `odsv.js`, `odsv-charts.js`, `icons.svg` (Icons + 18 Signets), `signets/` (SVG-Dateien), Referenzseite, Beispiele |
 | `templates/` | Startvorlagen: `website.html`, `dashboard.html`, `deck_example.py` |
 | `pptx/` | `ODSV-Vorlage.potx` (16 Layouts), Beispielpräsentation, `odsv_pptx.py` (Helfer), `signets/` (Folienbilder) |
-| `tools/` | Erzeuger und Prüfungen, `validate.sh` führt alles aus |
+| `tools/` | Erzeuger und Prüfungen, `validate.sh` führt alles aus; `odsv.py` ist die CLI für Agents |
+| `tests/vibe/` | Vibe-Tests: Prompts mit verdeckten Erwartungen, Lauf mit einem Agent (`run.py`) und gleiche Bewertung für alle Varianten (`score.py`) |
 | `tools/build_site.py`, `tools/site/` | Website im Stil eines Komponenten-Explorers (Storys mit Theme, Breite und Code, Tokens, Icons, Signets, Richtlinien); erzeugt `site/` |
 
 Beiträge per Zweig und Pull Request nach [`CONTRIBUTING.md`](CONTRIBUTING.md). Änderungen immer in den Quellen (Liste in [`CLAUDE.md`](CLAUDE.md): u. a. `tokens/tokens.json`, `web/odsv.css`, `web/odsv-charts.js`, `catalog/src/*.meta.py`), danach `bash tools/validate.sh`.
 
 ## Releasenotes
 
-Aktuelle Version: **1.2.0** (23.11.2026). Details in [`SPEC.md`](SPEC.md) Kapitel 14, jede Version ist als Git-Tag (`v1.2.0` usw.) abrufbar.
+Aktuelle Version: **1.3.0** (02.12.2026). Details in [`SPEC.md`](SPEC.md) Kapitel 14, jede Version ist als Git-Tag (`v1.2.0` usw.) abrufbar.
 
 | Version | Datum | Was ist neu |
 |---|---|---|
-| **1.2.0** | 23.11.2026 | Themen-Signet Schwarm (`odsv-signet-swarm`, Gruppe Technik). Keine Token-Änderung |
+| **1.3.0** | 02.12.2026 | Agent-CLI `tools/odsv.py` (build, search, component, chart) und Vibe-Tests in `tests/vibe/`, die messen, wie gut Agents mit ODSV bauen |
+| 1.2.0 | 23.11.2026 | Themen-Signet Schwarm (`odsv-signet-swarm`, Gruppe Technik). Keine Token-Änderung |
 | 1.1.0 | 17.11.2026 | Analyse-Diagramme: zehn neue Formen in `odsv-charts.js` mit Tastatur, Tabellenansicht und Legende als Schalter. Keine Token-Änderung |
 | 1.0.0 | 17.11.2026 | Erste Fassung: Tokens, Komponenten, helles Theme, Folienvorlage mit 16 Layouts, 17 Signets |
 

@@ -20,6 +20,8 @@ Dieses Repository ist das ODSV-Design-System (Websites, Dashboards, Präsentatio
 | Signets | `tools/build_signets.py` |
 | Folien | `pptx/odsv_pptx.py`, `tokens/pptx.json` |
 | Website | `tools/build_site.py`, `tools/site/site.css`, `tools/site/site.js` |
+| Agent-CLI | `tools/odsv.py` (liest nur `catalog/`; Begriffslisten `SYN_*` beim Hinzufügen von Komponenten/Diagrammen ergänzen) |
+| Vibe-Tests | `tests/vibe/` (`prompts.json`, verdeckte `expected.json`, `run.py`, `score.py`) |
 
 **Erzeugt (nie von Hand ändern):** `catalog/*.json`, `catalog/COMPONENTS.md`, `web/tokens.css`, `tokens/tokens.css`, `web/signets/*.svg`, `pptx/signets/*.png`, `site/` (nicht eingecheckt).
 
