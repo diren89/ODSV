@@ -1,5 +1,5 @@
 {
- "version": "1.4.0",
+ "version": "2.0.0",
  "generated_by": "tools/build_catalog.py",
  "source": "catalog/src/charts.meta.py",
  "script": "web/odsv-charts.js",
@@ -587,7 +587,7 @@
    "call": "ODSVCharts.scatter(el, options)",
    "task": "Zusammenhang zweier Größen",
    "use": "Punkte oder Blasen (r = dritte Größe); Trendlinie mit R²",
-   "avoid": "mehr als 5 Farben (hell 3); Trendlinie bei wenigen Punkten",
+   "avoid": "mehr als 3 Farben; Trendlinie bei wenigen Punkten",
    "options": [
     {
      "name": "series",
@@ -685,8 +685,7 @@
     }
    ],
    "limits": {
-    "series": 5,
-    "series_light": 3,
+    "series": 3,
     "points": 500
    },
    "keyboard": true,

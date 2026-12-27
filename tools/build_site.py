@@ -48,7 +48,7 @@ GROUPS = [
     ('Rückmeldung', ['callout', 'badge', 'toast', 'empty-loading', 'tooltip']),
     ('Formulare', ['form']),
     ('Navigation', ['navigation', 'pager', 'sheet', 'footer']),
-    ('Marke', ['signet']),
+    ('Marke', ['signet', 'glass']),
 ]
 BY_ID = {c['id']: c for c in COMPS}
 missing = [c['id'] for c in COMPS if not any(c['id'] in ids for _, ids in GROUPS)]
@@ -57,7 +57,7 @@ GROUP_OF = {cid: g for g, ids in GROUPS for cid in ids}
 
 FOUNDATIONS = [
     ('farben', 'Farben', 'Rollen, Themes und Kontraste'),
-    ('typografie', 'Typografie', 'Schriften, Stile und Versalien'),
+    ('typografie', 'Typografie', 'Schriften, Größen und Stile'),
     ('raster', 'Raster und Maße', 'Abstände, Radien, Größen, Layout'),
     ('effekte', 'Effekte und Bewegung', 'Schatten, Bewegung, Ebenen, Breakpoints'),
     ('icons', 'Icons', f'{len(ICON_NAMES)} Strich-Icons im 24-px-Raster'),
@@ -198,7 +198,7 @@ def page(path, title, body, active, crumbs=(), desc=''):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · ODSV</title>
-<meta name="description" content="{esc(desc or 'ODSV – dunkles Design-System für Websites, Dashboards und Präsentationen.')}">
+<meta name="description" content="{esc(desc or 'ODSV – Design-System für Websites, Dashboards und Präsentationen.')}">
 <link rel="icon" href="{P}assets/signets/odsv-signet.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{P}assets/tokens.css">
 <link rel="stylesheet" href="{P}assets/odsv.css">
@@ -440,7 +440,7 @@ def colors_page():
 
 # ---------------------------------------------------------------- Typografie
 def typo_page():
-    out = [head('Grundlagen', 'Typografie', 'Systemschriften, feste Größenstufen und gesperrte Versalien nur per Stil.')]
+    out = [head('Grundlagen', 'Typografie', 'Systemschriften, feste Größenstufen, normale Schreibweise.')]
     fam = ''.join(f'<li><strong>{n}</strong>: <code class="odsv-code-inline">{esc(", ".join(FLAT[f"--odsv-font-family-{n}"]["dark"]))}</code></li>' for n in ('display', 'text', 'mono'))
     out.append(section('Schriften', f'<p class="odsv-body">Es wird keine Schrift ausgeliefert. Die Stapel nehmen die Systemschrift des Geräts.</p><ul class="odsv-list">{fam}</ul>'))
     samples = {'display': 'Kennzahlen', 'headline': 'Laufzeit', 'title': 'Akku und Laufzeit', 'subtitle': 'Alle Werte beziehen sich auf das dritte Quartal.',
@@ -508,10 +508,10 @@ def raster_page():
     page('grundlagen/raster.html', 'Raster und Maße', '\n'.join(out), 'f-raster', ('Grundlagen',))
 
 def effekte_page():
-    out = [head('Grundlagen', 'Effekte und Bewegung', 'Tiefe entsteht über Flächen, nicht über Schatten. Bewegung erklärt einen Wechsel und endet.')]
+    out = [head('Grundlagen', 'Effekte und Bewegung', 'Tiefe kommt aus dem Material: Karten decken, Bedienung schwebt. Bewegung erklärt einen Wechsel und endet.')]
     sh = ''.join(f'<div class="sb-shadow"><div class="sb-shadow__box" style="box-shadow:var({k})"></div><code class="odsv-code-inline">{esc(k)}</code><span class="sb-scale__val">{esc(v.get("description", ""))}</span></div>'
                  for k, v in FLAT.items() if k.startswith('--odsv-shadow-'))
-    out.append(section('Schatten', f'<p class="odsv-body">Nur für Überlagerungen und Leuchtsäume. Karten haben keinen Schatten.</p><div class="sb-shadows">{sh}</div>'))
+    out.append(section('Schatten', f'<p class="odsv-body">Für Überlagerungen und Leuchtsäume. Schatten von Karten und Bedienung bringt das Material Glas mit (<code class="odsv-code-inline">glass.shadow.*</code>).</p><div class="sb-shadows">{sh}</div>'))
     def mv(v):
         d = v['dark']; return f'cubic-bezier({", ".join(str(x) for x in d)})' if isinstance(d, list) else str(d)
     out.append(section('Bewegung', table('Bewegungs-Tokens', ['Variable', 'Wert', 'Einsatz'], [[f'<code class="odsv-code-inline">{esc(k)}</code>', esc(mv(v)), esc(v.get('description', ''))]
@@ -612,11 +612,11 @@ def index_page():
              ('praesentationen.html', str(len(LAYOUTS['layouts'])), 'Folienlayouts', 'PowerPoint-Vorlage mit Python-Helfer.'),
              ('richtlinien/index.html', str(len(CHAPTERS)), 'Kapitel Spezifikation', 'Ton, Farbe, Typografie, Raster, Diagramme, Barrierefreiheit.')]
     cardhtml = ''.join(f'<a class="sb-cardlink" href="{{P}}{h}"><span class="sb-cardlink__num">{n}</span><span class="sb-cardlink__title">{esc(t)}</span><span class="sb-cardlink__text">{esc(d)}</span></a>' for h, n, t, d in cards)
-    principles = ['**Schwarz ist die Bühne.** Tiefe über Flächenstufen, nie über Schatten.', '**Ein Akzent, eine Bedeutung.** Gelb heißt „hier handeln“ oder „hier schauen“.',
-                  '**Dreiklang.** Eyebrow, Versalien-Headline, grauer Zweitsatz.', '**Linie statt Fläche.** Icons und Illustrationen sind Strichzeichnungen.',
+    principles = ['**Inhalt deckt, Bedienung schwebt.** Karten sind deckend, nur die Bedienung ist Glas.', '**Ein Akzent, eine Bedeutung.** Gelb heißt „hier handeln“.',
+                  '**Dreiklang.** Eyebrow, Headline, grauer Zweitsatz.', '**Linie statt Fläche.** Icons und Illustrationen sind Strichzeichnungen.',
                   '**Fortschritt ist sichtbar.** Segmentierte Leiste, Schrittnummer, Zähler.', '**Ehrlich vor elegant.** Warnungen, Grenzen und Quellen stehen sichtbar da.']
     hero = (f'<section class="sb-hero"><header class="odsv-hgroup"><p class="odsv-eyebrow">OneDay Super Visuals · Design-System · Version {esc(VERSION)}</p>'
-            f'<h1 class="odsv-display">ODSV</h1><p class="odsv-sub">Dunkel, gesperrte Versalien, ein gelber Akzent – für Websites, Dashboards und Präsentationen.</p>'
+            f'<h1 class="odsv-display">ODSV</h1><p class="odsv-sub">Bedienung aus Glas, deckende Karten, ein gelber Akzent. Für Websites, Dashboards und Präsentationen.</p>'
             f'<div class="odsv-cluster"><a class="odsv-btn odsv-btn--primary" href="{{P}}komponenten/button.html">Komponenten ansehen</a>'
             f'<a class="odsv-btn odsv-btn--ghost" href="{{P}}downloads.html">{icon("download")}Dateien laden</a></div></header>'
             f'<div class="odsv-signet-card"><svg class="odsv-signet-card__svg" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="ODSV-Signet: vier Bögen um einen gelben Punkt"><use href="#odsv-signet"/></svg><p class="odsv-wordmark">ODSV<br>Design-System</p></div></section>')

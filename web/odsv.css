@@ -1,6 +1,6 @@
-/* odsv:css v1.4.0 */
+/* odsv:css v2.0.0 */
 /* ==========================================================================
-   ODSV v1.3 – Komponentenbibliothek (Web)
+   ODSV v2.0 – Komponentenbibliothek (Web)
    Voraussetzung: tokens.css VOR dieser Datei einbinden.
    Regeln: nur var(--odsv-…) – keine Farbwerte, Klassen-Präfix .odsv-.
    Private Hilfsvariablen heißen --p / --_x (kein odsv-Präfix, nur lokal).
@@ -9,6 +9,7 @@
            6 Fortschritt/Segment/Checkliste/Akkordeon · 7 Tabelle/Callout/Badge/Tabs
            8 Formulare/Tooltip · 9 Navigation/Sheet/Kachel/Leer/Skelett
            10 Diagramme/3D-Labels/Signet · 11 Utilities/Bewegung/Druck
+           12 Material Glas (Standard; aus mit data-material="classic")
    ========================================================================== */
 
 /* ---------- 1 Reset / Base ---------- */
@@ -1043,4 +1044,117 @@ button.odsv-legend__item { background: none; border: 0; padding: var(--odsv-spac
   a.odsv-link[href^="http"]::after { content: " (" attr(href) ")"; font-size: var(--odsv-font-size-12); color: var(--odsv-color-text-muted); }
   .odsv-accordion:not([open]) > .odsv-accordion__body { display: block; }
   .odsv-reveal, .odsv-tabpanel, .odsv-accordion__body { animation: none; }
+}
+
+/* Szene ohne Himmel (Material classic, Druck): eigenes Theme braucht eigenen Grund */
+.odsv-scene[data-theme] { background: var(--odsv-color-bg-base); }
+
+/* ---------- 12 Material Glas: Standard im Web (SPEC 3.4) ----------
+   Gilt für jede Seite, außer <html data-material="classic"> (Stil bis 1.x, Abschnitte 1–11 allein). Im Druck wirkt es nicht.
+   :where() hält die Spezifität bei einer Klasse, damit eigene Regeln weiter greifen.
+   Zwei Flächen. ARBEIT (Standard): ruhiger Grund, deckende Karten, nur die Bedienung ist Glas.
+   EINSTIEG (.odsv-scene): Himmel, darauf Karten aus mattem Glas. Nie Glas auf Glas: in Flächen wird Bedienung zur Mulde. */
+.odsv-glass { border-radius: var(--odsv-radius-pill); background: var(--odsv-color-surface-overlay); border: var(--odsv-border-width-hairline) solid var(--odsv-color-border-strong); }
+@media screen {
+  :root:where(:not([data-material="classic"])), :root:where(:not([data-material="classic"])) [data-theme] { color: var(--odsv-color-text-body); background-color: var(--odsv-color-bg-base); scrollbar-color: var(--odsv-color-border-strong) transparent; }
+  :root:where(:not([data-material="classic"])) body { background: transparent; }
+  :root:where(:not([data-material="classic"])) .odsv-glass { border: 0; }
+
+  /* Szene: weiches Licht und drei flache Wellen. Kein Zeichen, kein Muster; jede Farbe trägt Text (check_tokens.py) */
+  :root:where(:not([data-material="classic"])) .odsv-scene {
+    position: relative; isolation: isolate; overflow: hidden;
+    --_x: var(--scene-x, 78%); --_h: var(--scene-y, 46%); --_y: calc(150% - var(--_h));
+    --_content: var(--odsv-glass-content-matte); --_control: var(--odsv-glass-control-scene); --_control-hover: var(--odsv-glass-control-scene-hover);
+    --_content-filter: blur(var(--odsv-glass-blur-content)) saturate(var(--odsv-glass-saturate-content)) brightness(var(--odsv-glass-dim-content));
+    --odsv-color-text-muted: var(--odsv-color-text-secondary); --odsv-color-text-faint: var(--odsv-color-text-secondary);
+    background:
+      radial-gradient(ellipse 88% 62% at calc(var(--_x) + 26%) calc(var(--_y) + 2%), var(--odsv-glass-scene-wave-2) 40%, var(--odsv-glass-scene-wave-1) 99.7%, transparent 100%),
+      radial-gradient(ellipse 96% 58% at calc(var(--_x) - 66%) calc(var(--_y) + 4%), var(--odsv-glass-scene-sky-2) 40%, var(--odsv-glass-scene-wave-3) 99.7%, transparent 100%),
+      radial-gradient(ellipse 120% 66% at calc(var(--_x) - 10%) var(--_y), var(--odsv-glass-scene-light) 55%, var(--odsv-glass-scene-wave-2) 99.7%, transparent 100%),
+      radial-gradient(ellipse 60% 50% at var(--_x) calc(100% - var(--_h)), var(--odsv-glass-scene-light), transparent),
+      linear-gradient(180deg, var(--odsv-glass-scene-sky-1), var(--odsv-glass-scene-sky-2));
+  }
+  /* Szene reicht unter die Top-Bar; der Inhalt bleibt, wo er ist */
+  :root:where(:not([data-material="classic"])) .odsv-scene--top { margin-top: -160px; }
+  :root:where(:not([data-material="classic"])) .odsv-scene--top::before { content: ""; display: block; height: 160px; }
+
+  /* Inhalt: auf Arbeitsflächen deckend, in der Szene mattes Glas */
+  :root:where(:not([data-material="classic"])) :is(.odsv-card, .odsv-kpi, .odsv-chart, .odsv-step, .odsv-table-wrap, .odsv-specs, .odsv-accordion--card, .odsv-checklist, .odsv-signet-card, .odsv-sheet__panel):not(:is(.odsv-card, .odsv-chart, .odsv-sheet__panel) *) {
+    background: var(--_content, var(--odsv-color-surface-1)); border-color: transparent;
+    -webkit-backdrop-filter: var(--_content-filter, none); backdrop-filter: var(--_content-filter, none);
+    box-shadow: inset 0 1px 0 var(--odsv-glass-edge-soft), var(--odsv-glass-shadow-content);
+  }
+  :root:where(:not([data-material="classic"])) .odsv-sheet__panel.odsv-sheet__panel { background: var(--odsv-glass-content-solid); }
+  :root:where(:not([data-material="classic"])) .odsv-specs { gap: 0; }
+  :root:where(:not([data-material="classic"])) .odsv-spec { background: transparent; }
+
+  /* Bedienung: klar, mit Lichtkante. --_lens setzt odsv.js bei [data-odsv-lens], wo der Browser Brechung kann */
+  :root:where(:not([data-material="classic"])) :is(.odsv-glass, .odsv-segmented, .odsv-pill, .odsv-icon-btn, .odsv-btn--ghost, .odsv-btn--secondary):not(:is(.odsv-card, .odsv-kpi, .odsv-chart, .odsv-table-wrap, .odsv-glass, .odsv-sheet__panel, .odsv-topbar__inner, .odsv-topbar__progress, .odsv-sidebar) *) {
+    background: var(--_control, var(--odsv-glass-control-base)); border-color: transparent;
+    -webkit-backdrop-filter: blur(var(--odsv-glass-blur-control)) saturate(var(--odsv-glass-saturate-control)) brightness(var(--odsv-glass-dim-control));
+    backdrop-filter: var(--_lens, blur(var(--odsv-glass-blur-control))) saturate(var(--odsv-glass-saturate-control)) brightness(var(--odsv-glass-dim-control));
+    box-shadow: inset 1px 1px .5px -.5px var(--odsv-glass-edge-bright), inset -1px -1px .5px -.5px var(--odsv-glass-edge-bright), inset 0 0 0 .5px var(--odsv-glass-edge-soft), var(--odsv-glass-shadow-control);
+  }
+  :root:where(:not([data-material="classic"])) :is(.odsv-pill, .odsv-icon-btn, .odsv-btn--ghost, .odsv-btn--secondary):not(:is(.odsv-card, .odsv-kpi, .odsv-chart, .odsv-table-wrap, .odsv-glass, .odsv-sheet__panel, .odsv-topbar__inner, .odsv-topbar__progress, .odsv-sidebar) *):hover { background: var(--_control-hover, var(--odsv-glass-control-hover)); }
+  :root:where(:not([data-material="classic"])) .odsv-btn--secondary { color: var(--odsv-color-text-primary); }
+  /* Bedienung IN einer Fläche: Mulde statt zweitem Glas */
+  :root:where(:not([data-material="classic"])) :is(.odsv-card, .odsv-kpi, .odsv-chart, .odsv-table-wrap, .odsv-glass, .odsv-sheet__panel, .odsv-topbar__inner, .odsv-topbar__progress, .odsv-sidebar) :is(.odsv-segmented, .odsv-pill, .odsv-icon-btn, .odsv-btn--ghost, .odsv-btn--secondary) { background: var(--odsv-glass-well-base); border-color: transparent; color: var(--odsv-color-text-primary); }
+  :root:where(:not([data-material="classic"])) :is(.odsv-card, .odsv-kpi, .odsv-chart, .odsv-table-wrap, .odsv-glass, .odsv-sheet__panel, .odsv-topbar__inner, .odsv-topbar__progress, .odsv-sidebar) :is(.odsv-pill, .odsv-icon-btn, .odsv-btn--ghost, .odsv-btn--secondary):hover { background: var(--odsv-glass-well-hover); }
+  :root:where(:not([data-material="classic"])) .odsv-glass .odsv-segmented { background: transparent; padding: 0; }
+
+  /* Auswahl: helle Lupe statt Gelb – Gelb gehört der Hauptaktion */
+  :root:where(:not([data-material="classic"])) .odsv-segmented { border-radius: var(--odsv-radius-pill); }
+  :root:where(:not([data-material="classic"])) .odsv-segmented__item { color: var(--odsv-color-text-secondary); }
+  :root:where(:not([data-material="classic"])) .odsv-segmented__item:is([aria-checked="true"], [aria-pressed="true"]) { background: var(--odsv-glass-lens); color: var(--odsv-color-text-primary); box-shadow: var(--odsv-glass-shadow-lens), inset 0 1px 0 var(--odsv-glass-edge-soft); }
+  :root:where(:not([data-material="classic"])) .odsv-pill.odsv-pill:is([aria-pressed="true"], .is-selected):not(#_) { background: var(--odsv-color-text-primary); color: var(--odsv-color-bg-base); }
+  :root:where(:not([data-material="classic"])) .odsv-tab[aria-selected="true"]::after { background: currentColor; }
+  :root:where(:not([data-material="classic"])) .odsv-btn--primary { box-shadow: inset 0 1px 0 var(--odsv-glass-edge-soft), var(--odsv-glass-shadow-action); }
+
+  /* Schrift: normale Schreibweise, enge Laufweite */
+  /* Querformat: Motiv rückt nach rechts, damit die Wortmarke auch in schmalen Karten frei steht */
+  :root:where(:not([data-material="classic"])) .odsv-signet-card--landscape .odsv-signet-card__svg { left: 18%; width: 82%; }
+  :root:where(:not([data-material="classic"])) :is(.odsv-display, .odsv-h1, .odsv-h2, .odsv-eyebrow, .odsv-label, .odsv-kpi__label, .odsv-spec__label, .odsv-check__title, .odsv-facts dt, .odsv-brand__name, .odsv-wordmark, .odsv-callout__label, .odsv-field__label, .odsv-badge, .odsv-table th, .odsv-label3d, .odsv-diagram-label, .odsv-axis-title, .odsv-data-pill-text) { text-transform: none; letter-spacing: normal; }
+  :root:where(:not([data-material="classic"])) :is(.odsv-display, .odsv-h1, .odsv-h2) { font-weight: var(--odsv-font-weight-bold); letter-spacing: var(--odsv-text-display-tracking); line-height: 1.08; }
+  :root:where(:not([data-material="classic"])) .odsv-eyebrow { font-size: var(--odsv-font-size-15); font-weight: var(--odsv-font-weight-semibold); color: var(--odsv-color-text-secondary); }
+  :root:where(:not([data-material="classic"])) .odsv-kpi__label { font-size: var(--odsv-font-size-14); font-weight: var(--odsv-font-weight-semibold); color: var(--odsv-color-text-secondary); }
+  :root:where(:not([data-material="classic"])) .odsv-table thead th { font-size: var(--odsv-font-size-13); font-weight: var(--odsv-font-weight-semibold); color: var(--odsv-color-text-muted); }
+  :root:where(:not([data-material="classic"])) .odsv-kpi--lead .odsv-kpi__value { color: var(--odsv-color-text-primary); }
+
+  /* Navigation schwebt: Top-Bar und Seitenleiste sind je EIN Glas */
+  :root:where(:not([data-material="classic"])) .odsv-topbar { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding: calc(var(--odsv-space-3) + env(safe-area-inset-top)) var(--odsv-space-3) 0; }
+  :root:where(:not([data-material="classic"])) :is(.odsv-topbar__inner, .odsv-sidebar) {
+    background: var(--odsv-glass-control-base);
+    -webkit-backdrop-filter: blur(var(--odsv-glass-blur-bar)) saturate(var(--odsv-glass-saturate-control)) brightness(var(--odsv-glass-dim-control)); backdrop-filter: blur(var(--odsv-glass-blur-bar)) saturate(var(--odsv-glass-saturate-control)) brightness(var(--odsv-glass-dim-control));
+    box-shadow: inset 1px 1px .5px -.5px var(--odsv-glass-edge-bright), inset -1px -1px .5px -.5px var(--odsv-glass-edge-bright), inset 0 0 0 .5px var(--odsv-glass-edge-soft), var(--odsv-glass-shadow-control);
+  }
+  :root:where(:not([data-material="classic"])) .odsv-topbar__inner { position: relative; min-height: 56px; border-radius: var(--odsv-radius-card); padding-inline: var(--odsv-space-4) var(--odsv-space-2); }
+  :root:where(:not([data-material="classic"])) .odsv-topbar__progress { padding-inline: var(--odsv-space-4); background: var(--odsv-glass-content-solid); border-radius: 0 0 var(--odsv-radius-card-sm) var(--odsv-radius-card-sm); }
+  :root:where(:not([data-material="classic"])) .odsv-topbar__progress:first-child { border-radius: var(--odsv-radius-card-sm) var(--odsv-radius-card-sm) 0 0; }
+  :root:where(:not([data-material="classic"])) .odsv-topbar__meta { margin-top: 0; }
+  :root:where(:not([data-material="classic"])) .odsv-topbar__progress .odsv-eyebrow { color: var(--odsv-color-text-primary); }
+  :root:where(:not([data-material="classic"])) .odsv-nav__link { color: var(--odsv-color-text-secondary); }
+  :root:where(:not([data-material="classic"])) .odsv-sidebar { border: 0; }
+  :root:where(:not([data-material="classic"])) .odsv-sidebar__link { border-radius: var(--odsv-radius-inset); color: var(--odsv-color-text-secondary); }
+  :root:where(:not([data-material="classic"])) .odsv-sidebar__link:hover { background: var(--odsv-glass-well-base); }
+  :root:where(:not([data-material="classic"])) .odsv-nav--stacked .odsv-nav__link:is([aria-current="page"], [aria-current="true"]),
+  :root:where(:not([data-material="classic"])) .odsv-sidebar__link[aria-current="page"] { background: var(--odsv-glass-lens); color: var(--odsv-color-text-primary); }
+  :root:where(:not([data-material="classic"])) .odsv-sidebar__link[aria-current="page"]::before { display: none; }
+
+  /* Übrige Komponenten */
+  :root:where(:not([data-material="classic"])) .odsv-table--hover tbody tr:hover > * { background: var(--odsv-glass-well-base); }
+  :root:where(:not([data-material="classic"])) .odsv-badge { border-color: transparent; }
+  :root:where(:not([data-material="classic"])) .odsv-callout { border-color: transparent; border-radius: var(--odsv-radius-inset); }
+  :root:where(:not([data-material="classic"])) .odsv-callout:not(:is(.odsv-card, .odsv-chart) *) { background-image: linear-gradient(var(--_content, var(--odsv-color-surface-1)), var(--_content, var(--odsv-color-surface-1))); }
+}
+@media screen and (max-width: 767.98px) {
+  :root:where(:not([data-material="classic"])) .odsv-topbar__nav { margin-top: var(--odsv-space-2); background: var(--odsv-glass-content-solid); border: 0; border-radius: var(--odsv-radius-card-sm); }
+}
+@media screen and (min-width: 768px) {
+  :root:where(:not([data-material="classic"])) .odsv-topbar__nav .odsv-nav__link:is(:hover, [aria-current="page"]) { background: var(--odsv-glass-well-base); }
+}
+@media screen and (min-width: 1024px) {
+  :root:where(:not([data-material="classic"])) .odsv-sidebar { top: 80px; height: calc(100vh - 92px); margin: var(--odsv-space-3) 0 var(--odsv-space-3) var(--odsv-space-3); border-radius: var(--odsv-radius-card); }
+}
+@media screen and (forced-colors: active) {
+  :root:where(:not([data-material="classic"])) :is(.odsv-glass, .odsv-card, .odsv-kpi, .odsv-chart, .odsv-step, .odsv-table-wrap, .odsv-segmented, .odsv-pill, .odsv-btn, .odsv-icon-btn, .odsv-badge, .odsv-callout, .odsv-sidebar, .odsv-topbar__inner) { border: var(--odsv-border-width-hairline) solid CanvasText; }
 }

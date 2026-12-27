@@ -97,8 +97,21 @@ def walk(o, path, theme):
             if not path and k == 'theme':
                 for th, sub in v.items(): walk(sub, [], th)
                 continue
+            if not path and k == 'material':
+                for mode in ('all', 'dark', 'light'): walk(v['glass'][mode], [], 'glass' if mode == 'all' else 'glass-' + mode)
+                continue
             walk(v, path + [k], theme)
 walk(tok, [], 'dark')
+# dark/light nennen die Werte, die im Web gelten (Material Glas); abweichende Grundwerte stehen als classic-dark/classic-light daneben
+for e in flat.values():
+    over = {th: e.pop('glass-' + th, None) for th in ('dark', 'light')}; both = e.pop('glass', None)
+    old = {'dark': e.get('dark'), 'light': e.get('light', e.get('dark'))}
+    for th in ('dark', 'light'):
+        new = over[th] if over[th] is not None else both
+        if new is None: continue
+        if isinstance(new, dict) and isinstance(old[th], dict): new = {**old[th], **new}
+        if new != old[th] and not e['path'].startswith('glass.'): e['classic-' + th] = old[th]
+        e[th] = new
 pj = json.loads((ROOT / 'tokens' / 'pptx.json').read_text())
 roles = json.loads((ROOT / 'pptx' / '_build' / 'roles.json').read_text())
 spec_by_id = {l['name']: l for l in pj['layouts']}

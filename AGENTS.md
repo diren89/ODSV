@@ -1,6 +1,6 @@
 # ODSV – Anleitung für AI-Agents
 
-ODSV 1.4.0 ist ein dunkles, markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Es setzt auf gesperrte Versalien-Headlines, genau einen gelben Akzent, dunkle Karten mit großen Radien und Line-Art. Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
+ODSV 2.0.0 ist ein markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Im Web gilt das Material Glas: durchscheinende Bedienung, deckende Karten, Headlines in normaler Schreibweise, Gelb nur für die Hauptaktion. Du musst dafür nichts einschalten. Folien und Druck nutzen den Stil classic (dunkel, gesperrte Versalien). Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
 
 <!-- odsv-cli -->
 **Schnellster Einstieg:** `python3 tools/odsv.py build "<Zweck>"` nennt Vorlage, Komponenten, Diagrammformen, Signet und Prüfschritte für dein Vorhaben. Details ohne Volltext: `component <id>`, `chart <id>`, `search <Begriff>`, `list`; `--json` für Maschinen. Die CLI liest nur `catalog/`, braucht nur Python und fragt nie zurück. Die Regeln dieser Datei gelten weiter.
@@ -48,6 +48,10 @@ Was soll entstehen?
 │    → pptx/odsv_pptx.py (Deck) · Beispiel templates/deck_example.py · d.check() + render_png ansehen
 ├─ Dokument (Docs, Word, PDF)
 │    → helles Theme (SPEC 3.2): Text #000, Akzent nur als Linie #8A7200 oder Text #6B5800
+├─ Bisheriger Stil bis 1.x (nur auf Wunsch der Auftraggebenden)
+│    → gleiche Vorlage · data-material="classic" an <html> · Headlines dann höchstens 24 Zeichen · SPEC 3.4
+├─ Bestehende ODSV-Seite, Dashboard oder Theme auf die aktuelle Version bringen
+│    → python3 tools/migrate.py PFAD (Bericht) · --to KOPIE zeigen · nach Freigabe --write · Themes: tokens/theme-glass.css · MIGRATION.md
 ├─ Einzelne Komponente in bestehendes Projekt
 │    → tokens.css + odsv.css einbinden · Markup aus components.json → examples[0].html übernehmen
 └─ ODSV selbst ändern (Token, Komponente, Diagrammform, Doku)
@@ -64,7 +68,7 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 2. Nur Klassen aus `catalog/classes.json` (klasse). Keine Farben im `style`-Attribut, nur `var(--odsv-…)` (token).
 3. Genau **ein** `.odsv-btn--primary` je Ansicht (Sektion, Dialog) (primaer).
 4. Buttons: Verb plus Ziel, nie „OK“, „Weiter“ oder „Hier klicken“ (buttontext). Jedes Bedienelement hat einen Namen (name).
-5. Headlines **nicht in Versalien tippen**, das CSS setzt sie (versalien). Höchstens 24 Zeichen und 3 Wörter (headline).
+5. Headlines **nicht in Versalien tippen** (versalien). Höchstens 44 Zeichen, im Material classic 24 (headline).
 6. Dreiklang: `.odsv-eyebrow` → `.odsv-display` oder `.odsv-h1` → `.odsv-sub` (dreiklang). Genau ein `<h1>`, keine übersprungenen Ebenen (ueberschriften).
 7. Diagramme in `<figure class="odsv-chart">`: Titel als **Aussage**, SVG mit `aria-label`, Fuß „Quelle: … · Stand …“ (diagramm). Form nach Aufgabe der Daten (SPEC 7.3), Tabellenansicht über `[data-odsv-chart-table]` anbieten.
 8. Tabellen in `.odsv-table-wrap` mit `<caption>` (tabelle). Felder mit `<label>` (formular). Bilder mit `alt` (alt).
@@ -72,6 +76,7 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 10. Kein seitliches Scrollen bei 390 px (ueberlauf). Auf Touch sind alle Ziele mindestens 44 px groß (erledigt `odsv.css`).
 11. Icons dekorativ mit `aria-hidden="true"`, allein stehend mit Namen (icon). Höchstens eine gelbe Icon-Kachel je Ansicht (akzent).
 12. Wortmarke in der Top-Bar höchstens ca. 24 Zeichen; Seitentitel gehören in die Headline-Gruppe, Projekttitel nur mit `.odsv-brand--title` (wortmarke).
+13. Glas ist Standard, kein Attribut nötig. Kein Glas auf Glas; `.odsv-scene` (Himmel) höchstens zweimal, nur an Kopf und Schluss einer Website, nie auf Dashboards oder Detailseiten (material). `data-material="classic"` nur auf Wunsch und nur an `<html>`.
 
 ### 3.1 Meldung → Behebung
 
@@ -85,8 +90,8 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 | `primaer` | Fehler | mehr als ein `.odsv-btn--primary` in einer Sektion/einem Dialog | weitere auf `--secondary` oder `--ghost` |
 | `name` | Fehler | Button oder Link ohne Text/`aria-label` | sichtbaren Text oder `aria-label` ergänzen |
 | `buttontext` | Warnung | „OK“, „Weiter“, „Hier klicken“ u. ä. | Verb + Ziel: „Bericht öffnen“ |
-| `versalien` | Warnung | Headline im Quelltext in Großbuchstaben | normal schreiben; das CSS versalisiert |
-| `headline` | Warnung | Headline über 24 Zeichen oder 3 Wörter | kürzen; Erklärung in den Zweitsatz |
+| `versalien` | Warnung | Headline im Quelltext in Großbuchstaben | normal schreiben; in classic versalisiert das CSS |
+| `headline` | Warnung | Headline über 44 Zeichen (classic: 24) | kürzen; Erklärung in den Zweitsatz |
 | `dreiklang` | Warnung | Headline ohne `.odsv-sub` direkt danach | Zweitsatz ergänzen (1 Satz, ≤ 90 Zeichen) |
 | `ueberschriften` | Warnung | Ebene übersprungen oder nicht genau ein `<h1>` | Ebenen lückenlos; Klasse ≠ Element (`<h2 class="odsv-h1">` ist erlaubt) |
 | `alt` | Fehler | `<img>` ohne `alt` | Inhalt beschreiben; dekorativ `alt=""` |
@@ -97,6 +102,7 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 | `warnung` | Fehler | Warn-Callout im Akkordeon | Warnung vor den Schritt, voll ausgeschrieben |
 | `akzent` | Warnung | mehrere gelbe Icon-Kacheln (`.odsv-tile--accent`) | eine behalten, Rest `.odsv-tile` |
 | `wortmarke` | Warnung | `.odsv-brand__name` länger als 24 Zeichen ohne `.odsv-brand--title` | kurze Marke, Seitentitel in die Headline-Gruppe; Projekttitel mit `.odsv-brand--title` |
+| `material` | Fehler / Warnung | `data-material` mit anderem Wert als `glass` oder `classic` oder nicht an `<html>`; `.odsv-glass` oder `.odsv-scene` in Karte oder Glas; Szene in `.odsv-app`; mehr als zwei Szenen | Attribut entfernen (Glas ist Standard) oder `classic` an `<html>`; Element aus der Karte herauslösen; Szene auf Arbeitsflächen entfernen |
 | `konsole` | Fehler | Fehler in der Browser-Konsole (Skript, fehlende Datei) | Pfade zu `odsv.js`/`odsv-charts.js` prüfen, Skriptfehler beheben |
 | `ueberlauf` | Fehler | Seite scrollt seitlich (390 px) | breite Inhalte in `.odsv-table-wrap`/`.odsv-scroll-x`, Raster mobil `odsv-col-12`; lange Badges als Text, Status-KPI mit mehreren Wörtern mobil `odsv-col-12` |
 
@@ -104,13 +110,14 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 
 - Gelb als Fläche hinter Text, als Dekor oder als zweiten Akzent einsetzen. Im hellen Theme nie Gelb auf Weiß.
 - Den Signet-Verlauf (Pink → Gelb) außerhalb von Hero oder Titelfolie verwenden, Signet-Varianten mischen oder eigene Signets zeichnen (neue nur über `tools/build_signets.py`).
-- Schatten unter Karten setzen; Tiefe entsteht nur über Flächenstufen `surface-1…3`.
+- Eigene Schatten setzen; das Material bringt sie mit (`glass.shadow.*`).
+- Glas von Hand nachbauen (`backdrop-filter`, `rgba`-Flächen) oder `data-material="classic"` ungefragt setzen.
 - Fremde Marken, Logos, Fotos realer Personen oder Webfonts von CDNs einbinden.
 - Zahlen erfinden. Beispieldaten kennzeichnen („Quelle: Beispieldaten“).
 - Begriffe aus anderen Projekten übernehmen. Inhalte gehören zum Thema der Aufgabe und sind fachlich korrekt.
 - `odsv-*`-Klassen, Tokens, Icons oder Signets erfinden. Fehlt etwas: Abschnitt 11.
 - Paletten mischen: Zugehörigkeit `dv-1…7`, Menge `dv-seq-1…6`, Richtung `dv-div-*` – je Diagramm genau eine Palette (plus `dv-context`).
-- Diagrammfarben umsortieren. Die Reihenfolge ist fest: `dv-1` Gelb, `dv-2` Blau, `dv-3` Pink, `dv-4` Türkis, `dv-5` Orange, `dv-6` Violett, `dv-7` Grün.
+- Diagrammfarben umsortieren. Die Reihenfolge ist fest: `dv-1` Pink, `dv-2` Blau, `dv-3` Gold, `dv-4` Türkis, `dv-5` Orange, `dv-6` Violett, `dv-7` Grün (in classic ist `dv-1` Gelb und `dv-3` Pink).
 
 ## 5. Arbeitsablauf
 
@@ -169,7 +176,7 @@ d.save('out.pptx'); d.render_png('vorschau')   # danach jede PNG ansehen
 | Element | Grenze |
 |---|---|
 | Eyebrow | 1–4 Wörter |
-| Headline Web | 1–3 Wörter, ≤ 24 Zeichen, ≤ 2 Zeilen |
+| Headline Web | ≤ 44 Zeichen, ≤ 2 Zeilen (classic: 1–3 Wörter, ≤ 24 Zeichen) |
 | Folientitel | ≤ 34 Zeichen je Zeile (28 pt, 0,15 em) |
 | Titelfolie / Display | ≤ 12 Zeichen je Zeile, 2 Zeilen |
 | Zweitsatz | 1 Satz, ≤ 90 Zeichen |
@@ -221,6 +228,7 @@ Zahlen: deutsches Format (1.284; 2,1), Einheit mit geschütztem Leerzeichen, „
 | Stand, Quellen, Impressum am Seitenende | `footer` |
 | nur vorlesen, Abstand oben, ausblenden, Druck | `utilities` |
 | Beschriftung auf Bild/3D | `label3d` |
+| durchscheinende Bedienung im Glas-Stil, Himmel hinter dem Seitenkopf | `glass` (Standard; Szene nur am Einstieg, SPEC 3.4) |
 | Markenmoment | `signet` (einmal; Variante nach Kernthema: `#odsv-signet-ai`, `-network`, `-data`, `-code`, `-swarm`, `-mountains`, `-bike`, `-outdoor`, `-route`; im Zweifel Basis) |
 
 ## 8. Fertig, wenn
@@ -250,6 +258,7 @@ Welche Datei Quelle ist und welche erzeugt wird: Tabelle in `CLAUDE.md`.
 - Die PowerPoint-Vorlage gibt es nur dunkel. Die Fortschrittsleiste auf Folien hat fest 7 Segmente. Getestet ist die Vorlage mit LibreOffice, nicht mit PowerPoint selbst.
 - Das helle Theme ist rechnerisch und per Screenshot geprüft, aber nicht in einem echten Projekt abgenommen.
 - Kleine Vielfache (`multiples`) haben keine Pfeiltasten-Navigation; ihre Werte stehen in der Tabellenansicht. Diagramme zeichnen nur im Browser (`odsv-charts.js`); für Folien gilt `d.chart` im PowerPoint-Helfer.
+- Das Material Glas gibt es nur fürs Web; die PowerPoint-Vorlage bleibt im Stil classic. Website und Folien eines Projekts sehen deshalb verschieden aus. Lichtbrechung am Rand zeigt nur Chromium. Geprüft ist es mit Chrome und den Engines WebKit und Firefox (Playwright), nicht auf echten älteren Telefonen.
 - Toasts blendet die Anwendung selbst aus; `odsv.js` übernimmt das nicht.
 - Von der Icon-Pflichtliste fehlen Pfeil links/oben/unten, Vollbild und Drehen (SPEC 10.4).
 

@@ -1,4 +1,4 @@
-# ODSV 1.4.0 – Komponentenkatalog
+# ODSV 2.0.0 – Komponentenkatalog
 
 > Erzeugt von `tools/build_catalog.py` aus `catalog/src/components.meta.py`, `web/odsv.css` und `web/index.html`. Nicht von Hand ändern.
 > Maschinenlesbar: `catalog/components.json`. Gültige Klassen: `catalog/classes.json`.
@@ -10,7 +10,7 @@
 | [Icon](#icon) | `.odsv-icon` | Line-Icons aus dem Sprite web/icons. |
 | [Button](#button) | `.odsv-btn` `.odsv-icon-btn` | Handlungen auslösen. |
 | [Link](#link) | `.odsv-link` `.odsv-textbtn` | Navigation im Text oder leise Nebenaktion („Überspringen“). |
-| [Karte](#card) | `.odsv-card` | Gruppiert zusammengehörige Inhalte auf einer Fläche (surface-1, 1-px-Rand, Radius 28). |
+| [Karte](#card) | `.odsv-card` | Gruppiert zusammengehörige Inhalte auf einer Fläche (surface-1, deckend, Radius 28). |
 | [KPI- und Spec-Kachel](#kpi) | `.odsv-kpi` `.odsv-trend` `.odsv-spec` `.odsv-specs` | Kennzahl mit Label, Einheit, Veränderung und Bezug (. |
 | [Schritt-Karte](#step) | `.odsv-step` | Nummerierte Schritte einer Anleitung oder eines Ablaufs. |
 | [Fortschrittsleiste](#progress) | `.odsv-progress` | Segmentierte Leiste für Kapitel (Links) oder Zähler (Checkliste, Ziel). |
@@ -31,6 +31,7 @@
 | [Diagramm-Rahmen](#chart) | `.odsv-chart` `.odsv-legend` `.odsv-swatch` `.odsv-stackbar` … | Rahmen mit Aussage-Titel, Legende, Zeichenfläche und Quelle; Zeichnen über odsv-charts. |
 | [Analyse-Diagramme](#analysis) | `.odsv-data-cell` `.odsv-data-cell-text` `.odsv-data-bubble` `.odsv-data-outlier` … | Verteilung, Zusammenhang, Abweichung, Rang, Trichter, Heatmap und viele Reihen analysieren. |
 | [Labels für 3D und Diagramme](#label3d) | `.odsv-label3d` `.odsv-marker` `.odsv-stage` `.odsv-leader` … | Pillen mit Hinweislinie über 3D-Bühnen oder Illustrationen; nummerierte Marken für schmale Flächen. |
+| [Material Glas](#glass) | `.odsv-scene` `.odsv-glass` | Standard-Material im Web, ohne Attribut aktiv: Die Bedienung ist durchscheinend, Karten sind deckend. |
 | [Signet und Wortmarke](#signet) | `.odsv-signet-card` `.odsv-signet` `.odsv-signet-arc` `.odsv-signet-dot` … | Markenmoment (Hero, Titelfolie): Basis- oder Themen-Signet (KI, Netzwerk, Daten, Code, Schwarm, Berge, Fahrrad, Outdoor, Route). |
 | [Liste und Fakten](#list-facts) | `.odsv-list` `.odsv-facts` | Aufzählung (Punkte gelb) oder nummerierte Liste; Fakten als <dl>; offene Fragen und Entscheidungsbedarf als nummerierte Listen-Karte in eigener Sektion. |
 | [Headline-Gruppe](#hgroup) | `.odsv-hgroup` | Dreiklang Eyebrow → Headline → Zweitsatz als Block, optional mit Icon-Kachel. |
@@ -47,9 +48,9 @@
 
 | Klasse/Variante | Bedeutung |
 |---|---|
-| `display` | Hero-/Titel-Headline, 28→64 px, Versalien 0,2 em |
-| `h1` | Sektions-Headline, 22→40 px, Versalien |
-| `h2` | Unterabschnitt, 24 px, Versalien 0,12 em |
+| `display` | Hero-/Titel-Headline, 28→64 px, enge Laufweite |
+| `h1` | Sektions-Headline, 22→40 px |
+| `h2` | Unterabschnitt, 24 px |
 | `h3` | Karten-/Block-Headline, normale Schreibweise |
 | `h4` | kleine Überschrift 17 px |
 | `sub` | grauer Zweitsatz unter jeder Headline |
@@ -65,8 +66,8 @@
 
 **Regeln**
 
-- Headline höchstens 3 Wörter / 24 Zeichen / 2 Zeilen.
-- Versalien nur per CSS (text-transform), im Quelltext normale Schreibweise.
+- Headline höchstens 44 Zeichen / 2 Zeilen (classic: 3 Wörter / 24 Zeichen).
+- Im Quelltext immer normale Schreibweise; Versalien setzt nur das Material classic per CSS.
 - Eyebrow ist ein <p>, keine Überschrift; Headline-Ebenen: ein h1 je Seite, h2 je Sektion, h3 in Karten (Klasse ≠ Element: <h2 class="odsv-h1"> ist erlaubt).
 - Lange Wörter: &shy; setzen oder odsv.js einbinden (ODSV.fit verhindert Bruch mitten im Wort).
 - Zahlen, die untereinander stehen oder sich ändern: .odsv-tabular bzw. .odsv-number.
@@ -76,7 +77,7 @@
 - Text nie als Bild.
 - Kontrast: Fließtext ≥ 4,5:1 – .odsv-muted/.odsv-caption nicht auf surface-3.
 
-**Inhaltsgrenzen:** eyebrow: 1–4 Wörter · headline: 1–3 Wörter, ≤ 24 Zeichen · sub: 1 Satz, ≤ 90 Zeichen · body: Absätze ≤ 4 Sätze
+**Inhaltsgrenzen:** eyebrow: 1–4 Wörter · headline: ≤ 44 Zeichen (classic: 1–3 Wörter, ≤ 24) · sub: 1 Satz, ≤ 90 Zeichen · body: Absätze ≤ 4 Sätze
 
 <a id="layout"></a>
 ## Layout-Primitive
@@ -165,8 +166,8 @@
 | Klasse/Variante | Bedeutung |
 |---|---|
 | `btn--primary` | gelb, Haupthandlung, ab 600 px min. 240 px breit |
-| `btn--secondary` | hellgrau, zweite Handlung |
-| `btn--ghost` | dunkel mit Rand, Nebenhandlung |
+| `btn--secondary` | Glas, zweite Handlung |
+| `btn--ghost` | Glas, Nebenhandlung |
 | `btn--danger` | zerstörerische Handlung (rot) |
 | `btn--md` | 44 px hoch |
 | `btn--sm` | 36 px hoch (auf Touch 44 px) |
@@ -233,7 +234,7 @@
 <a id="card"></a>
 ## Karte
 
-**Wofür:** Gruppiert zusammengehörige Inhalte auf einer Fläche (surface-1, 1-px-Rand, Radius 28).
+**Wofür:** Gruppiert zusammengehörige Inhalte auf einer Fläche (surface-1, deckend, Radius 28).
 
 **Nicht für:** Eine Karte als einziger Träger einer Gruppierung bei wichtigen Informationen (Rand ist Dekor); Karten in Karten in Karten.
 
@@ -255,7 +256,7 @@
 **Regeln**
 
 - Aufbau: .odsv-card__label (optional) → .odsv-card__title (h3) → .odsv-card__text → .odsv-card__footer.
-- Kein Schatten; Tiefe nur über Flächenstufen.
+- Keine eigenen Schatten; das Material bringt sie mit.
 - Statusfarbe am Rand nur zusammen mit Wort/Icon im Inhalt.
 
 **Barrierefreiheit**
@@ -440,7 +441,7 @@
 
 | Klasse/Variante | Bedeutung |
 |---|---|
-| `segmented--inverse` | aktiv weiß statt gelb (Gegenwahl) |
+| `segmented--inverse` | nur im Material classic: aktiv weiß statt gelb |
 | `segmented--sm` | klein |
 | `segmented--block` | volle Breite |
 
@@ -493,7 +494,7 @@
 
 **Regeln**
 
-- Label in Versalien (.odsv-check__title), Erklärung grau (.odsv-check__text).
+- Label (.odsv-check__title), Erklärung grau (.odsv-check__text).
 - Gruppen in <fieldset> mit <legend class="odsv-label">.
 
 **Barrierefreiheit**
@@ -591,7 +592,7 @@
 **Regeln**
 
 - Immer in .odsv-table-wrap (role="region", aria-label, tabindex="0") – scrollt seitlich statt die Seite.
-- Zahlen rechtsbündig, Text links; Kopf in Versalien klein.
+- Zahlen rechtsbündig, Text links; Kopf klein.
 
 **Barrierefreiheit**
 
@@ -1130,7 +1131,7 @@
 
 **Verhalten (odsv.js):** window.ODSVCharts.columns|hbars|diverging|funnel|histogram|boxplot|scatter|heatmap|slope|multiples und line mit annotations, target, endLabels – siehe catalog/js-api.md.
 
-**Inhaltsgrenzen:** title: Aussage, ≤ 60 Zeichen · subtitle: Einheit, Bezug, n · Kategorien: hbars bis 12, columns bis 12 Gruppen, heatmap bis 24 Spalten · Reihen: line bis 4, columns bis 4, scatter bis 5 (hell 3), multiples bis 12
+**Inhaltsgrenzen:** title: Aussage, ≤ 60 Zeichen · subtitle: Einheit, Bezug, n · Kategorien: hbars bis 12, columns bis 12 Gruppen, heatmap bis 24 Spalten · Reihen: line bis 4, columns bis 4, scatter bis 3 Farben, multiples bis 12
 
 **Beispiel – Verlauf mit Ereignis und Ziel** (weitere in `components.json`, live: `web/index.html#analyse`)
 
@@ -1183,6 +1184,61 @@
 <span class="odsv-label3d odsv-label3d--static odsv-label3d--bad">Kollision</span>
 <span class="odsv-label3d odsv-label3d--static odsv-label3d--wrong">Falsch</span>
 <span class="odsv-cluster odsv-cluster--2"><span aria-hidden="true" class="odsv-marker">1</span><span class="odsv-body-small">Komponente</span></span>
+```
+
+<a id="glass"></a>
+## Material Glas
+
+**Wofür:** Standard-Material im Web, ohne Attribut aktiv: Die Bedienung ist durchscheinend, Karten sind deckend. .odsv-scene (Himmel) nur für Einstiege: Website-Kopf, Schluss, Kampagnenfläche.
+
+**Nicht für:** Szene auf Dashboards, Detailseiten oder hinter langen Texten; Glas auf Glas; einzelne Komponenten von Hand durchsichtig machen; zwei Materialien auf einer Seite mischen.
+
+| Klasse/Variante | Bedeutung |
+|---|---|
+| `data-material="classic"` | an <html>: Stil bis 1.x für die ganze Seite (schwarz, gesperrte Versalien), nur auf Wunsch |
+| `scene` | Einstiegsfläche mit Himmel und Wellen; Karten darin werden mattes Glas |
+| `scene--top` | erste Szene der Seite: reicht unter die schwebende Top-Bar |
+| `glass` | eigene Bedienleiste als EIN Glas (Kapsel); Umschalter und Buttons darin werden Mulden |
+| `--scene-x / --scene-y` | Stand des Lichts (Standard 78 %) und Höhe der Wellen (Standard 46 %) an .odsv-scene |
+
+**Regeln**
+
+- Arbeitsfläche oder Einstieg: Dashboard, Detailseite und Lesetext ohne Szene; Website-Kopf und Schluss mit Szene.
+- Höchstens zwei Szenen je Seite (Kopf und Schluss).
+- Gelb nur für die Hauptaktion: Auswahl ist eine helle Lupe, in Diagrammen führt Pink (dv-1).
+- Headlines in normaler Schreibweise, bis ca. 44 Zeichen.
+- data-odsv-lens an höchstens sechs Bedienelemente je Ansicht.
+- Keine Signets oder Muster als Hintergrund.
+
+**Barrierefreiheit**
+
+- Kontrast gerechnet gegen jede Szenenfarbe (tools/check_tokens.py), gerendert gemessen mit tools/contrast.js.
+- „Transparenz reduzieren“ und Browser ohne Unschärfe zeigen deckende Flächen, „Kontrast erhöhen“ zusätzlich Ränder.
+- Druck: immer Grundwerte auf Weiß.
+
+**Verhalten (odsv.js):** data-odsv-lens ergänzt Lichtbrechung am Rand (nur Chromium; sonst bleibt die Unschärfe).
+
+**Inhaltsgrenzen:** Headline: bis ca. 44 Zeichen, normale Schreibweise · Szenen: höchstens 2 je Seite
+
+**Beispiel – Arbeitsfläche** (weitere in `components.json`, live: `web/index.html#material`)
+
+```html
+<div class="odsv-section odsv-section--tight" data-theme="light">
+<div class="odsv-container odsv-stack odsv-stack--3">
+<div class="odsv-cluster">
+<div aria-label="Zeitraum" class="odsv-segmented" data-odsv-lens="" data-odsv-segmented="" role="radiogroup">
+<button aria-checked="false" class="odsv-segmented__item" data-value="7" role="radio" type="button">7 Tage</button>
+<button aria-checked="true" class="odsv-segmented__item" data-value="30" role="radio" type="button">30 Tage</button>
+</div>
+<button aria-pressed="true" class="odsv-pill" type="button">Alle Plattformen</button>
+<button class="odsv-btn odsv-btn--ghost odsv-btn--md" type="button">Zeitraum wählen</button>
+</div>
+<div class="odsv-grid odsv-grid--dashboard">
+<div class="odsv-col-12 odsv-col-md-6"><dl class="odsv-kpi"><dt class="odsv-kpi__label">Registrierungen</dt><dd class="odsv-kpi__value">1.284</dd><dd class="odsv-kpi__row"><span class="odsv-trend odsv-trend--positive"><svg aria-hidden="true" class="odsv-icon"><use href="#odsv-icon-trend-up"></use></svg>+4,2 %</span><span class="odsv-kpi__note">ggü. Vorzeitraum · Beispieldaten</span></dd></dl></div>
+<div class="odsv-col-12 odsv-col-md-6"><article class="odsv-card odsv-card--compact"><div class="odsv-stack odsv-stack--3"><h4 class="odsv-card__title">Bedienung in einer Karte</h4><p class="odsv-card__text">Hier wird Glas zur Mulde.</p><div><button class="odsv-btn odsv-btn--ghost odsv-btn--md" type="button">Vorgang öffnen</button></div></div></article></div>
+</div>
+</div>
+</div>
 ```
 
 <a id="signet"></a>
@@ -1280,7 +1336,7 @@
 <div class="odsv-grid">
 <div class="odsv-col-12 odsv-col-md-6"><ul class="odsv-list odsv-card"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>
 <div class="odsv-col-12 odsv-col-md-6"><ol class="odsv-list odsv-list--numbered odsv-card"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>
-<div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>1.4.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
+<div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>2.0.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
 </div>
 ```
 
@@ -1307,7 +1363,7 @@
 - Eine Überschriftenebene je Gruppe; Eyebrow und Zweitsatz sind <p>, nie Überschriften.
 - Icon-Kachel dekorativ: aria-hidden="true".
 
-**Inhaltsgrenzen:** eyebrow: 1–4 Wörter · headline: 1–3 Wörter, ≤ 24 Zeichen · sub: 1 Satz, ≤ 90 Zeichen
+**Inhaltsgrenzen:** eyebrow: 1–4 Wörter · headline: ≤ 44 Zeichen (classic: 1–3 Wörter, ≤ 24) · sub: 1 Satz, ≤ 90 Zeichen
 
 **Beispiel – Headline-Gruppe (Dreiklang)** (weitere in `components.json`, live: `web/index.html#weitere`)
 

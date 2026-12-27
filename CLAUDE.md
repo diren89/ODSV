@@ -20,11 +20,14 @@ Dieses Repository ist das ODSV-Design-System (Websites, Dashboards, Präsentatio
 | Signets | `tools/build_signets.py` |
 | Folien | `pptx/odsv_pptx.py`, `tokens/pptx.json` |
 | Website | `tools/build_site.py`, `tools/site/site.css`, `tools/site/site.js` |
+| Umstieg bestehender Anwendungen | `tools/migrate.py` mit Tests in `tools/migrate-test.py`, Anleitung `MIGRATION.md` |
+| Skill (Claude, OpenCode) | `plugin/odsv-design-system/` – beschreibt Ablauf, nicht Werte; nach Änderung neu speichern |
 | Agent-CLI | `tools/odsv.py` (liest nur `catalog/`; Begriffslisten `SYN_*` beim Hinzufügen von Komponenten/Diagrammen ergänzen) |
+| Material Glas (Standard im Web; Grundwerte = classic, für Folien und Druck) | Werte `tokens.json → glass` und `material.glass`, Stil Abschnitt 12 in `web/odsv.css`; Messung `tools/contrast.js` |
 | Vibe-Tests | `tests/vibe/` (`prompts.json`, verdeckte `expected.json`, `run.py`, `score.py`) |
 | Prüf- und Hilfswerkzeuge | `tools/lint-html.js` (Regeln) mit Tests in `tools/lint-test.js`, `tools/check_docs.py`, `tools/inline.js` (Einzeldatei) |
 
-**Erzeugt (nie von Hand ändern):** `catalog/*.json`, `catalog/COMPONENTS.md`, `web/tokens.css`, `tokens/tokens.css`, `web/signets/*.svg`, `pptx/signets/*.png`, `site/` (nicht eingecheckt).
+**Erzeugt (nie von Hand ändern):** `catalog/*.json`, `catalog/COMPONENTS.md`, `web/tokens.css`, `tokens/tokens.css`, `tokens/theme-glass.css`, `tools/releases.json` (Prüfsummen aus der Git-Historie), `web/signets/*.svg`, `pptx/signets/*.png`, `site/` (nicht eingecheckt).
 
 **Nach jeder Änderung:** `bash tools/validate.sh` (mit `--full` zusätzlich Playwright-Audit mit Screenshots). Der Lauf erzeugt Tokens, Signets, Sprite, Katalog und Website und prüft Tokens, CSS, Doku und HTML. Er scheitert, wenn eine CSS-Wurzel, eine `ODSVCharts`-Funktion oder eine Lint-Regel undokumentiert ist.
 

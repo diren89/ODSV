@@ -2,6 +2,7 @@
 // Aufruf: node tools/lint-test.js
 // Prüft: Quellfassung der Dashboard-Vorlage 0 Fehler · eingebettete Fassung (tools/inline.js) 0 Fehler ·
 // ohne Einbindung Fehler `einbindung` · lange Wortmarke Warnung `wortmarke`, mit .odsv-brand--title keine ·
+// Material Glas in den Vorlagen und falsch verwendet ·
 // langes Badge in KPI-Kachel mobil ohne Überlauf (Gegenprobe ohne Umbruch: Überlauf).
 const fs = require('fs'), os = require('os'), path = require('path');
 const { execFileSync, spawnSync } = require('child_process');
@@ -16,7 +17,7 @@ const bare = path.join(tmp, 'ohne-einbindung.html');
 fs.writeFileSync(bare, fs.readFileSync(src, 'utf8').replace(/<link rel="stylesheet"[^>]*>/g, ''));
 const head = `<!DOCTYPE html><html lang="de" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test</title><link rel="stylesheet" href="${url('web/tokens.css')}"><link rel="stylesheet" href="${url('web/odsv.css')}"></head><body>`;
-const brand = cls => `${head}<header class="odsv-topbar odsv-topbar--static"><div class="odsv-topbar__inner"><a class="odsv-brand${cls}" href="#"><span class="odsv-brand__name">Auswertung Beispielprojekt Nord 2026</span></a></div></header>
+const brand = cls => `${head}<header class="odsv-topbar odsv-topbar--static"><div class="odsv-topbar__inner"><a class="odsv-brand${cls}" href="#"><span class="odsv-brand__name">Auswertung Beispielprojekt Nord 2026</span></a><div class="odsv-topbar__actions"><button class="odsv-icon-btn" type="button" aria-label="Theme wechseln"></button><button class="odsv-icon-btn" type="button" aria-label="Menü öffnen"></button></div></div></header>
 <main><header class="odsv-hgroup"><p class="odsv-eyebrow">Test</p><h1 class="odsv-h1">Wortmarke</h1><p class="odsv-sub">Lange Wortmarke in der Top-Bar.</p></header></main></body></html>`;
 const longBrand = path.join(tmp, 'wortmarke-lang.html'), titleBrand = path.join(tmp, 'wortmarke-titel.html');
 fs.writeFileSync(longBrand, brand('')); fs.writeFileSync(titleBrand, brand(' odsv-brand--title'));
@@ -29,7 +30,12 @@ const kpi = extra => `${head}${extra}<main class="odsv-container"><header class=
 const kpiFix = path.join(tmp, 'kpi-badge.html'), kpiNoFix = path.join(tmp, 'kpi-badge-ohne-korrektur.html');
 fs.writeFileSync(kpiFix, kpi('')); fs.writeFileSync(kpiNoFix, kpi('<style>.odsv-kpi .odsv-badge { white-space: nowrap; }</style>'));
 
-const files = [src, inlined, bare, longBrand, titleBrand, kpiFix, kpiNoFix];
+// Material: Vorlagen bestehen auch mit classic; falsche Verwendung wird gemeldet
+const classicOf = f => { const p = path.join(tmp, 'classic-' + path.basename(f)); fs.writeFileSync(p, fs.readFileSync(path.join(root, f), 'utf8').replace('<html ', '<html data-material="classic" ').replace(/(href|src)="\.\.\/web\//g, `$1="${url('web')}/`)); return p; };
+const classic = ['templates/dashboard.html', 'templates/detail.html', 'templates/website.html'].map(classicOf);
+const glassBad = path.join(tmp, 'glas-falsch.html');
+fs.writeFileSync(glassBad, head.replace('<html ', '<html data-material="milch" ') + '<main><div class="odsv-card"><div class="odsv-glass">x</div></div><div data-material="classic">y</div></main></body></html>');
+const files = [...classic, glassBad, src, inlined, bare, longBrand, titleBrand, kpiFix, kpiNoFix];
 const run = spawnSync('node', [path.join(__dirname, 'lint-html.js'), ...files, '--json'], { encoding: 'utf8' });
 let report;
 try { report = JSON.parse(run.stdout); } catch (e) { console.error('lint-html.js lieferte kein JSON:\n' + run.stdout + run.stderr); process.exit(1); }
@@ -47,6 +53,8 @@ const cases = [
   ['lange Wortmarke ohne Modifikator läuft mobil über (Regel nötig)', has(longBrand, 'ueberlauf'), of(longBrand)],
   ['KPI-Kachel mit langem Badge: mobil kein Überlauf', !has(kpiFix, 'ueberlauf'), of(kpiFix)],
   ['Gegenprobe: ohne Umbruch läuft das Badge mobil über', has(kpiNoFix, 'ueberlauf'), of(kpiNoFix)],
+  ['Material classic: drei Vorlagen mit 0 Fehlern', classic.every(f => errs(f).length === 0), classic.flatMap(errs)],
+  ['Material falsch verwendet: drei Fehler material', errs(glassBad).filter(x => x.rule === 'material').length === 3, of(glassBad)],
 ];
 let failed = 0;
 for (const [name, ok, detail] of cases) {

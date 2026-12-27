@@ -1,4 +1,4 @@
-/* ODSV v1.3 – Verhalten (optional, ohne Abhängigkeiten). Gestaltung liegt vollständig in odsv.css.
+/* ODSV v2.0 – Verhalten (optional, ohne Abhängigkeiten). Gestaltung liegt vollständig in odsv.css.
    Einbindung im <head> ohne defer, damit das gespeicherte Theme ohne Flackern gesetzt wird.
    Hooks (data-Attribute):
      [data-odsv-theme-toggle]                       Theme dunkel/hell, gespeichert in localStorage "odsv-theme"
@@ -8,7 +8,8 @@
      [data-odsv-scrollprogress]                     Segmentierte Leiste folgt dem Scroll durch Kapitel
      [data-odsv-nav-toggle]                         Menü der Top-Bar (mobil)
      [data-odsv-sheet-open="#id"] / [data-odsv-sheet-close]   Bottom-Sheet
-     [data-odsv-copy="#id"]                         Text eines Elements kopieren                      */
+     [data-odsv-copy="#id"]                         Text eines Elements kopieren
+     [data-odsv-lens]                               Lichtbrechung am Rand (Material Glas, nur Chromium)        */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -37,7 +38,16 @@
   }
   var saved = store('get', THEME_KEY);
   if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-  window.ODSV = { version: '1.4.0', setTheme: function (t) { setTheme(t, true); } };
+  /* ---- Material (Glas ist Standard; nur für Anwendungen, die beide Stile anbieten) ---- */
+  var MATERIAL_KEY = 'odsv-material';
+  function setMaterial(m, persist) {
+    if (m !== 'glass' && m !== 'classic') return;
+    if (m === 'classic') root.setAttribute('data-material', 'classic'); else root.removeAttribute('data-material');
+    if (persist) { store('set', MATERIAL_KEY, m); if (window.ODSV.fit) window.ODSV.fit(); }
+    document.dispatchEvent(new CustomEvent('odsv:material', { detail: { material: m } }));
+  }
+  window.ODSV = { version: '2.0.0', setTheme: function (t) { setTheme(t, true); }, setMaterial: function (m) { setMaterial(m, true); } };
+  setMaterial(store('get', MATERIAL_KEY), false);
 
   /* ---- Segment-Umschalter ---- */
   function initSegmented(group) {
@@ -252,6 +262,48 @@
     catch (e) { done('Nicht möglich'); }
   }
 
+  /* ---- Lichtbrechung (Material Glas) ----
+     Nur Chromium wertet SVG-Filter in backdrop-filter aus; überall sonst bleibt die Unschärfe aus odsv.css.
+     Setzt --_lens am Element. Aus bei „Transparenz reduzieren“ und „Kontrast erhöhen“. */
+  var SVGNS = 'http://www.w3.org/2000/svg', lensSvg, lensNo = 0, lensRo;
+  var chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(function (b) { return b.brand === 'Chromium'; }));
+  var lensOff = window.matchMedia ? window.matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)') : { matches: true };
+  function lensMap(w, h, r, edge) { // Verschiebungskarte: Rot = x, Grün = y, 128 = keine Verschiebung
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var g = c.getContext('2d'), im = g.createImageData(w, h), d = im.data;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      var px = x + 0.5 - w / 2, py = y + 0.5 - h / 2, qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
+      var ax = Math.max(qx, 0), ay = Math.max(qy, 0), l = Math.sqrt(ax * ax + ay * ay), depth = r - l - Math.min(Math.max(qx, qy), 0);
+      var nx = 0, ny = 0, sx = px < 0 ? -1 : 1, sy = py < 0 ? -1 : 1;
+      if (l > 0) { nx = ax / l * sx; ny = ay / l * sy; } else if (qx > qy) nx = sx; else ny = sy;
+      var t = Math.max(0, 1 - depth / edge), s = 1 - Math.sqrt(Math.max(0, 1 - t * t)), i = (y * w + x) * 4;
+      d[i] = 128 - nx * s * 127; d[i + 1] = 128 - ny * s * 127; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    g.putImageData(im, 0, 0); return c.toDataURL();
+  }
+  function drawLens(el) {
+    var w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+    if (lensOff.matches || root.getAttribute('data-material') === 'classic') { el.style.removeProperty('--_lens'); el._lensKey = ''; return; }
+    var key = w + 'x' + h; if (!w || !h || el._lensKey === key) return; el._lensKey = key;
+    if (!lensSvg) { lensSvg = document.createElementNS(SVGNS, 'svg'); lensSvg.setAttribute('aria-hidden', 'true'); lensSvg.style.cssText = 'position:absolute;width:0;height:0'; document.body.appendChild(lensSvg); }
+    var id = el._lensId || (el._lensId = 'odsv-lens-' + (++lensNo)), old = document.getElementById(id); if (old) old.parentNode.removeChild(old);
+    var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, h / 2, w / 2), edge = Math.min(26, h / 2);
+    var f = document.createElementNS(SVGNS, 'filter');
+    [['id', id], ['x', 0], ['y', 0], ['width', w], ['height', h], ['filterUnits', 'userSpaceOnUse'], ['color-interpolation-filters', 'sRGB']].forEach(function (a) { f.setAttribute(a[0], a[1]); });
+    f.innerHTML = '<feImage href="' + lensMap(w, h, r, edge) + '" x="0" y="0" width="' + w + '" height="' + h + '" result="k"/><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/><feDisplacementMap in="b" in2="k" scale="' + Math.round(edge * 2.4) + '" xChannelSelector="R" yChannelSelector="G"/>';
+    lensSvg.appendChild(f); el.style.setProperty('--_lens', 'url(#' + id + ')');
+  }
+  function initLens(el) {
+    if (!chromium || !window.ResizeObserver || el._lensReady) return; el._lensReady = true;
+    if (!lensRo) {
+      lensRo = new ResizeObserver(function (l) { l.forEach(function (e) { drawLens(e.target); }); });
+      var all = function () { qsa('[data-odsv-lens]').forEach(drawLens); };
+      lensOff.addEventListener('change', all);
+      new MutationObserver(all).observe(root, { attributes: true, attributeFilter: ['data-material'] });
+    }
+    lensRo.observe(el);
+  }
+
   /* ---- Init ---- */
   function once(node, fn) { if (node._odsvReady) return; node._odsvReady = true; fn(node); }
   function scan(ctx) {
@@ -260,6 +312,7 @@
     qsa('[data-odsv-checklist]', ctx).forEach(function (n) { once(n, initChecklist); });
     qsa('[data-odsv-scrollprogress]', ctx).forEach(function (n) { once(n, initScrollProgress); });
     qsa('[data-odsv-nav-toggle]', ctx).forEach(function (n) { once(n, initNavToggle); });
+    qsa('[data-odsv-lens]', ctx).forEach(initLens);
     qsa('.odsv-tooltip', ctx).forEach(function (t) {
       once(t, function () {
         t.addEventListener('mouseleave', function () { t.classList.remove('is-dismissed'); });

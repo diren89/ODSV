@@ -1,6 +1,6 @@
-# ODSV v1.1 – Web-Umsetzung
+# ODSV v2.0 – Web-Umsetzung
 
-Dunkles Design-System (gesperrte Versalien, gelber Akzent, dunkle Karten mit großen Radien, segmentierte Fortschrittsleiste, Verlaufs-Signet). Werte stammen ausschließlich aus `tokens/tokens.css`; Regeln aus `SPEC.md`.
+Material Glas als Standard: durchscheinende Bedienung, deckende Karten mit großen Radien, Gelb für die Hauptaktion. Stil bis 1.x: `<html data-material="classic">`. Werte stammen ausschließlich aus `tokens/tokens.css`; Regeln aus `SPEC.md`.
 
 ## Dateien
 
@@ -55,7 +55,7 @@ Vollständig mit Zweck, Varianten, Regeln und Referenz-Markup: `../catalog/COMPO
 1. Keine Hex-, rgb- oder hsl-Werte in `odsv.css`; jede `var(--odsv-…)` muss in `tokens.css` existieren. Prüfen: `node tools/check-css.js`.
 2. Private Hilfsvariablen heißen `--p` oder `--_x` (kein `odsv`-Präfix, nur lokal).
 3. Ein gelber Primär-Button je Ansicht; Gelb nie als Dekor; Status immer mit Icon und Wort.
-4. Versalien nur per Stil, nie getippt; nie für Fließtext, Warnungen, Fehler.
+4. Versalien nur im Material classic und nur per Stil, nie getippt.
 5. Warnungen stehen in voller Länge vor dem Schritt, nie im Akkordeon.
 6. Breakpoints (Media Queries können kein `var()`): 600 / 768 / 1024 / 1280 px.
 

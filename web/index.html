@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>ODSV v1.3 – Design-System, Web-Umsetzung</title>
-<meta name="description" content="ODSV v1.3: Referenzseite mit Farben, Typografie, Abständen und allen Komponenten als kopierbares HTML.">
+<title>ODSV v2.0 – Design-System, Web-Umsetzung</title>
+<meta name="description" content="ODSV v2.0: Referenzseite mit Farben, Typografie, Abständen und allen Komponenten als kopierbares HTML.">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="odsv.css">
 <link rel="stylesheet" href="docs.css">
@@ -57,7 +57,7 @@
       <svg class="odsv-brand__mark" viewBox="0 0 400 400" aria-hidden="true"><use href="#odsv-signet"/></svg>
       <span class="odsv-brand__name">ODSV</span>
     </a>
-    <span class="odsv-badge odsv-badge--accent docs-version">v1.3</span>
+    <span class="odsv-badge odsv-badge--accent docs-version">v2.0</span>
     <div class="odsv-topbar__actions">
       <button type="button" class="odsv-icon-btn odsv-theme-toggle" data-odsv-theme-toggle aria-pressed="false" aria-label="Helles Theme aktivieren">
         <svg class="odsv-icon odsv-theme-toggle__sun" aria-hidden="true"><use href="#odsv-icon-sun"/></svg>
@@ -81,9 +81,9 @@
     <!-- ================= START ================= -->
     <section class="docs-hero docs-section" id="start" data-nav="Überblick" data-group="Start" style="border-top:0;margin-top:0;padding-top:var(--odsv-space-10)">
       <div class="docs-hero__text">
-        <p class="odsv-eyebrow">Design-System · Version 1.0</p>
+        <p class="odsv-eyebrow">Design-System · Version 2.0</p>
         <h1 class="odsv-display">ODSV</h1>
-        <p class="odsv-sub">Dunkel, gesperrt, ein gelber Akzent.</p>
+        <p class="odsv-sub">Bedienung aus Glas, deckende Karten, ein gelber Akzent.</p>
         <p class="odsv-body">Referenz der Web-Umsetzung: Tokens, Typografie und alle Komponenten live in jedem Zustand, jeweils mit kopierbarem HTML. Mobile-first, Theme dunkel und hell, ohne Bibliothek.</p>
         <div class="odsv-cluster">
           <a class="odsv-btn odsv-btn--primary" href="#farben">Farben ansehen</a>
@@ -136,13 +136,13 @@
       <div class="docs-section__head">
         <p class="odsv-eyebrow">Grundlagen</p>
         <h2 class="odsv-h1">Typografie</h2>
-        <p class="odsv-sub">Systemschrift, gesperrte Versalien für Headlines.</p>
+        <p class="odsv-sub">Systemschrift, enge Laufweite für Headlines.</p>
       </div>
       <div class="docs-type">
-        <div class="docs-type__row"><p class="odsv-eyebrow">Eyebrow über jeder Headline</p><div class="docs-type__meta"><b>.odsv-eyebrow</b><span>11,5 px</span><span>500</span><span>0,2 em</span><span>Versalien</span></div></div>
-        <div class="docs-type__row"><p class="odsv-display">Design-System</p><div class="docs-type__meta"><b>.odsv-display</b><span>28 → 64 px</span><span>600</span><span>0,2 em</span><span>Versalien</span><span>Zeilenhöhe 1,25</span></div></div>
-        <div class="docs-type__row"><p class="odsv-h1">Seitentitel</p><div class="docs-type__meta"><b>.odsv-h1</b><span>22 → 40 px</span><span>600</span><span>0,2 em</span><span>Versalien</span></div></div>
-        <div class="docs-type__row"><p class="odsv-h2">Abschnitt</p><div class="docs-type__meta"><b>.odsv-h2</b><span>24 px</span><span>600</span><span>0,12 em</span><span>Versalien</span></div></div>
+        <div class="docs-type__row"><p class="odsv-eyebrow">Eyebrow über jeder Headline</p><div class="docs-type__meta"><b>.odsv-eyebrow</b><span>11,5 px</span><span>500</span></div></div>
+        <div class="docs-type__row"><p class="odsv-display">Design-System</p><div class="docs-type__meta"><b>.odsv-display</b><span>28 → 64 px</span><span>600</span><span>enge Laufweite</span><span>Zeilenhöhe 1,25</span></div></div>
+        <div class="docs-type__row"><p class="odsv-h1">Seitentitel</p><div class="docs-type__meta"><b>.odsv-h1</b><span>22 → 40 px</span><span>600</span><span>enge Laufweite</span></div></div>
+        <div class="docs-type__row"><p class="odsv-h2">Abschnitt</p><div class="docs-type__meta"><b>.odsv-h2</b><span>24 px</span><span>600</span><span>enge Laufweite</span></div></div>
         <div class="docs-type__row"><p class="odsv-h3">Karten-Headline in normaler Schreibweise</p><div class="docs-type__meta"><b>.odsv-h3</b><span>20 → 24 px</span><span>700</span><span>−0,005 em</span></div></div>
         <div class="docs-type__row"><p class="odsv-h4">Kleine Überschrift</p><div class="docs-type__meta"><b>.odsv-h4</b><span>17 px</span><span>700</span></div></div>
         <div class="docs-type__row"><p class="odsv-sub">Grauer Zweitsatz erklärt in einem Satz.</p><div class="docs-type__meta"><b>.odsv-sub</b><span>17 → 20 px</span><span>400</span><span>muted</span></div></div>
@@ -150,15 +150,15 @@
         <div class="docs-type__row"><p class="odsv-body-small">Erklärtext in Karten und Tabellen.</p><div class="docs-type__meta"><b>.odsv-body-small</b><span>15 px</span><span>400</span></div></div>
         <div class="docs-type__row"><p class="odsv-small">Fußnote, Hinweiszeile, Quelle.</p><div class="docs-type__meta"><b>.odsv-small</b><span>14 px</span><span>400</span></div></div>
         <div class="docs-type__row"><p class="odsv-caption">Achsentext, Zeitstempel – kleinste Größe.</p><div class="docs-type__meta"><b>.odsv-caption</b><span>12 px</span><span>400</span><span>faint</span></div></div>
-        <div class="docs-type__row"><p class="odsv-label">Label in Versalien</p><div class="docs-type__meta"><b>.odsv-label</b><span>13 px</span><span>500</span><span>0,15 em</span></div></div>
+        <div class="docs-type__row"><p class="odsv-label">Label eines Feldes</p><div class="docs-type__meta"><b>.odsv-label</b><span>13 px</span><span>500</span></div></div>
         <div class="docs-type__row"><p class="odsv-number">2</p><div class="docs-type__meta"><b>.odsv-number</b><span>40 → 48 px</span><span>600</span><span>tabular-nums</span></div></div>
         <div class="docs-type__row"><p class="odsv-mono">const odsv = "tokens.css";</p><div class="docs-type__meta"><b>.odsv-mono</b><span>14 px</span><span>Mono</span></div></div>
       </div>
       <div class="docs-block">
-        <h3 class="odsv-h3">Regeln für gesperrte Versalien</h3>
+        <h3 class="odsv-h3">Regeln für Headlines</h3>
         <ul class="odsv-list">
-          <li>Höchstens drei Wörter, 24 Zeichen, zwei Zeilen. Versalien nur per Stil, nie getippt.</li>
-          <li>Nie für Fließtext, Warnungen, Fehlermeldungen oder Tabellenzellen.</li>
+          <li>Höchstens 44 Zeichen und zwei Zeilen, nie in Versalien getippt.</li>
+          <li>Im Material classic: gesperrte Versalien, höchstens drei Wörter und 24 Zeichen.</li>
           <li>Lange Wörter nicht mitten im Wort brechen: Trennstelle mit <code class="odsv-code-inline">&amp;shy;</code> vorgeben oder kürzer formulieren.</li>
           <li>Zahlen untereinander mit <code class="odsv-code-inline">tabular-nums</code>, Einheit mit geschütztem Leerzeichen.</li>
         </ul>
@@ -231,8 +231,8 @@
       </div>
       <div class="docs-radii" id="docs-radii"></div>
       <div class="docs-block">
-        <h3 class="odsv-h3">Ebenen statt Schatten</h3>
-        <p class="docs-note">Tiefe entsteht durch Flächenstufen mit 1-px-Rand. Schatten gibt es nur für Überlagerungen (Sheet, Tooltip).</p>
+        <h3 class="odsv-h3">Ebenen</h3>
+        <p class="docs-note">Karten sind deckende Flächenstufen mit weichem Schatten aus dem Material. Eigene Schatten gibt es nicht.</p>
         <div class="docs-elev">
           <div style="background:var(--odsv-color-bg-base)">Ebene 0<br><code>bg-base</code></div>
           <div style="background:var(--odsv-color-surface-1)">Ebene 1<br><code>surface-1</code></div>
@@ -319,7 +319,7 @@
       <div class="docs-section__head">
         <p class="odsv-eyebrow">Komponente</p>
         <h2 class="odsv-h1">Karte</h2>
-        <p class="odsv-sub">Fläche, 1-px-Rand, großer Radius, kein Schatten.</p>
+        <p class="odsv-sub">Deckende Fläche, großer Radius, weicher Schatten.</p>
       </div>
       <template class="docs-src" data-captions="Standard · Ebene 1|Ebene 2|Klickbar|Kompakt|Akzent|Status Erfolg|Status Warnung|Status Fehler" data-wide="1">
         <div class="odsv-card"><p class="odsv-label odsv-card__label">Vorbereitung</p><h3 class="odsv-card__title">Zugang anlegen</h3><p class="odsv-card__text">Konto erstellen und Rolle festlegen.</p></div>
@@ -1174,6 +1174,67 @@
       </div>
     </section>
 
+    <section class="docs-section" id="material" data-nav="Material Glas" data-group="Komponenten">
+      <div class="docs-section__head">
+        <p class="odsv-eyebrow">Komponente</p>
+        <h2 class="odsv-h1">Material Glas</h2>
+        <p class="odsv-sub">Der Standard im Web.</p>
+      </div>
+      <p class="odsv-body docs-note">Glas gilt ohne weiteres Attribut. Beim Arbeiten bleiben Karten deckend und nur die Bedienung ist Glas. Der Himmel (<code class="odsv-code-inline">.odsv-scene</code>) gehört an den Einstieg. Den Stil bis 1.x schaltet <code class="odsv-code-inline">data-material="classic"</code> an <code class="odsv-code-inline">html</code> ein.</p>
+      <div class="docs-block"><h3 class="odsv-h3">Arbeitsfläche</h3>
+      <template class="docs-src">
+        <div class="odsv-section odsv-section--tight" data-theme="light">
+          <div class="odsv-container odsv-stack odsv-stack--3">
+            <div class="odsv-cluster">
+              <div class="odsv-segmented" role="radiogroup" aria-label="Zeitraum" data-odsv-segmented data-odsv-lens>
+                <button type="button" class="odsv-segmented__item" role="radio" aria-checked="false" data-value="7">7 Tage</button>
+                <button type="button" class="odsv-segmented__item" role="radio" aria-checked="true" data-value="30">30 Tage</button>
+              </div>
+              <button type="button" class="odsv-pill" aria-pressed="true">Alle Plattformen</button>
+              <button type="button" class="odsv-btn odsv-btn--ghost odsv-btn--md">Zeitraum wählen</button>
+            </div>
+            <div class="odsv-grid odsv-grid--dashboard">
+              <div class="odsv-col-12 odsv-col-md-6"><dl class="odsv-kpi"><dt class="odsv-kpi__label">Registrierungen</dt><dd class="odsv-kpi__value">1.284</dd><dd class="odsv-kpi__row"><span class="odsv-trend odsv-trend--positive"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-trend-up"/></svg>+4,2&nbsp;%</span><span class="odsv-kpi__note">ggü. Vorzeitraum · Beispieldaten</span></dd></dl></div>
+              <div class="odsv-col-12 odsv-col-md-6"><article class="odsv-card odsv-card--compact"><div class="odsv-stack odsv-stack--3"><h4 class="odsv-card__title">Bedienung in einer Karte</h4><p class="odsv-card__text">Hier wird Glas zur Mulde.</p><div><button type="button" class="odsv-btn odsv-btn--ghost odsv-btn--md">Vorgang öffnen</button></div></div></article></div>
+            </div>
+          </div>
+        </div>
+      </template>
+      </div>
+      <div class="docs-block"><h3 class="odsv-h3">Einstieg am Tag</h3>
+      <template class="docs-src">
+        <div class="odsv-scene odsv-section odsv-section--tight" data-theme="light">
+          <div class="odsv-container odsv-stack odsv-stack--6">
+            <div class="odsv-stack odsv-stack--3"><h4 class="odsv-h2">Ein Satz zum Nutzen</h4><p class="odsv-sub">Was es ist und für wen.</p></div>
+            <article class="odsv-card odsv-card--compact"><div class="odsv-stack odsv-stack--3"><h5 class="odsv-card__title">Datenimport</h5><p class="odsv-card__text">1.284 Zeilen übernommen. Quelle: Beispieldaten.</p><div><span class="odsv-badge odsv-badge--success"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-check"/></svg>Fertig</span></div></div></article>
+            <div class="odsv-cluster"><button type="button" class="odsv-btn odsv-btn--primary odsv-btn--md">Import prüfen</button>
+              <div class="odsv-segmented" role="radiogroup" aria-label="Zeitraum" data-odsv-segmented data-odsv-lens>
+                <button type="button" class="odsv-segmented__item" role="radio" aria-checked="false" data-value="7">7 Tage</button>
+                <button type="button" class="odsv-segmented__item" role="radio" aria-checked="true" data-value="30">30 Tage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+      </div>
+      <div class="docs-block"><h3 class="odsv-h3">Einstieg bei Nacht</h3>
+      <template class="docs-src">
+        <div class="odsv-scene odsv-section odsv-section--tight" data-theme="dark">
+          <div class="odsv-container odsv-stack odsv-stack--6">
+            <div class="odsv-stack odsv-stack--3"><h4 class="odsv-h2">Ein Satz zum Nutzen</h4><p class="odsv-sub">Was es ist und für wen.</p></div>
+            <article class="odsv-card odsv-card--compact"><div class="odsv-stack odsv-stack--3"><h5 class="odsv-card__title">Datenimport</h5><p class="odsv-card__text">1.284 Zeilen übernommen. Quelle: Beispieldaten.</p><div><span class="odsv-badge odsv-badge--success"><svg class="odsv-icon" aria-hidden="true"><use href="#odsv-icon-check"/></svg>Fertig</span></div></div></article>
+            <div class="odsv-cluster"><button type="button" class="odsv-btn odsv-btn--ghost odsv-btn--md">Import prüfen</button>
+              <div class="odsv-segmented" role="radiogroup" aria-label="Zeitraum" data-odsv-segmented data-odsv-lens>
+                <button type="button" class="odsv-segmented__item" role="radio" aria-checked="false" data-value="7">7 Tage</button>
+                <button type="button" class="odsv-segmented__item" role="radio" aria-checked="true" data-value="30">30 Tage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+      </div>
+    </section>
+
     <section class="docs-section" id="signet" data-nav="Signet und Wortmarke" data-group="Komponenten">
       <div class="docs-section__head">
         <p class="odsv-eyebrow">Komponente</p>
@@ -1307,7 +1368,7 @@
           <div class="odsv-grid">
             <div class="odsv-col-12 odsv-col-md-6"><ul class="odsv-list odsv-card"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>
             <div class="odsv-col-12 odsv-col-md-6"><ol class="odsv-list odsv-list--numbered odsv-card"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>
-            <div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>1.4.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
+            <div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>2.0.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
           </div>
         </template>
       </div>
@@ -1371,7 +1432,7 @@
         <p class="odsv-sub">Kategorial, sequenziell, divergierend, Zustand.</p>
       </div>
       <div class="docs-block"><h3 class="odsv-h3">Kategorial</h3><div class="docs-pal" id="docs-pal-cat"></div>
-        <p class="docs-note">Feste Reihenfolge, nie umsortieren. Gelb (1) ist die betonte Reihe; wer gleich gewichtete Reihen braucht, beginnt bei Blau. Ab der 8. Reihe: „Sonstige“ in Grau. Streudiagramm: dunkel höchstens 5, hell höchstens 3 Farben.</p></div>
+        <p class="docs-note">Feste Reihenfolge, nie umsortieren. Pink (1) ist die betonte Reihe. Ab der 8. Reihe: „Sonstige“ in Grau. Streudiagramm: höchstens 3 Farben.</p></div>
       <div class="docs-block"><h3 class="odsv-h3">Sequenziell</h3><div class="docs-pal" id="docs-pal-seq"></div><p class="docs-note">Menge: im dunklen Theme dunkel = wenig, hell = viel; im hellen Theme umgekehrt.</p></div>
       <div class="docs-block"><h3 class="odsv-h3">Divergierend</h3><div class="docs-pal" id="docs-pal-div"></div><p class="docs-note">Richtung über und unter einer Basis; die Mitte ist neutrales Grau.</p></div>
       <div class="docs-block"><h3 class="odsv-h3">Betonung und Zustand</h3><div class="docs-pal" id="docs-pal-sem"></div><p class="docs-note">Pink, Orange und Grün der kategorialen Palette sind keine Statusfarben. Bedeutet eine Reihe gut oder schlecht, trägt sie Statusfarben mit Icon und Wort.</p></div>
@@ -1385,18 +1446,18 @@
       </div>
       <div class="docs-rules">
         <div class="docs-rule docs-rule--do"><p class="odsv-label">Do</p><ul>
-          <li>Karten in <code class="odsv-code-inline">surface-1</code> mit 1-px-Rand; Tiefe durch Flächenstufen.</li>
-          <li>Ein gelber Button je Ansicht, eine gelbe Zahl je Kachelgruppe.</li>
-          <li>Eyebrow → Versalien-Headline → grauer Zweitsatz.</li>
+          <li>Karten deckend in <code class="odsv-code-inline">surface-1</code>; nur die Bedienung ist Glas.</li>
+          <li>Ein gelber Button je Ansicht, die betonte Diagrammreihe in Pink.</li>
+          <li>Eyebrow → Headline → grauer Zweitsatz.</li>
           <li>Weiße Line-Art, 2–3 px, runde Enden.</li>
           <li>Segmentierte Leiste und Zähler zeigen Fortschritt.</li>
           <li>Bewegung 200–400 ms, eine zur Zeit.</li>
           <li>Warnungen in voller Länge vor dem Schritt.</li>
         </ul></div>
         <div class="docs-rule docs-rule--dont"><p class="odsv-label">Don't</p><ul>
-          <li>Schlagschatten unter Karten, farbige Sektionshintergründe.</li>
+          <li>Glas auf Glas, eigene Schatten, farbige Sektionshintergründe.</li>
           <li>Gelb als Dekor, für „Warnung“ oder als gelber Fließtext.</li>
-          <li>Headline als ganzer Satz in Versalien.</li>
+          <li>Headline getippt in Versalien.</li>
           <li>Stockfotos, 3D-Glanz, Emoji, mehrfarbige Icons.</li>
           <li>Prozentringe, Konfetti, Fortschritt nur über Farbe.</li>
           <li>Federn, Schleifen, Parallax, Scroll-Hijacking.</li>
@@ -1407,13 +1468,14 @@
         <ul class="odsv-list">
           <li>Nur Tokens: <code class="odsv-code-inline">var(--odsv-…)</code>, keine Hex-Werte in <code class="odsv-code-inline">odsv.css</code>.</li>
           <li>Theme: <code class="odsv-code-inline">data-theme="light"</code> an <code class="odsv-code-inline">html</code> oder an einem Teilbereich; Druck schaltet automatisch auf Hell.</li>
+          <li>Material: Glas ist Standard; <code class="odsv-code-inline">data-material="classic"</code> an <code class="odsv-code-inline">html</code> zeigt den Stil bis 1.x.</li>
           <li>Dichte je Seite: <code class="odsv-code-inline">data-density="comfortable | compact | dense"</code> am <code class="odsv-code-inline">body</code>.</li>
           <li>Reduzierte Bewegung: Dauern und Wege werden in den Tokens auf null gesetzt.</li>
         </ul>
       </div>
     </section>
 
-    <footer class="odsv-footer"><div class="odsv-footer__grid"><p>ODSV v1.4.0 · Stand 02.12.2026 · Werte: <code class="odsv-code-inline">tokens/tokens.json</code></p><span class="odsv-wordmark">ODSV</span></div></footer>
+    <footer class="odsv-footer"><div class="odsv-footer__grid"><p>ODSV v2.0.0 · Stand 27.12.2026 · Werte: <code class="odsv-code-inline">tokens/tokens.json</code></p><span class="odsv-wordmark">ODSV</span></div></footer>
   </main>
 </div>
 
