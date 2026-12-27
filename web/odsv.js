@@ -46,7 +46,7 @@
     if (persist) { store('set', MATERIAL_KEY, m); if (window.ODSV.fit) window.ODSV.fit(); }
     document.dispatchEvent(new CustomEvent('odsv:material', { detail: { material: m } }));
   }
-  window.ODSV = { version: '2.0.0', setTheme: function (t) { setTheme(t, true); }, setMaterial: function (m) { setMaterial(m, true); } };
+  window.ODSV = { version: '2.0.1', setTheme: function (t) { setTheme(t, true); }, setMaterial: function (m) { setMaterial(m, true); } };
   setMaterial(store('get', MATERIAL_KEY), false);
 
   /* ---- Segment-Umschalter ---- */

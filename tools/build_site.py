@@ -223,7 +223,7 @@ def page(path, title, body, active, crumbs=(), desc=''):
 <header class="sb-top">
 <button class="odsv-icon-btn sb-menu" type="button" aria-label="Navigation öffnen" aria-expanded="false">{icon('menu')}</button>
 <p class="sb-crumbs">{crumb}</p>
-<button class="odsv-icon-btn sb-theme" type="button" data-odsv-theme-toggle aria-label="Helles Theme aktivieren"><svg class="odsv-icon sb-theme__moon" aria-hidden="true"><use href="#odsv-icon-moon"/></svg><svg class="odsv-icon sb-theme__sun" aria-hidden="true"><use href="#odsv-icon-sun"/></svg></button>
+<button class="odsv-icon-btn odsv-theme-toggle" type="button" data-odsv-theme-toggle aria-label="Helles Theme aktivieren"><svg class="odsv-icon odsv-theme-toggle__sun" aria-hidden="true"><use href="#odsv-icon-sun"/></svg><svg class="odsv-icon odsv-theme-toggle__moon" aria-hidden="true"><use href="#odsv-icon-moon"/></svg></button>
 </header>
 <main class="sb-content" id="inhalt" tabindex="-1">
 {body.replace('{P}', P)}
@@ -615,7 +615,7 @@ def index_page():
     principles = ['**Inhalt deckt, Bedienung schwebt.** Karten sind deckend, nur die Bedienung ist Glas.', '**Ein Akzent, eine Bedeutung.** Gelb heißt „hier handeln“.',
                   '**Dreiklang.** Eyebrow, Headline, grauer Zweitsatz.', '**Linie statt Fläche.** Icons und Illustrationen sind Strichzeichnungen.',
                   '**Fortschritt ist sichtbar.** Segmentierte Leiste, Schrittnummer, Zähler.', '**Ehrlich vor elegant.** Warnungen, Grenzen und Quellen stehen sichtbar da.']
-    hero = (f'<section class="sb-hero"><header class="odsv-hgroup"><p class="odsv-eyebrow">OneDay Super Visuals · Design-System · Version {esc(VERSION)}</p>'
+    hero = (f'<section class="sb-hero"><header class="odsv-hgroup"><p class="odsv-eyebrow">Design-System · Version {esc(VERSION)}</p>'
             f'<h1 class="odsv-display">ODSV</h1><p class="odsv-sub">Bedienung aus Glas, deckende Karten, ein gelber Akzent. Für Websites, Dashboards und Präsentationen.</p>'
             f'<div class="odsv-cluster"><a class="odsv-btn odsv-btn--primary" href="{{P}}komponenten/button.html">Komponenten ansehen</a>'
             f'<a class="odsv-btn odsv-btn--ghost" href="{{P}}downloads.html">{icon("download")}Dateien laden</a></div></header>'

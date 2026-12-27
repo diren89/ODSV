@@ -1,4 +1,4 @@
-# ODSV – Design-System v2.0.0
+# ODSV – Design-System v2.0.1
 
 Bedienung aus Glas, deckende Karten, Gelb nur für die Hauptaktion. Für Websites, Dashboards und Präsentationen. Den Stil bis 1.x (dunkel, gesperrte Versalien) gibt es weiter: `<html data-material="classic">`; Folien nutzen ihn immer.
 
@@ -23,10 +23,11 @@ Beiträge per Zweig und Pull Request nach [`CONTRIBUTING.md`](CONTRIBUTING.md). 
 
 ## Releasenotes
 
-Aktuelle Version: **2.0.0** (27.12.2026). Details in [`SPEC.md`](SPEC.md) Kapitel 14, jede Version ist als Git-Tag (`v1.2.0` usw.) abrufbar.
+Aktuelle Version: **2.0.1** (27.12.2026). Details in [`SPEC.md`](SPEC.md) Kapitel 14, jede Version ist als Git-Tag (`v1.2.0` usw.) abrufbar.
 
 | Version | Datum | Was ist neu |
 |---|---|---|
+| **2.0.1** | 27.12.2026 | **Korrekturen:** Menü-Button der Website sitzt mittig, Sonne/Mond einheitlich, größere Touch-Ziele; die HTML-Prüfung meldet verrutschte Icons in Icon-Buttons. |
 | **2.0.0** | 27.12.2026 | **Glas ist der neue Standard im Web:** durchscheinende Bedienung, deckende Karten, normale Schreibweise, Pink als erste Diagrammfarbe, Himmel für Einstiege. Bestehende Seiten ändern ihr Aussehen; `<html data-material="classic">` behält den bisherigen Stil. Folien und Druck unverändert |
 | 1.4.0 | 02.12.2026 | Agent-CLI `tools/odsv.py` (build, search, component, chart) und Vibe-Tests in `tests/vibe/`, die messen, wie gut Agents mit ODSV bauen. Keine Token-Änderung |
 | 1.3.0 | 30.11.2026 | Dashboards mit Detailseiten: Vorlage `templates/detail.html`, Pager, Seitenrhythmus, Muster „Offene Fragen“, Status-KPI; Korrekturen für Fakten-Karte, Badge und Wortmarke; Einzeldatei mit `tools/inline.js`. Keine Token-Änderung |

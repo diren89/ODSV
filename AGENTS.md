@@ -1,6 +1,6 @@
 # ODSV – Anleitung für AI-Agents
 
-ODSV 2.0.0 ist ein markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Im Web gilt das Material Glas: durchscheinende Bedienung, deckende Karten, Headlines in normaler Schreibweise, Gelb nur für die Hauptaktion. Du musst dafür nichts einschalten. Folien und Druck nutzen den Stil classic (dunkel, gesperrte Versalien). Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
+ODSV 2.0.1 ist ein markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Im Web gilt das Material Glas: durchscheinende Bedienung, deckende Karten, Headlines in normaler Schreibweise, Gelb nur für die Hauptaktion. Du musst dafür nichts einschalten. Folien und Druck nutzen den Stil classic (dunkel, gesperrte Versalien). Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
 
 <!-- odsv-cli -->
 **Schnellster Einstieg:** `python3 tools/odsv.py build "<Zweck>"` nennt Vorlage, Komponenten, Diagrammformen, Signet und Prüfschritte für dein Vorhaben. Details ohne Volltext: `component <id>`, `chart <id>`, `search <Begriff>`, `list`; `--json` für Maschinen. Die CLI liest nur `catalog/`, braucht nur Python und fragt nie zurück. Die Regeln dieser Datei gelten weiter.
@@ -28,7 +28,7 @@ ODSV 2.0.0 ist ein markenneutrales Design-System für **Websites, Dashboards und
 | Folienlayouts, Platzhalter | `catalog/pptx-layouts.json` | Helfer: `pptx/odsv_pptx.py` |
 | Warum, Gestaltungsregeln | `SPEC.md` | Kapitel 2 Ton, 3 Farbe, 4 Typo, 6 Komponenten, 8 Diagramme, 9 Folien |
 
-Die Katalogdateien sind **erzeugt** (Ausnahme: `catalog/js-api.md` wird von Hand gepflegt). Ändere sie nie direkt, siehe Abschnitt 9. Gerendert ansehen: Website `python3 tools/build_site.py` → `site/index.html` (live: https://diren89.github.io/odsv/).
+Die Katalogdateien sind **erzeugt** (Ausnahme: `catalog/js-api.md` wird von Hand gepflegt). Ändere sie nie direkt, siehe Abschnitt 9. Gerendert ansehen: Website `python3 tools/build_site.py` → `site/index.html` (live: https://diren89.github.io/ODSV/).
 
 ## 2. Entscheidungsbaum
 
@@ -95,7 +95,7 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 | `dreiklang` | Warnung | Headline ohne `.odsv-sub` direkt danach | Zweitsatz ergänzen (1 Satz, ≤ 90 Zeichen) |
 | `ueberschriften` | Warnung | Ebene übersprungen oder nicht genau ein `<h1>` | Ebenen lückenlos; Klasse ≠ Element (`<h2 class="odsv-h1">` ist erlaubt) |
 | `alt` | Fehler | `<img>` ohne `alt` | Inhalt beschreiben; dekorativ `alt=""` |
-| `icon` | Warnung | Icon-SVG ohne `aria-hidden` und ohne Namen | dekorativ `aria-hidden="true"`, sonst `role="img"` + `aria-label` |
+| `icon` | Fehler / Warnung | Icon sitzt im Icon-Button nicht mittig oder mehrere sind zugleich sichtbar; Icon-SVG ohne `aria-hidden` und ohne Namen | `display` und `padding` von `.odsv-icon-btn` nicht überschreiben, Theme-Knopf mit `.odsv-theme-toggle`; dekorativ `aria-hidden="true"`, sonst `role="img"` + `aria-label` |
 | `diagramm` | Fehler / Warnung | kein `.odsv-chart__title`, kein `aria-label` am SVG; kein Fuß | Titel als Aussage, `label`-Option setzen, `.odsv-chart__footer` „Quelle: … · Stand …“ |
 | `tabelle` | Fehler / Warnung | Tabelle ohne `.odsv-table-wrap`; ohne `<caption>` | in `<div class="odsv-table-wrap" role="region" tabindex="0" aria-label="…">`; `<caption class="odsv-sr-only">` |
 | `formular` | Fehler | Feld ohne `<label>` | `<label for>` bzw. `.odsv-field__label` |

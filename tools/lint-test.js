@@ -35,7 +35,12 @@ const classicOf = f => { const p = path.join(tmp, 'classic-' + path.basename(f))
 const classic = ['templates/dashboard.html', 'templates/detail.html', 'templates/website.html'].map(classicOf);
 const glassBad = path.join(tmp, 'glas-falsch.html');
 fs.writeFileSync(glassBad, head.replace('<html ', '<html data-material="milch" ') + '<main><div class="odsv-card"><div class="odsv-glass">x</div></div><div data-material="classic">y</div></main></body></html>');
-const files = [...classic, glassBad, src, inlined, bare, longBrand, titleBrand, kpiFix, kpiNoFix];
+// Icon-Button: eigene Klasse überschreibt display → Icon rutscht zur Seite (Fund auf dem iPhone, 2.0.1)
+const iconBtn = css => `${head}<style>${css}</style><main class="odsv-container"><header class="odsv-hgroup"><p class="odsv-eyebrow">Test</p><h1 class="odsv-h1">Icon</h1><p class="odsv-sub">Icon-Button in der Leiste.</p></header>
+<button class="odsv-icon-btn mein-menue" type="button" aria-label="Menü öffnen"><svg class="odsv-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></main></body></html>`;
+const iconFlex = path.join(tmp, 'icon-flex.html'), iconSchief = path.join(tmp, 'icon-schief.html');
+fs.writeFileSync(iconFlex, iconBtn('.mein-menue { display: inline-flex; }')); fs.writeFileSync(iconSchief, iconBtn('.mein-menue { display: inline-flex; justify-content: flex-start; }'));
+const files = [iconFlex, iconSchief, ...classic, glassBad, src, inlined, bare, longBrand, titleBrand, kpiFix, kpiNoFix];
 const run = spawnSync('node', [path.join(__dirname, 'lint-html.js'), ...files, '--json'], { encoding: 'utf8' });
 let report;
 try { report = JSON.parse(run.stdout); } catch (e) { console.error('lint-html.js lieferte kein JSON:\n' + run.stdout + run.stderr); process.exit(1); }
@@ -55,6 +60,8 @@ const cases = [
   ['Gegenprobe: ohne Umbruch läuft das Badge mobil über', has(kpiNoFix, 'ueberlauf'), of(kpiNoFix)],
   ['Material classic: drei Vorlagen mit 0 Fehlern', classic.every(f => errs(f).length === 0), classic.flatMap(errs)],
   ['Material falsch verwendet: drei Fehler material', errs(glassBad).filter(x => x.rule === 'material').length === 3, of(glassBad)],
+  ['Icon-Button mit display: inline-flex bleibt mittig', !has(iconFlex, 'icon'), of(iconFlex)],
+  ['Icon-Button mit verrutschtem Icon: Fehler icon', has(iconSchief, 'icon', 'error'), of(iconSchief)],
 ];
 let failed = 0;
 for (const [name, ok, detail] of cases) {
