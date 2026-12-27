@@ -43,3 +43,7 @@ Aktuelle Version: **2.0.1** (27.12.2026). Details in [`SPEC.md`](SPEC.md) Kapite
 
 `python3 tools/build_site.py` erzeugt `site/`: reines HTML, CSS und JS, läuft direkt per Doppelklick auf `site/index.html` oder auf jedem statischen Host. Zum lokalen Ansehen über HTTP: `python3 -m http.server -d site`.
 Veröffentlichen über GitHub Pages: `.github/workflows/pages.yml` baut und veröffentlicht bei jedem Push auf `main` (einmalig unter Settings → Pages die Quelle „GitHub Actions“ wählen). `site/` wird nicht eingecheckt.
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
