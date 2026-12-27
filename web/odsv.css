@@ -1,4 +1,4 @@
-/* odsv:css v2.0.0 */
+/* odsv:css v2.0.1 */
 /* ==========================================================================
    ODSV v2.0 – Komponentenbibliothek (Web)
    Voraussetzung: tokens.css VOR dieser Datei einbinden.
@@ -258,7 +258,7 @@ code, kbd, samp, pre { font-family: var(--odsv-text-code-family); font-size: var
   background-image: none; cursor: not-allowed; transform: none; pointer-events: none;
 }
 .odsv-icon-btn {
-  display: inline-grid; place-items: center; width: var(--odsv-size-control-md); height: var(--odsv-size-control-md); padding: 0;
+  display: inline-grid; place-items: center; place-content: center; width: var(--odsv-size-control-md); height: var(--odsv-size-control-md); padding: 0;
   border-radius: var(--odsv-radius-control-inner); border: var(--odsv-border-width-hairline) solid var(--odsv-color-action-ghost-border);
   background: var(--odsv-color-action-ghost-bg); color: var(--odsv-color-action-ghost-fg);
   transition: background-color var(--odsv-motion-duration-fast) var(--odsv-motion-easing-standard);

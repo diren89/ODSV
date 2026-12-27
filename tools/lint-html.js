@@ -58,6 +58,12 @@ function rules(valid) {
   // 9 Bilder, Icons, Diagramme
   document.querySelectorAll('img').forEach(i => { if (!i.hasAttribute('alt')) add('error', 'alt', i, '<img> ohne alt.'); });
   document.querySelectorAll('svg.odsv-icon').forEach(s => { if (!s.closest('[aria-hidden="true"]') && !s.getAttribute('aria-label') && !s.querySelector('title')) add('warn', 'icon', s, 'Icon ohne aria-hidden="true" (dekorativ) oder Namen.'); });
+  // Icon allein im Button: sitzt mittig, und es ist genau eines sichtbar (typisch: eigene Klasse überschreibt display)
+  document.querySelectorAll('.odsv-icon-btn,.odsv-btn--icon').forEach(b => { if (!vis(b)) return;
+    const sv = [...b.querySelectorAll('svg')].filter(x => x.getBoundingClientRect().width > 0); if (!sv.length) return;
+    if (sv.length > 1) { add('error', 'icon', b, `${sv.length} Icons gleichzeitig im Icon-Button sichtbar.`); return; }
+    const r = b.getBoundingClientRect(), q = sv[0].getBoundingClientRect(), dx = Math.abs(q.left + q.right - r.left - r.right) / 2, dy = Math.abs(q.top + q.bottom - r.top - r.bottom) / 2;
+    if (dx > 1.5 || dy > 1.5) add('error', 'icon', b, `Icon sitzt ${Math.round(Math.max(dx, dy))} px neben der Mitte – display/padding des Buttons nicht überschreiben.`); });
   document.querySelectorAll('.odsv-chart').forEach(c => { if (!c.querySelector('.odsv-chart__title')) add('error', 'diagramm', c, 'Diagramm ohne Titel (.odsv-chart__title, als Aussage).');
     if (!c.querySelector('.odsv-chart__footer') && !c.closest('[class*=docs-]')) add('warn', 'diagramm', c, 'Diagramm ohne Quelle (.odsv-chart__footer „Quelle: … · Stand …“).');
     c.querySelectorAll('.odsv-chart__plot svg').forEach(s => { if (!s.getAttribute('aria-label')) add('error', 'diagramm', s, 'Diagramm-SVG ohne aria-label (Aussage).'); }); });

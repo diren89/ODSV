@@ -1,5 +1,5 @@
-/* odsv:tokens v2.0.0 */
-/* ODSV Design-Tokens v2.0.0 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nicht von Hand ändern. */
+/* odsv:tokens v2.0.1 */
+/* ODSV Design-Tokens v2.0.1 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nicht von Hand ändern. */
 /* :root = dunkles Theme, Grundwerte und Material classic · [data-theme="light"] = helles Theme · @media print = hell + Druck */
 :root, [data-theme="dark"] {
   color-scheme: dark;

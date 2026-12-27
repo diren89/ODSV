@@ -1,10 +1,10 @@
-# ODSV Design-System 2.0.0
+# ODSV Design-System 2.0.1
 
 > ODSV (OneDay Super Visuals) ist ein markenneutrales Design-System für Websites, Dashboards und Präsentationen. Standard im Web ist das Material Glas: durchscheinende Bedienung, deckende Karten (Radius 28), Headlines in normaler Schreibweise, Gelb (#FFE94D) nur für die Hauptaktion, Pink als erste Diagrammfarbe; dunkles und helles Theme. Folien, Druck und `<html data-material="classic">` zeigen den Stil bis 1.x (schwarz, gesperrte Versalien). Sprache Deutsch. Werte nur über CSS-Variablen `--odsv-*`, Klassen nur aus `catalog/classes.json`.
 
 Schnellster Einstieg: `python3 tools/odsv.py build "<Zweck>"` (Vorlage, Komponenten, Diagramme, Prüfschritte; `--json`).
 
-Einstieg für Agents: AGENTS.md (Entscheidungsbaum, Muss-Regeln, Lint-Meldung → Behebung, Arbeitsablauf, Inhaltsgrenzen, Absicht → Komponente, Definition of Done, „Wenn etwas fehlt“). Arbeiten im Repo selbst: CLAUDE.md (Quellen vs. erzeugte Dateien, Einrichtung), Beiträge per Pull Request nach CONTRIBUTING.md. Gerendert: https://diren89.github.io/odsv/
+Einstieg für Agents: AGENTS.md (Entscheidungsbaum, Muss-Regeln, Lint-Meldung → Behebung, Arbeitsablauf, Inhaltsgrenzen, Absicht → Komponente, Definition of Done, „Wenn etwas fehlt“). Arbeiten im Repo selbst: CLAUDE.md (Quellen vs. erzeugte Dateien, Einrichtung), Beiträge per Pull Request nach CONTRIBUTING.md. Gerendert: https://diren89.github.io/ODSV/
 
 ## Referenz
 - [AGENTS.md](AGENTS.md): Anleitung für AI-Agents

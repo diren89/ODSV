@@ -1,4 +1,4 @@
-# ODSV – Design-System, Spezifikation v2.0.0
+# ODSV – Design-System, Spezifikation v2.0.1
 
 Stand 17.11.2026 · Quelle der Wahrheit für Werte: `tokens/tokens.json` · Diese Datei beschreibt Regeln, nicht Werte. Wo beides steht, gilt das Token.
 
@@ -1131,6 +1131,8 @@ Semantische Versionierung `MAJOR.MINOR.PATCH`, Stand in `tokens.json → $extens
 - Entfernte Tokens bleiben eine MINOR-Version lang als Alias mit `$deprecated` erhalten.
 - Jede Änderung besteht `check_tokens.py`, bevor sie veröffentlicht wird.
 - Produkte nennen die verwendete Version (Kommentar in der CSS-Datei, Notizfeld im Folienmaster).
+
+**v2.0.1 (27.12.2026)** – Korrekturen. `.odsv-icon-btn` zentriert das Icon auch, wenn eine eigene Klasse `display: inline-flex` setzt. `lint-html.js` meldet unter `icon` verrutschte und doppelt sichtbare Icons in Icon-Buttons. Website: Menü-Button mittig, Sonne und Mond wie in den Vorlagen, Touch-Ziele mindestens 44 px, keine Versalien-Etiketten mehr, Kopfleiste deckender.
 
 **v2.0.0 (27.12.2026)** – Material Glas ist der neue Standard im Web (3.4). Bedienung durchscheinend, Karten deckend, normale Schreibweise statt Versalien, Headlines bis 44 Zeichen, Pink statt Gelb als erste Diagrammfarbe, Streudiagramme höchstens 3 Farben. Neue Klassen `odsv-scene`, `odsv-scene--top`, `odsv-glass`; neue Tokens `glass.*` und `material.glass.*`; neuer Hook `data-odsv-lens`; Lint-Regel `material`; `tools/contrast.js` misst den gerenderten Kontrast. Neue Werkzeuge und Dateien für bestehende Anwendungen: `tools/migrate.py` (Bericht, Kopie, Umstellen mit Sicherung, Rückweg), `tokens/theme-glass.css` für Themes anderer Programme, `ODSV.setMaterial()`, Skill unter `plugin/`; Anleitung `MIGRATION.md`. Geprüft in Chrome sowie mit den Engines WebKit und Firefox. **Umstieg:** Jede Seite sieht nach dem Update anders aus. Wer den bisherigen Stil behalten will, setzt `<html data-material="classic">`; Klassen und Markup bleiben gleich. In `catalog/tokens.flat.json` nennen `dark` und `light` jetzt die Glas-Werte, die bisherigen stehen in `classic-dark` und `classic-light`. Druck und PowerPoint-Vorlage bleiben im Stil classic.
 

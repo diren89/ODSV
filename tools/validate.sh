@@ -14,7 +14,7 @@ step "CSS: nur Tokens";                 node tools/check-css.js | tail -4
 step "Doku gegen Code";              python3 tools/check_docs.py
 step "Agent-CLI und Vibe-Tests";    python3 tools/odsv.py check && python3 tests/vibe/score.py --selbsttest
 step "Website erzeugen";               python3 tools/build_site.py
-step "HTML-Regeln (lint)";              node tools/lint-html.js web/index.html web/examples/website.html web/examples/dashboard.html templates/website.html templates/dashboard.html templates/detail.html ${EXTRA[@]+"${EXTRA[@]}"}
+step "HTML-Regeln (lint)";              node tools/lint-html.js web/index.html web/examples/website.html web/examples/dashboard.html templates/website.html templates/dashboard.html templates/detail.html site/index.html site/komponenten/button.html ${EXTRA[@]+"${EXTRA[@]}"}
 step "Umstieg: Fassungen und Tests";  python3 tools/migrate.py record && python3 tools/migrate-test.py | tail -3
 step "Lint-Regeln testen";             node tools/lint-test.js
 if [[ $FULL == 1 ]]; then step "Kontrast gerendert: Material Glas"; node tools/contrast.js templates/website.html templates/dashboard.html templates/detail.html; fi
