@@ -1,5 +1,5 @@
-/* odsv:tokens v2.0.2 */
-/* ODSV Design-Tokens v2.0.2 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nicht von Hand ändern. */
+/* odsv:tokens v2.1.0 */
+/* ODSV Design-Tokens v2.1.0 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nicht von Hand ändern. */
 /* :root = dunkles Theme, Grundwerte und Material classic · [data-theme="light"] = helles Theme · @media print = hell + Druck */
 :root, [data-theme="dark"] {
   color-scheme: dark;
@@ -83,6 +83,7 @@
   --odsv-color-progress-track-current: #FFFFFF7A;
   --odsv-color-progress-fill: #FFFFFF;
   --odsv-color-progress-fill-success: var(--odsv-color-status-success-base);
+  --odsv-color-list-marker: var(--odsv-color-accent-line);
   --odsv-color-signet-1: #EC3A78;
   --odsv-color-signet-2: #EE6A2C;
   --odsv-color-signet-3: #F09A35;
@@ -440,6 +441,7 @@
   --odsv-color-action-ghost-fg: var(--odsv-color-text-primary);
   --odsv-color-action-ghost-border: var(--odsv-color-border-subtle);
   --odsv-color-progress-fill-success: var(--odsv-color-status-success-base);
+  --odsv-color-list-marker: var(--odsv-color-accent-line);
   --odsv-dataviz-positive: var(--odsv-color-status-success-base);
   --odsv-dataviz-negative: var(--odsv-color-status-danger-base);
   --odsv-dataviz-axis-text: var(--odsv-color-text-faint);
@@ -593,6 +595,7 @@
     --odsv-color-text-secondary: #D3DAE7;
     --odsv-color-text-muted: #B9C3D4;
     --odsv-color-text-faint: #A9B4C7;
+    --odsv-color-list-marker: #FF7FA8;
     --odsv-color-status-success-text: #4BE070;
     --odsv-color-status-warning-text: #FFB340;
     --odsv-color-status-danger-text: #FF968F;
@@ -647,6 +650,7 @@
     --odsv-color-text-secondary: #2F3C50;
     --odsv-color-text-muted: #435065;
     --odsv-color-text-faint: #4C596D;
+    --odsv-color-list-marker: #D42465;
     --odsv-color-status-success-text: #0F5F27;
     --odsv-color-status-warning-text: #713F00;
     --odsv-color-status-danger-text: #B00E28;
@@ -765,6 +769,7 @@
     --odsv-color-action-ghost-fg: var(--odsv-color-text-primary);
     --odsv-color-action-ghost-border: var(--odsv-color-border-subtle);
     --odsv-color-progress-fill-success: var(--odsv-color-status-success-base);
+    --odsv-color-list-marker: var(--odsv-color-accent-line);
     --odsv-dataviz-positive: var(--odsv-color-status-success-base);
     --odsv-dataviz-negative: var(--odsv-color-status-danger-base);
     --odsv-dataviz-axis-text: var(--odsv-color-text-faint);

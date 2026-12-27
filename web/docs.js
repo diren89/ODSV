@@ -48,6 +48,7 @@
       ['color-accent-pressed', 'Gedrückt Primär', ['color-bg-base']],
       ['color-accent-text', 'betonte Kennzahl, Icon', ['color-bg-base', 'color-surface-1']],
       ['color-accent-line', 'aktiver Strich, Rand', ['color-bg-base']],
+      ['color-list-marker', 'Listenpunkt', ['color-surface-1']],
       ['color-accent-on', 'Schrift auf Gelb', ['color-accent-fill']],
       ['color-accent-subtle', 'getönter Grund', ['color-text-primary']],
       ['color-focus-ring', 'Fokusring', ['color-bg-base']]]],

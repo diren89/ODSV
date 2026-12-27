@@ -1,4 +1,4 @@
-# ODSV – Design-System v2.0.2
+# ODSV – Design-System v2.1.0
 
 Bedienung aus Glas, deckende Karten, Gelb nur für die Hauptaktion. Für Websites, Dashboards und Präsentationen. Den Stil bis 1.x (dunkel, gesperrte Versalien) gibt es weiter: `<html data-material="classic">`; Folien nutzen ihn immer.
 
@@ -23,10 +23,11 @@ Beiträge per Zweig und Pull Request nach [`CONTRIBUTING.md`](CONTRIBUTING.md). 
 
 ## Releasenotes
 
-Aktuelle Version: **2.0.2** (27.12.2026). Details in [`SPEC.md`](SPEC.md) Kapitel 14, jede Version ist als Git-Tag (`v1.2.0` usw.) abrufbar.
+Aktuelle Version: **2.1.0** (27.12.2026). Details in [`SPEC.md`](SPEC.md) Kapitel 14, jede Version ist als Git-Tag (`v1.2.0` usw.) abrufbar.
 
 | Version | Datum | Was ist neu |
 |---|---|---|
+| **2.1.0** | 27.12.2026 | **Neu:** Listenpunkte sind im Web pink statt gelb. Gelb steht damit nur noch für das, worauf es ankommt, zum Beispiel den Hauptbutton. |
 | **2.0.2** | 27.12.2026 | **Korrektur:** Listenpunkte, aktive Marker und Zeichnungsmarken sind im hellen Theme dunkelgold statt hellgelb und damit gut sichtbar. |
 | **2.0.1** | 27.12.2026 | **Korrekturen:** Menü-Button der Website sitzt mittig, Sonne/Mond einheitlich, größere Touch-Ziele; die HTML-Prüfung meldet verrutschte Icons in Icon-Buttons. |
 | **2.0.0** | 27.12.2026 | **Glas ist der neue Standard im Web:** durchscheinende Bedienung, deckende Karten, normale Schreibweise, Pink als erste Diagrammfarbe, Himmel für Einstiege. Bestehende Seiten ändern ihr Aussehen; `<html data-material="classic">` behält den bisherigen Stil. Folien und Druck unverändert |

@@ -1,6 +1,6 @@
 # ODSV – Anleitung für AI-Agents
 
-ODSV 2.0.2 ist ein markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Im Web gilt das Material Glas: durchscheinende Bedienung, deckende Karten, Headlines in normaler Schreibweise, Gelb nur für die Hauptaktion. Du musst dafür nichts einschalten. Folien und Druck nutzen den Stil classic (dunkel, gesperrte Versalien). Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
+ODSV 2.1.0 ist ein markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Im Web gilt das Material Glas: durchscheinende Bedienung, deckende Karten, Headlines in normaler Schreibweise, Gelb nur für die Hauptaktion. Du musst dafür nichts einschalten. Folien und Druck nutzen den Stil classic (dunkel, gesperrte Versalien). Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
 
 <!-- odsv-cli -->
 **Schnellster Einstieg:** `python3 tools/odsv.py build "<Zweck>"` nennt Vorlage, Komponenten, Diagrammformen, Signet und Prüfschritte für dein Vorhaben. Details ohne Volltext: `component <id>`, `chart <id>`, `search <Begriff>`, `list`; `--json` für Maschinen. Die CLI liest nur `catalog/`, braucht nur Python und fragt nie zurück. Die Regeln dieser Datei gelten weiter.
@@ -108,7 +108,7 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 
 ## 4. Nicht tun
 
-- Gelb als Fläche hinter Text, als Dekor oder als zweiten Akzent einsetzen. Im hellen Theme nie Gelb auf Weiß: Punkte, Marker und Linien immer mit `--odsv-color-accent-line`.
+- Gelb als Fläche hinter Text, als Dekor oder als zweiten Akzent einsetzen. Im hellen Theme nie Gelb auf Weiß: Marker und Linien immer mit `--odsv-color-accent-line`, Listenpunkte mit `--odsv-color-list-marker` (Pink).
 - Den Signet-Verlauf (Pink → Gelb) außerhalb von Hero oder Titelfolie verwenden, Signet-Varianten mischen oder eigene Signets zeichnen (neue nur über `tools/build_signets.py`).
 - Eigene Schatten setzen; das Material bringt sie mit (`glass.shadow.*`).
 - Glas von Hand nachbauen (`backdrop-filter`, `rgba`-Flächen) oder `data-material="classic"` ungefragt setzen.

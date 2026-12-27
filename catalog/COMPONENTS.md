@@ -1,4 +1,4 @@
-# ODSV 2.0.2 – Komponentenkatalog
+# ODSV 2.1.0 – Komponentenkatalog
 
 > Erzeugt von `tools/build_catalog.py` aus `catalog/src/components.meta.py`, `web/odsv.css` und `web/index.html`. Nicht von Hand ändern.
 > Maschinenlesbar: `catalog/components.json`. Gültige Klassen: `catalog/classes.json`.
@@ -33,7 +33,7 @@
 | [Labels für 3D und Diagramme](#label3d) | `.odsv-label3d` `.odsv-marker` `.odsv-stage` `.odsv-leader` … | Pillen mit Hinweislinie über 3D-Bühnen oder Illustrationen; nummerierte Marken für schmale Flächen. |
 | [Material Glas](#glass) | `.odsv-scene` `.odsv-glass` | Standard-Material im Web, ohne Attribut aktiv: Die Bedienung ist durchscheinend, Karten sind deckend. |
 | [Signet und Wortmarke](#signet) | `.odsv-signet-card` `.odsv-signet` `.odsv-signet-arc` `.odsv-signet-dot` … | Markenmoment (Hero, Titelfolie): Basis- oder Themen-Signet (KI, Netzwerk, Daten, Code, Schwarm, Berge, Fahrrad, Outdoor, Route). |
-| [Liste und Fakten](#list-facts) | `.odsv-list` `.odsv-facts` | Aufzählung (Punkte gelb) oder nummerierte Liste; Fakten als <dl>; offene Fragen und Entscheidungsbedarf als nummerierte Listen-Karte in eigener Sektion. |
+| [Liste und Fakten](#list-facts) | `.odsv-list` `.odsv-facts` | Aufzählung (Punkte pink, in classic gelb) oder nummerierte Liste; Fakten als <dl>; offene Fragen und Entscheidungsbedarf als nummerierte Listen-Karte in eigener Sektion. |
 | [Headline-Gruppe](#hgroup) | `.odsv-hgroup` | Dreiklang Eyebrow → Headline → Zweitsatz als Block, optional mit Icon-Kachel. |
 | [Toast](#toast) | `.odsv-toast` | Kurze Bestätigung nach einer Handlung („Stand gespeichert“). |
 | [Fußbereich](#footer) | `.odsv-footer` | Stand, Quellen, Impressum links; Wortmarke rechts. |
@@ -1308,7 +1308,7 @@
 <a id="list-facts"></a>
 ## Liste und Fakten
 
-**Wofür:** Aufzählung (Punkte gelb) oder nummerierte Liste; Fakten als <dl>; offene Fragen und Entscheidungsbedarf als nummerierte Listen-Karte in eigener Sektion.
+**Wofür:** Aufzählung (Punkte pink, in classic gelb) oder nummerierte Liste; Fakten als <dl>; offene Fragen und Entscheidungsbedarf als nummerierte Listen-Karte in eigener Sektion.
 
 **Nicht für:** Mehr als 7 Punkte ohne Gliederung.
 
@@ -1336,7 +1336,7 @@
 <div class="odsv-grid">
 <div class="odsv-col-12 odsv-col-md-6"><ul class="odsv-list odsv-card"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>
 <div class="odsv-col-12 odsv-col-md-6"><ol class="odsv-list odsv-list--numbered odsv-card"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>
-<div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>2.0.2</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
+<div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>2.1.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
 </div>
 ```
 
