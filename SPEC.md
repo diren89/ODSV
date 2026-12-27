@@ -1,4 +1,4 @@
-# ODSV – Design-System, Spezifikation v2.0.1
+# ODSV – Design-System, Spezifikation v2.0.2
 
 Stand 17.11.2026 · Quelle der Wahrheit für Werte: `tokens/tokens.json` · Diese Datei beschreibt Regeln, nicht Werte. Wo beides steht, gilt das Token.
 
@@ -95,7 +95,7 @@ Jeder Status hat fünf Stufen: `base` (Icon, Fläche), `text`, `subtle` (getönt
 
 **Farbregeln**
 
-- **Gelb** nur für: eine primäre Handlung, eine betonte Zahl, den aktiven Marker, Listenpunkte. Die Hauptreihe im Diagramm ist Pink (classic und Folien: Gelb). Gelbe Schrift erst ab 18 px oder fett.
+- **Gelb** nur für: eine primäre Handlung, eine betonte Zahl, den aktiven Marker, Listenpunkte. Punkte, Marker und Linien nehmen immer `accent.line` (dunkel Gelb, hell #8A7200), `accent.fill` nur Flächen mit Schrift. Die Hauptreihe im Diagramm ist Pink (classic und Folien: Gelb). Gelbe Schrift erst ab 18 px oder fett.
 - **Grün** nur „erledigt/richtig“, **Rot** nur „falsch/Fehler/Alarm“, **Orange** nur „Vorsicht“. Status nie allein über Farbe: immer Icon + Wort.
 - **Der Signet-Verlauf** kommt je Produkt genau einmal groß vor (Hero, Titelfolie). Nie als Button, Text, Diagrammfarbe oder Hintergrund.
 - **Text steht in Textfarben**, nicht in Akzent- oder Reihenfarben (Ausnahme: betonte Kennzahl).
@@ -933,7 +933,7 @@ Jedes Layout hat benannte Platzhalter (Rollen wie `eyebrow`, `title`, `sub`, `bo
 - **Perspektive:** isometrisch-schräg und je Produkt einheitlich; technische Ansichten (Draufsicht, Schnitt) flach.
 - **Beschriftung:** Labels nach 6.20; Hinweislinien 1 px, rechtwinklig oder in einem festen Winkel, nie gekreuzt.
 - **Pfeile:** dünn (1–1,5 px), grau, kleine offene Spitze. Bewegungsrichtung gestrichelt.
-- **Helles Theme:** Linien #1D1D1F, Flächen hell (Tokens unter `theme.light.color.lineart`); gelbe Marken bekommen einen 1-px-Ring.
+- **Helles Theme:** Linien #1D1D1F, Flächen hell (Tokens unter `theme.light.color.lineart`); Marken ohne Schrift in `accent.line`, nummerierte gelbe Marken mit 1-px-Ring.
 
 ### 10.2 Hand-Gesten
 
@@ -1131,6 +1131,8 @@ Semantische Versionierung `MAJOR.MINOR.PATCH`, Stand in `tokens.json → $extens
 - Entfernte Tokens bleiben eine MINOR-Version lang als Alias mit `$deprecated` erhalten.
 - Jede Änderung besteht `check_tokens.py`, bevor sie veröffentlicht wird.
 - Produkte nennen die verwendete Version (Kommentar in der CSS-Datei, Notizfeld im Folienmaster).
+
+**v2.0.2 (27.12.2026)** – Korrektur. Kleine Zeichen ohne Schrift (Listenpunkt, Punkt am aktiven Menüpunkt, Optionsfeld, Anker, Zeichnungsmarke) nutzen `accent.line` statt `accent.fill`: im hellen Theme #8A7200 mit 4,07:1 auf dem Grund statt Gelb mit 1,07:1. Die nummerierte Marke bekommt den 1-px-Ring. Dunkles Theme und Primär-Button unverändert. `check-css.js` meldet Gelbflächen ohne Schrift.
 
 **v2.0.1 (27.12.2026)** – Korrekturen. `.odsv-icon-btn` zentriert das Icon auch, wenn eine eigene Klasse `display: inline-flex` setzt. `lint-html.js` meldet unter `icon` verrutschte und doppelt sichtbare Icons in Icon-Buttons. Website: Menü-Button mittig, Sonne und Mond wie in den Vorlagen, Touch-Ziele mindestens 44 px, keine Versalien-Etiketten mehr, Kopfleiste deckender.
 

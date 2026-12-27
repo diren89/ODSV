@@ -1,4 +1,4 @@
-/* odsv:css v2.0.1 */
+/* odsv:css v2.0.2 */
 /* ==========================================================================
    ODSV v2.0 – Komponentenbibliothek (Web)
    Voraussetzung: tokens.css VOR dieser Datei einbinden.
@@ -439,7 +439,7 @@ code, kbd, samp, pre { font-family: var(--odsv-text-code-family); font-size: var
 .odsv-checkbox:indeterminate::after { width: 12px; height: 0; border-width: 0 0 2.5px 0; border-color: var(--odsv-color-text-primary); transform: translate(-50%, -50%) scale(1); }
 .odsv-radio { border-radius: var(--odsv-radius-pill); }
 .odsv-radio::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: inherit; background: var(--odsv-color-accent-fill);
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: inherit; background: var(--odsv-color-accent-line);
   transform: scale(0); transition: transform var(--odsv-motion-duration-fast) var(--odsv-motion-easing-standard);
 }
 .odsv-radio:checked { border-color: var(--odsv-color-accent-line); }
@@ -697,7 +697,7 @@ th.odsv-table__num { text-align: right; }
 }
 .odsv-nav__link:hover { color: var(--odsv-color-text-primary); }
 .odsv-nav__link[aria-current="page"], .odsv-nav__link[aria-current="true"] { color: var(--odsv-color-text-primary); }
-.odsv-nav__link[aria-current="page"]::before { content: ""; width: var(--odsv-size-bullet); height: var(--odsv-size-bullet); border-radius: var(--odsv-radius-pill); background: var(--odsv-color-accent-fill); margin-right: var(--odsv-space-3); }
+.odsv-nav__link[aria-current="page"]::before { content: ""; width: var(--odsv-size-bullet); height: var(--odsv-size-bullet); border-radius: var(--odsv-radius-pill); background: var(--odsv-color-accent-line); margin-right: var(--odsv-space-3); }
 .odsv-nav li:last-child .odsv-nav__link { border-bottom: 0; }
 .odsv-nav--stacked .odsv-nav__link { min-height: var(--odsv-size-control-md); border-bottom: 0; font-size: var(--odsv-font-size-15); padding: 0 var(--odsv-space-3); border-radius: var(--odsv-radius-control-inner); }
 .odsv-nav--stacked .odsv-nav__link:hover { background: var(--odsv-color-surface-1); }
@@ -858,18 +858,18 @@ button.odsv-legend__item { background: none; border: 0; padding: var(--odsv-spac
 .odsv-label3d::after { content: ""; position: absolute; left: 14px; top: 100%; width: var(--odsv-border-stroke-leader); height: 8px; background: var(--odsv-color-lineart-dim); }
 .odsv-label3d--static { position: relative; margin: 0; }
 .odsv-label3d--strong { background: var(--odsv-color-accent-fill); color: var(--odsv-color-accent-on); border-color: var(--odsv-color-accent-fill); }
-.odsv-label3d--strong::after { background: var(--odsv-color-accent-fill); }
+.odsv-label3d--strong::after { background: var(--odsv-color-accent-line); }
 .odsv-label3d--bad { color: var(--odsv-color-status-danger-text); border-color: var(--odsv-color-status-danger-base); }
 .odsv-label3d--bad::after { background: var(--odsv-color-status-danger-base); }
 .odsv-label3d--wrong { background: var(--odsv-color-status-danger-base); color: var(--odsv-color-status-danger-on); border-color: var(--odsv-color-status-danger-base); }
 .odsv-label3d--wrong::after { background: var(--odsv-color-status-danger-base); }
-.odsv-marker { display: inline-grid; place-items: center; width: var(--odsv-size-marker); height: var(--odsv-size-marker); border-radius: var(--odsv-radius-pill); background: var(--odsv-color-lineart-marker); color: var(--odsv-color-lineart-on-marker); font-size: var(--odsv-font-size-11); font-weight: var(--odsv-font-weight-bold); line-height: 1; font-variant-numeric: tabular-nums; }
-.odsv-anchor { display: inline-block; width: 3px; height: 3px; border-radius: var(--odsv-radius-pill); background: var(--odsv-color-accent-fill); }
+.odsv-marker { display: inline-grid; place-items: center; width: var(--odsv-size-marker); height: var(--odsv-size-marker); border-radius: var(--odsv-radius-pill); background: var(--odsv-color-lineart-marker); box-shadow: inset 0 0 0 1px var(--odsv-color-accent-line); color: var(--odsv-color-lineart-on-marker); font-size: var(--odsv-font-size-11); font-weight: var(--odsv-font-weight-bold); line-height: 1; font-variant-numeric: tabular-nums; }
+.odsv-anchor { display: inline-block; width: 3px; height: 3px; border-radius: var(--odsv-radius-pill); background: var(--odsv-color-accent-line); }
 .odsv-leader { stroke: var(--odsv-color-lineart-leader); stroke-width: var(--odsv-border-stroke-leader); fill: none; }
 .odsv-diagram-label { fill: var(--odsv-color-text-primary); font-family: var(--odsv-font-family-text); font-size: var(--odsv-font-size-11); font-weight: var(--odsv-font-weight-semibold); letter-spacing: var(--odsv-font-tracking-chip); text-transform: uppercase; }
 .odsv-lineart { fill: none; stroke: var(--odsv-color-lineart-stroke); stroke-width: var(--odsv-border-stroke-illustration); stroke-linecap: round; stroke-linejoin: round; }
 .odsv-lineart--dim { stroke: var(--odsv-color-lineart-dim); }
-.odsv-lineart--marker { stroke: var(--odsv-color-lineart-marker); fill: var(--odsv-color-lineart-marker); }
+.odsv-lineart--marker { stroke: var(--odsv-color-accent-line); fill: var(--odsv-color-accent-line); }
 
 .odsv-signet-card { position: relative; overflow: hidden; background: var(--odsv-color-bg-subtle); border: var(--odsv-border-width-hairline) solid var(--odsv-color-border-subtle); border-radius: var(--odsv-radius-card); aspect-ratio: 1 / 1; min-height: 280px; }
 .odsv-signet-card__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -899,7 +899,7 @@ button.odsv-legend__item { background: none; border: 0; padding: var(--odsv-spac
 .odsv-list { display: grid; align-content: start; margin: 0; padding: 0; list-style: none; }
 .odsv-list > li { position: relative; padding: var(--odsv-space-3) 0 var(--odsv-space-3) var(--odsv-space-6); border-bottom: var(--odsv-border-width-hairline) solid var(--odsv-color-border-subtle); }
 .odsv-list > li:last-child { border-bottom: 0; }
-.odsv-list > li::before { content: ""; position: absolute; left: 0; top: calc(var(--odsv-space-3) + 0.55em); width: var(--odsv-size-bullet); height: var(--odsv-size-bullet); border-radius: var(--odsv-radius-pill); background: var(--odsv-color-accent-fill); }
+.odsv-list > li::before { content: ""; position: absolute; left: 0; top: calc(var(--odsv-space-3) + 0.55em); width: var(--odsv-size-bullet); height: var(--odsv-size-bullet); border-radius: var(--odsv-radius-pill); background: var(--odsv-color-accent-line); }
 .odsv-list--numbered { counter-reset: odsv-n; }
 .odsv-list--numbered > li { padding-left: var(--odsv-space-8); counter-increment: odsv-n; }
 .odsv-list--numbered > li::before { content: counter(odsv-n); width: auto; height: auto; top: var(--odsv-space-3); background: none; border-radius: 0; font-size: var(--odsv-font-size-20); font-weight: var(--odsv-font-weight-semibold); line-height: 1.2; color: var(--odsv-color-text-primary); font-variant-numeric: tabular-nums; }

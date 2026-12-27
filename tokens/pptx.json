@@ -1,6 +1,6 @@
 {
-  "$description": "ODSV v2.0.1 – Abbildung der Design-Tokens auf PowerPoint (OOXML). Maße in Zoll (in) und EMU (1 in = 914400 EMU, 1 pt = 12700 EMU). Farben ohne #. Abgeleitet aus tokens.json; bei Abweichung gilt tokens.json.",
-  "version": "2.0.1",
+  "$description": "ODSV v2.0.2 – Abbildung der Design-Tokens auf PowerPoint (OOXML). Maße in Zoll (in) und EMU (1 in = 914400 EMU, 1 pt = 12700 EMU). Farben ohne #. Abgeleitet aus tokens.json; bei Abweichung gilt tokens.json.",
+  "version": "2.0.2",
   "units": {
     "emuPerInch": 914400,
     "emuPerPoint": 12700,

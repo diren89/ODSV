@@ -10,7 +10,7 @@ step "Tokens erzeugen und prüfen";      python3 tools/build_tokens.py >/dev/nul
 step "Signets erzeugen und prüfen";      python3 tools/build_signets.py && node tools/check_signets.js && node tools/render_signets.js
 step "Web-Build (tokens.css, Sprite)";  node tools/build-web.js >/dev/null && echo ok
 step "Katalog erzeugen";                python3 tools/build_catalog.py
-step "CSS: nur Tokens";                 node tools/check-css.js | tail -4
+step "CSS: nur Tokens";                 node tools/check-css.js | tail -6
 step "Doku gegen Code";              python3 tools/check_docs.py
 step "Agent-CLI und Vibe-Tests";    python3 tools/odsv.py check && python3 tests/vibe/score.py --selbsttest
 step "Website erzeugen";               python3 tools/build_site.py

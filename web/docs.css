@@ -67,14 +67,14 @@
 /* Abstände, Radien, Bewegung */
 .docs-space { display: grid; gap: var(--odsv-space-2); }
 .docs-space__row { display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); align-items: center; gap: var(--odsv-space-3); font-size: var(--odsv-font-size-13); color: var(--odsv-color-text-muted); }
-.docs-space__bar { height: var(--odsv-space-4); background: var(--odsv-color-accent-fill); border-radius: var(--odsv-radius-segment); max-width: 100%; }
+.docs-space__bar { height: var(--odsv-space-4); background: var(--odsv-color-accent-line); border-radius: var(--odsv-radius-segment); max-width: 100%; }
 .docs-radii { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--odsv-space-4); }
 .docs-radius { display: grid; gap: var(--odsv-space-2); font-size: var(--odsv-font-size-12); color: var(--odsv-color-text-muted); }
 .docs-radius__box { height: 72px; background: var(--odsv-color-surface-2); border: var(--odsv-border-width-control) solid var(--odsv-color-border-strong); }
 .docs-motion { display: grid; gap: var(--odsv-space-3); }
 .docs-motion__row { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: var(--odsv-space-3); font-size: var(--odsv-font-size-12); color: var(--odsv-color-text-muted); }
 .docs-motion__track { position: relative; height: 28px; border-radius: var(--odsv-radius-pill); background: var(--odsv-color-surface-1); border: var(--odsv-border-width-hairline) solid var(--odsv-color-border-subtle); }
-.docs-motion__dot { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: var(--odsv-radius-pill); background: var(--odsv-color-accent-fill); }
+.docs-motion__dot { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: var(--odsv-radius-pill); background: var(--odsv-color-accent-line); }
 .docs-motion.is-playing .docs-motion__dot { transform: translateX(var(--_run, 200px)); }
 .docs-elev { display: grid; gap: var(--odsv-space-3); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .docs-elev > div { min-height: 88px; padding: var(--odsv-space-3); border: var(--odsv-border-width-hairline) solid var(--odsv-color-border-subtle); border-radius: var(--odsv-radius-inset); font-size: var(--odsv-font-size-12); color: var(--odsv-color-text-secondary); }
