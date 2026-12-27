@@ -19,6 +19,13 @@ function scan(file) {
   if (hex.length || fn.length || named.length || undef.length) fail = 1;
 }
 ['web/odsv.css', 'web/docs.css'].forEach(f => fs.existsSync(path.join(root, f)) && scan(f));
+// Gelb als Fläche nur mit Schrift darauf (accent-on). Punkte, Marker und Linien nehmen accent-line, sonst verschwinden sie im hellen Theme (1,07:1).
+for (const f of ['web/odsv.css', 'web/docs.css']) {
+  if (!fs.existsSync(path.join(root, f))) continue;
+  const bad = [...strip(fs.readFileSync(path.join(root, f), 'utf8')).matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(m => /(?:background(?:-color)?|fill|stroke):\s*var\(--odsv-color-(?:accent-fill|lineart-marker)\)/.test(m[2]) && !/accent-on\)|on-marker\)/.test(m[2])).map(m => m[1].trim());
+  console.log(f, '| Gelb ohne Schrift:', bad.length, bad.join(' · ')); if (bad.length) fail = 1;
+}
 // Inline-<style>/style=-Attribute der HTML-Seiten
 for (const f of ['web/index.html', 'web/examples/website.html', 'web/examples/dashboard.html']) {
   if (!fs.existsSync(path.join(root, f))) continue;

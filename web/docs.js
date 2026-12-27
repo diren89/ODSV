@@ -42,7 +42,7 @@
       ['color-text-faint', 'Fußnote, Achsen (nicht auf Karte 3)', ['color-bg-base', 'color-surface-1']],
       ['color-text-disabled', 'deaktiviert – nie für Information', ['color-bg-base', 'color-surface-1']]]],
     ['Akzent', 'Akzentgelb: eine Handlung, eine Zahl, ein Marker.', [
-      ['color-accent-fill', 'Primär-Button (Verlauf bis fill-end), Marker', ['color-bg-base']],
+      ['color-accent-fill', 'Primär-Button (Verlauf bis fill-end), Flächen mit Schrift', ['color-bg-base']],
       ['color-accent-fill-end', 'Ende des Button-Verlaufs', ['color-bg-base']],
       ['color-accent-hover', 'Hover Primär', ['color-bg-base']],
       ['color-accent-pressed', 'Gedrückt Primär', ['color-bg-base']],
