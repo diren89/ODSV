@@ -1,3 +1,10 @@
+<a href="https://diren89.github.io/ODSV/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/banner/readme-dark.png">
+    <img src=".github/banner/readme-light.png" width="1280" alt="ODSV, das Design-System für Websites, Dashboards und Präsentationen. Daneben ein Liniendiagramm mit Beispieldaten, ein Umschalter aus Glas und ein gelber Hauptbutton.">
+  </picture>
+</a>
+
 # ODSV – Design-System v2.2.1
 
 Bedienung aus Glas, deckende Karten, Gelb nur für die Hauptaktion. Für Websites, Dashboards und Präsentationen. Den Stil bis 1.x (dunkel, gesperrte Versalien) gibt es weiter: `<html data-material="classic">`; Folien nutzen ihn immer.
