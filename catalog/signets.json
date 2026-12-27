@@ -1,5 +1,6 @@
 {
- "grammar": "(gilt für jede Variante, SPEC 10.4):\n  1. viewBox 0 0 400 400, genau vier Striche (Pfade) à 26 Einheiten, runde Enden und Ecken.\n  2. Farbfolge fest: Strich 1 signet-1 (Pink) → 2 signet-2 (Orange) → 3 signet-3 (Hellorange) → 4 signet-4 (Gelb);\n     von außen/hinten/groß nach innen/vorne/klein.\n  3. Genau ein gefüllter Punkt (signet-dot, Gelb, r 24–34) als Fokus: Ziel, Gipfel, Knoten, Cursor, Sonne.\n  4. Motiv schwerpunktmäßig rechts; darf rechts angeschnitten sein (Karte nutzt xMaxYMid slice).\n     Sichtbereich y 50–350 (bleibt auch in 4:3-Querformat sichtbar), links nicht unter x 120.\n  5. Wortmarken-Zone x < 240 und y > 300 bleibt frei.\n  6. Abstand paralleler Striche Mitte–Mitte ≥ 40 (lichte Weite ≥ 14); keine Füllflächen außer dem Punkt.\n  7. Bedeutung über eine einfache, bekannte Form; keine Schrift, keine Marken, keine Personen.",
+ "grammar-glass": "eine Linie (22 Einheiten, Verlauf Pink → Orange), eine Glasscheibe, genau ein Punkt (r 20); Größe und Mitte sind gemessen (PLACE).",
+ "grammar": "(gilt für jede Variante, SPEC 10.6):\n  1. viewBox 0 0 400 400, genau vier Striche (Pfade) à 26 Einheiten, runde Enden und Ecken.\n  2. Farbfolge fest: Strich 1 signet-1 (Pink) → 2 signet-2 (Orange) → 3 signet-3 (Hellorange) → 4 signet-4 (Gelb);\n     von außen/hinten/groß nach innen/vorne/klein.\n  3. Genau ein gefüllter Punkt (signet-dot, Gelb, r 24–34) als Fokus: Ziel, Gipfel, Knoten, Cursor, Sonne.\n  4. Motiv schwerpunktmäßig rechts; darf rechts angeschnitten sein (Karte nutzt xMaxYMid slice).\n     Sichtbereich y 50–350 (bleibt auch in 4:3-Querformat sichtbar), links nicht unter x 120.\n  5. Wortmarken-Zone x < 240 und y > 300 bleibt frei.\n  6. Abstand paralleler Striche Mitte–Mitte ≥ 40 (lichte Weite ≥ 14); keine Füllflächen außer dem Punkt.\n  7. Bedeutung über eine einfache, bekannte Form; keine Schrift, keine Marken, keine Personen.",
  "signets": [
   {
    "id": "odsv-signet",
@@ -75,7 +76,7 @@
    "id": "odsv-signet-success",
    "group": "Situation",
    "name": "Erfolg",
-   "meaning": "Haken erreicht das Ziel, Strahlen feiern: Erfolg, Meilenstein, Abschluss",
+   "meaning": "Haken erreicht das Ziel: Erfolg, Meilenstein, Abschluss",
    "usage": "<svg viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"…\"><use href=\"#odsv-signet-success\"/></svg>"
   },
   {
@@ -103,7 +104,7 @@
    "id": "odsv-signet-idea",
    "group": "Situation",
    "name": "Idee",
-   "meaning": "Glühbirne mit Strahlen: Idee, Innovation, Vorschlag",
+   "meaning": "Glühbirne: Idee, Innovation, Vorschlag",
    "usage": "<svg viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"…\"><use href=\"#odsv-signet-idea\"/></svg>"
   },
   {

@@ -1,4 +1,4 @@
-/* odsv:css v2.1.0 */
+/* odsv:css v2.2.0 */
 /* ==========================================================================
    ODSV v2.0 – Komponentenbibliothek (Web)
    Voraussetzung: tokens.css VOR dieser Datei einbinden.
@@ -1111,6 +1111,11 @@ button.odsv-legend__item { background: none; border: 0; padding: var(--odsv-spac
   :root:where(:not([data-material="classic"])) .odsv-btn--primary { box-shadow: inset 0 1px 0 var(--odsv-glass-edge-soft), var(--odsv-glass-shadow-action); }
 
   /* Schrift: normale Schreibweise, enge Laufweite */
+  /* Signets: Fassung und Verlauf je Theme (tools/build_signets.py). Kleine Zeichen ohne Unschärfe */
+  :root:where(:not([data-material="classic"])), :root:where(:not([data-material="classic"])) [data-theme="dark"] { --_signet-classic: none; --_signet-glass: inline; --_signet-line: url(#odsv-sg-line-dark); --_signet-pane: url(#odsv-sg-pane-dark); }
+  :root:where(:not([data-material="classic"]))[data-theme="light"], :root:where(:not([data-material="classic"])) [data-theme="light"] { --_signet-classic: none; --_signet-glass: inline; --_signet-line: url(#odsv-sg-line-light); --_signet-pane: url(#odsv-sg-pane-light); }
+  :root:where(:not([data-material="classic"])) :is(.odsv-brand__mark, .odsv-signet-mark) { --_signet-glass: none; --_signet-small: inline; }
+  :root:where(:not([data-material="classic"])) .odsv-brand__mark[viewBox="120 40 280 320"] > use { transform: translate(120px, 40px); }
   /* Querformat: Motiv rückt nach rechts, damit die Wortmarke auch in schmalen Karten frei steht */
   :root:where(:not([data-material="classic"])) .odsv-signet-card--landscape .odsv-signet-card__svg { left: 18%; width: 82%; }
   :root:where(:not([data-material="classic"])) :is(.odsv-display, .odsv-h1, .odsv-h2, .odsv-eyebrow, .odsv-label, .odsv-kpi__label, .odsv-spec__label, .odsv-check__title, .odsv-facts dt, .odsv-brand__name, .odsv-wordmark, .odsv-callout__label, .odsv-field__label, .odsv-badge, .odsv-table th, .odsv-label3d, .odsv-diagram-label, .odsv-axis-title, .odsv-data-pill-text) { text-transform: none; letter-spacing: normal; }

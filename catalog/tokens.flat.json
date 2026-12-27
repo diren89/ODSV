@@ -1,5 +1,5 @@
 {
- "version": "2.1.0",
+ "version": "2.2.0",
  "tokens": {
   "--odsv-color-bg-base": {
    "path": "color.bg.base",
@@ -2526,6 +2526,68 @@
    "description": "umlaufende Kante",
    "dark": "#FFFFFF1F",
    "light": "#FFFFFF73"
+  },
+  "--odsv-glass-signet-line-1": {
+   "path": "glass.signet.line-1",
+   "type": "color",
+   "description": "Linie, Verlauf Anfang",
+   "dark": "#FF6A9C",
+   "light": "#EE3F7C"
+  },
+  "--odsv-glass-signet-line-2": {
+   "path": "glass.signet.line-2",
+   "type": "color",
+   "description": "Linie, Verlauf Mitte",
+   "dark": "#FF7B52",
+   "light": "#F2602F"
+  },
+  "--odsv-glass-signet-line-3": {
+   "path": "glass.signet.line-3",
+   "type": "color",
+   "description": "Linie, Verlauf Ende",
+   "dark": "#FFB347",
+   "light": "#EE8A16"
+  },
+  "--odsv-glass-signet-pane-1": {
+   "path": "glass.signet.pane-1",
+   "type": "color",
+   "description": "Glasscheibe oben",
+   "dark": "#FF9DB866",
+   "light": "#FF9FB457"
+  },
+  "--odsv-glass-signet-pane-2": {
+   "path": "glass.signet.pane-2",
+   "type": "color",
+   "description": "Glasscheibe unten",
+   "dark": "#FF9C5E52",
+   "light": "#FF9A4A66"
+  },
+  "--odsv-glass-signet-pane-small": {
+   "path": "glass.signet.pane-small",
+   "type": "color",
+   "description": "Scheibe in der kleinen Fassung",
+   "dark": "#FFB28A6B",
+   "light": "#FF9A626B"
+  },
+  "--odsv-glass-signet-edge": {
+   "path": "glass.signet.edge",
+   "type": "color",
+   "description": "Glaskante",
+   "dark": "#FFD9C280",
+   "light": "#F07A3C8C"
+  },
+  "--odsv-glass-signet-shine": {
+   "path": "glass.signet.shine",
+   "type": "color",
+   "description": "Lichtkante oben",
+   "dark": "#FFFFFFBF"
+  },
+  "--odsv-glass-signet-dot": {
+   "path": "glass.signet.dot",
+   "type": "color",
+   "description": "Punkt",
+   "dark": "#FFE04D",
+   "light": "#FFC814"
   },
   "--odsv-glass-blur-content": {
    "path": "glass.blur.content",

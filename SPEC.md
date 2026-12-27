@@ -1,4 +1,4 @@
-# ODSV – Design-System, Spezifikation v2.1.0
+# ODSV – Design-System, Spezifikation v2.2.0
 
 Stand 17.11.2026 · Quelle der Wahrheit für Werte: `tokens/tokens.json` · Diese Datei beschreibt Regeln, nicht Werte. Wo beides steht, gilt das Token.
 
@@ -961,7 +961,8 @@ Jedes Layout hat benannte Platzhalter (Rollen wie `eyebrow`, `title`, `sub`, `bo
 
 ### 10.5 Signet und Bild
 
-- **Signet:** ein abstraktes Zeichen je Produkt aus einfachen geometrischen Formen (Bögen, Kreise, Streifen) im Verlauf `gradient.signet`, Kern in `signet.dot`. Formen sind dick (10–12 % der Signetbreite) mit runden Enden, angeschnitten vom Kartenrand. Wortmarke klein unten links.
+- **Signet im Material Glas:** eine feine Linie, eine Glasscheibe, ein Punkt (10.6), Farben in `glass.signet`.
+- **Signet in classic, Druck und Folien:** ein abstraktes Zeichen je Produkt aus einfachen geometrischen Formen (Bögen, Kreise, Streifen) im Verlauf `gradient.signet`, Kern in `signet.dot`. Formen sind dick (10–12 % der Signetbreite) mit runden Enden, angeschnitten vom Kartenrand. Wortmarke klein unten links.
 - Das Signet ist eine **eigene** Form – nie von fremden Marken abgeleitet.
 
 ### 10.6 Signet-Familie
@@ -989,7 +990,19 @@ Neben dem Basis-Signet (Signal/Wirkung) gibt es neun Themen-Signets und acht Sit
 | Situation | In Arbeit | `odsv-signet-progress` | Ring aus vier Bogenstücken | in Arbeit, läuft, Zwischenstand |
 | Situation | Neustart | `odsv-signet-restart` | Kreispfeil im Uhrzeigersinn | Neustart, Iteration, Wiederholung |
 
-**Grammatik** (geprüft von `tools/check_signets.js`):
+Die Spalte „Motiv“ beschreibt die Fassung classic. Im Material Glas ist die Bedeutung gleich, das Motiv einfacher (z. B. drei statt vier Verbindungen beim Netzwerk).
+
+**Grammatik Glas** (Standard im Web, geprüft von `tools/check_signets.js`):
+1. Drei Schichten: eine Linie (22 Einheiten, runde Enden, beim Fahrrad 18), eine Glasscheibe, genau ein Punkt (Radius 20).
+2. Farben nur aus `glass.signet`: Linie `line-1` → `line-2` → `line-3` (Pink → Orange), Scheibe `pane-1` → `pane-2`, Kanten `edge` und `shine`, Punkt `dot`. Dunkles und helles Theme haben eigene Werte.
+3. Liegt die Linie hinter der Scheibe, scheint sie dort weich durch. Schatten und gefüllte Körper gibt es nicht.
+4. Größe und Mitte sind gemessen und angeglichen (`PLACE` in `tools/build_signets.py`), damit kein Zeichen schwerer oder verschoben wirkt.
+5. Unter 64 px gilt eine kleine Fassung ohne Unschärfe: Linie 30, Punkt 26. `.odsv-brand__mark` und `.odsv-signet-mark` schalten sie selbst ein.
+6. In der Karte steht das Motiv mittig über der Wortmarke; die Wortmarken-Zone unten links bleibt frei.
+
+Jedes Symbol enthält beide Fassungen; `odsv.css` wählt. Am Markup ändert sich nichts.
+
+**Grammatik classic** (`data-material="classic"`, Druck, Folien; geprüft von `tools/check_signets.js`):
 1. viewBox 400 × 400; genau vier Striche mit 26 Einheiten Breite, runden Enden und runden Ecken; keine Füllflächen.
 2. Die Farbfolge ist fest: Strich 1 `signet-1` (Pink) → 2 `signet-2` (Orange) → 3 `signet-3` (Hellorange) → 4 `signet-4` (Gelb). Die Folge läuft von außen, hinten oder Anfang nach innen, vorn oder Ziel.
 3. Es gibt genau einen gefüllten Punkt in `signet-dot`, Radius 24–34. Er markiert den Fokus: Ziel, Gipfel, Knoten, Cursor oder Sonne.
@@ -1006,11 +1019,11 @@ Neben dem Basis-Signet (Signal/Wirkung) gibt es neun Themen-Signets und acht Sit
 - Formate:
   - Karte quadratisch (`.odsv-signet-card`) oder 4:3 (`--landscape`)
   - Marke ohne Karte ab 48 px (`.odsv-signet-mark`); darunter nur das Basis-Signet
-  - immer auf dunklem Grund, auch im hellen Theme in der dunklen Karte
+  - im Material Glas auf dunklem oder hellem Grund, die Farben folgen dem Theme; classic immer auf dunklem Grund
 - Barrierefreiheit: `role="img"` und ein `aria-label`, das das Motiv beschreibt.
 - Dateien:
   - Sprite-Symbole in `web/icons.svg`
-  - eigenständige SVGs mit festen Farben in `web/signets/`
+  - eigenständige SVGs mit festen Farben in `web/signets/`: `<id>-glass.svg` (dunkler Grund), `<id>-glass-light.svg` (heller Grund), `<id>.svg` (classic), `favicon.svg`
   - Folienbilder in `pptx/signets/` (Karte und Marke); in Präsentationen über `Deck.slide('Titel', signet='ai')`
 - Neue Varianten nur über `tools/build_signets.py` anlegen. Danach `tools/check_signets.js` und `tools/render_signets.js` ausführen und die Variante in die Tabelle oben eintragen.
 - **Fotos und Renderings** stehen auf Schwarz oder in einer Karte. Helle Bilder auf dunkler Seite nur in einer hellen Karte (`#F5F5F7`, 10 px Innenabstand) – nie hart auf Schwarz.
@@ -1132,6 +1145,8 @@ Semantische Versionierung `MAJOR.MINOR.PATCH`, Stand in `tokens.json → $extens
 - Entfernte Tokens bleiben eine MINOR-Version lang als Alias mit `$deprecated` erhalten.
 - Jede Änderung besteht `check_tokens.py`, bevor sie veröffentlicht wird.
 - Produkte nennen die verwendete Version (Kommentar in der CSS-Datei, Notizfeld im Folienmaster).
+
+**v2.2.0 (27.12.2026)** – Neue Signets im Material Glas: feine Linie, Glasscheibe, Punkt; alle 18 Motive in Größe und Mitte angeglichen, eigene kleine Fassung für Top-Bar und Marke, eigene Farben je Theme (neue Tokens `glass.signet.*`). IDs und Markup bleiben gleich. Die Symbole enthalten beide Fassungen: classic, Druck und Folien zeigen weiter die bisherigen Zeichen. Neue Dateien `web/signets/*-glass.svg`, `*-glass-light.svg` und `favicon.svg`.
 
 **v2.1.0 (27.12.2026)** – Listenpunkte sind im Material Glas Pink statt Gelb: neues Token `color.list.marker` (dunkel #FF7FA8, hell #D42465; auf Karten 7,13:1 und 4,95:1). Gelb bleibt damit der Hauptaktion. In classic, im Druck und auf Folien bleiben die Punkte wie bisher.
 

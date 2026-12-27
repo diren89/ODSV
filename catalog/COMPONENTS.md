@@ -1,4 +1,4 @@
-# ODSV 2.1.0 – Komponentenkatalog
+# ODSV 2.2.0 – Komponentenkatalog
 
 > Erzeugt von `tools/build_catalog.py` aus `catalog/src/components.meta.py`, `web/odsv.css` und `web/index.html`. Nicht von Hand ändern.
 > Maschinenlesbar: `catalog/components.json`. Gültige Klassen: `catalog/classes.json`.
@@ -1263,8 +1263,8 @@
 - Basis/Thema: ein Signet je Produkt/Seite/Präsentation, groß höchstens einmal; Auswahl nach dem Kernthema, im Zweifel Basis.
 - Situation: höchstens eins je Ansicht/Folie, nie mit Themen-Signet in derselben Ansicht, nie als Statusanzeige (dafür Callout/Badge).
 - Karte: <svg class="odsv-signet-card__svg" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMid slice">.
-- Wortmarke unten links in gesperrten Versalien; die Grammatik hält diese Zone frei.
-- Immer auf dunklem Grund (auch im hellen Theme in der dunklen Karte).
+- Wortmarke unten links, in classic in gesperrten Versalien; die Grammatik hält diese Zone frei.
+- Material Glas: Farben folgen dem Theme, kleine Größen nutzen von selbst eine kräftigere Fassung. Classic, Druck und Folien zeigen das Zeichen aus vier Strichen, immer auf dunklem Grund.
 - Neue Varianten nur über tools/build_signets.py, geprüft mit tools/check_signets.js.
 
 **Barrierefreiheit**
@@ -1285,11 +1285,11 @@
 | `odsv-signet-bike` | Lifestyle | Fahrrad | Räder und Rahmen: Radfahren, Mobilität, Touren |
 | `odsv-signet-outdoor` | Lifestyle | Outdoor | Zelt unter der Sonne: Draußen, Camping, Abenteuer |
 | `odsv-signet-route` | Lifestyle | Route | Geschwungene Strecke zum Ziel: Training, Tour, Fortschritt |
-| `odsv-signet-success` | Situation | Erfolg | Haken erreicht das Ziel, Strahlen feiern: Erfolg, Meilenstein, Abschluss |
+| `odsv-signet-success` | Situation | Erfolg | Haken erreicht das Ziel: Erfolg, Meilenstein, Abschluss |
 | `odsv-signet-fail` | Situation | Fail | Kurve steigt und bricht ein: Misserfolg, Rückschlag, Learnings |
 | `odsv-signet-conflict` | Situation | Konflikt | Zwei Pfeile prallen aufeinander: Konflikt, Zielkonflikt, Reibung |
 | `odsv-signet-agreement` | Situation | Einigung | Zwei Wege werden einer: Einigung, Lösung, Zusammenarbeit |
-| `odsv-signet-idea` | Situation | Idee | Glühbirne mit Strahlen: Idee, Innovation, Vorschlag |
+| `odsv-signet-idea` | Situation | Idee | Glühbirne: Idee, Innovation, Vorschlag |
 | `odsv-signet-question` | Situation | Frage | Fragezeichen: offene Frage, Unklarheit, Diskussion |
 | `odsv-signet-progress` | Situation | In Arbeit | Ring aus Bogenstücken: in Arbeit, läuft, Zwischenstand |
 | `odsv-signet-restart` | Situation | Neustart | Kreispfeil: Neustart, Iteration, Wiederholung |
@@ -1300,7 +1300,7 @@
 
 ```html
 <div class="odsv-signet-card" style="max-width:360px">
-<svg aria-label="Signet aus vier Bögen und einem gelben Kreis" class="odsv-signet-card__svg" preserveaspectratio="xMaxYMid slice" role="img" viewbox="0 0 400 400"><use href="#odsv-signet"></use></svg>
+<svg aria-label="Signet: Bögen um einen gelben Punkt" class="odsv-signet-card__svg" preserveaspectratio="xMaxYMid slice" role="img" viewbox="0 0 400 400"><use href="#odsv-signet"></use></svg>
 <p class="odsv-wordmark">Produktname<br/>Untertitel</p>
 </div>
 ```
@@ -1336,7 +1336,7 @@
 <div class="odsv-grid">
 <div class="odsv-col-12 odsv-col-md-6"><ul class="odsv-list odsv-card"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>
 <div class="odsv-col-12 odsv-col-md-6"><ol class="odsv-list odsv-list--numbered odsv-card"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>
-<div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>2.1.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
+<div class="odsv-col-12"><dl class="odsv-facts odsv-facts--cols odsv-card"><div><dt>Version</dt><dd>2.2.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>
 </div>
 ```
 

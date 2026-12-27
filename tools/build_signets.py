@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """ODSV-Signetfamilie – erzeugt die Themen-Signets nach der Konstruktionsgrammatik des Basis-Signets.
 
-Grammatik (gilt für jede Variante, SPEC 10.4):
+Jedes Symbol enthält drei Fassungen (data-signet): classic (Grundwert, Druck, Folien), glass (Standard im Web) und small
+(Glas unter 64 px). odsv.css schaltet sie über private Variablen; ohne odsv.css erscheint classic.
+
+Grammatik Glas: eine Linie (22 Einheiten, Verlauf Pink → Orange), eine Glasscheibe, genau ein Punkt (r 20); Größe und
+Mitte sind gemessen (PLACE).
+
+Grammatik classic (gilt für jede Variante, SPEC 10.6):
   1. viewBox 0 0 400 400, genau vier Striche (Pfade) à 26 Einheiten, runde Enden und Ecken.
   2. Farbfolge fest: Strich 1 signet-1 (Pink) → 2 signet-2 (Orange) → 3 signet-3 (Hellorange) → 4 signet-4 (Gelb);
      von außen/hinten/groß nach innen/vorne/klein.
@@ -229,6 +235,118 @@ def restart():
     return segs + [head], (cx, cy, 26)
 
 
+# ---------------------------------------------------------------- Material Glas (SPEC 10.6, Standard im Web)
+# Aufbau je Motiv: (Linie hinter dem Glas, Glas, Linie vor dem Glas, Punkt). Alles in Weiß: Die Formen sind Masken,
+# Farbe kommt aus tokens.json → glass.signet. Zwei Fassungen: groß (mit Unschärfe und Lichtkante) und klein (unter 64 px).
+GW, GR = 22, 20                                             # Strichstärke, Punktradius
+SMALL_W, SMALL_R = 30, 26
+
+def ln(d, w=GW): return f'<path d="{d}" fill="none" stroke="#fff" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+def disc(x, y, r): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff"/>'
+def ring(x, y, r, w=GW): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#fff" stroke-width="{w}"/>'
+def pane(d, w): return f'<path d="{d}" fill="#fff" stroke="#fff" stroke-width="{w}" stroke-linejoin="round"/>'
+def pol(r, a, x=200, y=200): return round(x + r * math.cos(math.radians(a)), 1), round(y - r * math.sin(math.radians(a)), 1)
+def star(x, y, r, k):
+    p = [(0, -r), (r, 0), (0, r), (-r, 0)]; d = f'M{x} {y - r}'
+    for i in range(4):
+        a, b = p[i], p[(i + 1) % 4]
+        d += f'Q{x + (a[0] + b[0]) * k:.1f} {y + (a[1] + b[1]) * k:.1f} {x + b[0]} {y + b[1]}'
+    return d + 'Z'
+def spiral(a): return 'M' + 'L'.join('%s %s' % pol(118 - 34 * i / 12, a - 88 * i / 12) for i in range(13))
+def tip(r, a, l=42):
+    p = pol(r, a); t = math.atan2(-math.cos(math.radians(a)), -math.sin(math.radians(a)))
+    q = [(p[0] + l * math.cos(t + math.radians(g)), p[1] + l * math.sin(t + math.radians(g))) for g in (44, -44)]
+    return f'M{q[0][0]:.1f} {q[0][1]:.1f}L{p[0]} {p[1]}L{q[1][0]:.1f} {q[1][1]:.1f}'
+
+GLASS = {
+    'signal': (ln(arc(250, 200, 100, 128, 232) + arc(250, 200, 148, 128, 232)), disc(250, 200, 58), '', (250, 200)),
+    'ai': (ln(star(182, 218, 112, .12)), pane(star(274, 122, 62, .15), 16), '', (182, 218)),
+    'network': (''.join(ln('M200 200L%s %s' % pol(88, a)) + ring(*pol(114, a), 24, 20) for a in (90, 210, 330)), disc(200, 200, 54), '', (200, 200)),
+    'data': (ln('M112 300L112 232M184 300L184 170'), '<rect x="226" y="90" width="62" height="221" rx="31" fill="#fff"/>', '', (257, 122)),
+    'code': (ln('M142 108L68 200L142 292M258 108L332 200L258 292'), disc(200, 200, 54), '', (200, 200)),
+    'swarm': (''.join(ln(spiral(a)) for a in (90, 210, 330)), disc(200, 200, 54), '', (200, 200)),
+    'mountains': (ln('M72 292L166 128L260 292Z'), pane('M184 292L254 184L324 292Z', 22), '', (278, 118)),
+    'bike': ('', disc(112, 238, 60) + disc(288, 238, 60), ln('M112 238L158 156L248 156L198 238ZM288 238L242 120L276 120M158 156L148 124M128 124L170 124', 18), (198, 238)),
+    'outdoor': (ln('M184 82L318 300L82 300L216 82'), pane('M200 196L252 289L148 289Z', 18), '', (200, 252)),
+    'route': (ln('M104 312L262 312A40 40 0 0 0 262 232L160 232'), pane('M152 226C120 184 102 162 102 132A50 50 0 0 1 202 132C202 162 184 184 152 226Z', 14), '', (152, 132)),
+    'success': ('', disc(200, 200, 110), ln('M148 204L186 242L250 164'), pol(110, 45)),
+    'fail': (ln('M66 262L136 166L190 216L252 88L290 206'), disc(300, 264, 60), '', (300, 264)),
+    'conflict': (ln('M52 200L126 200M84 142L134 200L84 258M348 200L274 200M316 142L266 200L316 258'), disc(200, 200, 60), '', (200, 200)),
+    'agreement': (ring(150, 200, 78), disc(250, 200, 89), '', (200, 200)),
+    'idea': (ln('M168 258A88 88 0 1 1 232 258L232 286L168 286Z'), disc(200, 176, 48), ln('M184 324L216 324'), (200, 176)),
+    'question': ('', disc(200, 200, 110), ln('M162 170A38 38 0 1 1 217 203C206 210 200 215 200 226'), (200, 268)),
+    'progress': (ln(arc(200, 200, 112, 90, -150)), disc(200, 200, 70), '', pol(112, 150)),
+    'restart': (ln(arc(200, 200, 112, 60, -230) + tip(112, -230)), disc(200, 200, 58), '', (200, 200)),
+}
+# gemessen: optische Mitte (x, y) und Maßstab, damit alle Zeichen gleich groß wirken
+PLACE = {
+    'signal': (189.3, 199.3, 1.023),
+    'ai': (199.6, 197.8, 0.86),
+    'network': (199.5, 182.3, 0.956),
+    'data': (200.3, 205.7, 1.12),
+    'code': (199.5, 199.3, 0.94),
+    'swarm': (197.4, 193, 1.026),
+    'mountains': (195.5, 211.3, 0.982),
+    'bike': (199.2, 204.5, 0.908),
+    'outdoor': (199.5, 205.9, 0.968),
+    'route': (198.5, 208, 1.032),
+    'success': (200.9, 197.2, 1.096),
+    'fail': (215, 201.6, 0.878),
+    'conflict': (199.5, 199.3, 0.86),
+    'agreement': (197.4, 199, 0.968),
+    'idea': (199.5, 200.1, 1.043),
+    'question': (199.5, 197.7, 1.096),
+    'progress': (207.3, 202.7, 0.992),
+    'restart': (196.6, 207.4, 1.007),
+}
+
+def inner(g, d):
+    """Gleiche Form, um d nach innen versetzt, schwarz: In der Maske bleibt die Glaskante stehen, ohne Filter."""
+    off = {'x': d, 'y': d, 'width': -2 * d, 'height': -2 * d, 'rx': -d}
+    g = re.sub(r'<rect[^>]*>', lambda t: re.sub(r' (x|y|width|height|rx)="([\d.]+)"', lambda m: f' {m[1]}="{float(m[2]) + off[m[1]]:g}"', t[0]), g)
+    g = re.sub(r' r="([\d.]+)"', lambda m: f' r="{float(m[1]) - d:g}"', g)
+    return re.sub(r'stroke-width="([\d.]+)"', lambda m: f'stroke-width="{float(m[1]) - 2 * d:g}"', g).replace('#fff', '#000')
+
+def glass(key):
+    behind, g, front, dot = GLASS[key]; x, y, k = PLACE[key]
+    fit = f'translate(200 200) scale({k}) translate({-x} {-y})'
+    u = 'odsv-sg-' + key + '-'
+    full = '<rect width="400" height="400" '
+    mask = lambda n, body: f'<mask id="{u}{n}" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">{body}</mask>'
+    paint = lambda var, n, extra='': f'{full}style="fill:var({var})" mask="url(#{u}{n})"{extra}/>'
+    big = ''
+    if behind:
+        big += mask('a', behind) + mask('b', full + 'fill="#fff"/>' + g.replace('#fff', '#000')) + f'<g mask="url(#{u}b)">' + paint('--_signet-line', 'a') + '</g>'
+    big += mask('c', g) + f'<g mask="url(#{u}c)">'
+    if behind: big += '<g filter="url(#odsv-sg-blur)" opacity=".85">' + paint('--_signet-line', 'a') + '</g>'
+    big += full + 'style="fill:var(--_signet-pane)"/></g>'
+    big += mask('d', g + inner(g, 2)) + paint('--odsv-glass-signet-edge', 'd')
+    big += mask('e', g + f'<g transform="translate(0 3.5)">{inner(g, 0)}</g>') + paint('--odsv-glass-signet-shine', 'e')
+    if front: big += mask('f', front) + paint('--_signet-line', 'f')
+    big += f'<circle cx="{dot[0]}" cy="{dot[1]}" r="{GR}" style="fill:var(--odsv-glass-signet-dot)"/>'
+    bold = re.sub(r'stroke-width="(18|20|22)"', f'stroke-width="{22 if key == "bike" else SMALL_W}"', behind + front)
+    small = mask('g', g) + paint('--odsv-glass-signet-pane-small', 'g') + mask('h', bold) + paint('--_signet-line', 'h')
+    small += f'<circle cx="{dot[0]}" cy="{dot[1]}" r="{SMALL_R}" style="fill:var(--odsv-glass-signet-dot)"/>'
+    # groß: in der Karte über der Wortmarke
+    return (f'<g data-signet="glass" style="display:var(--_signet-glass,none)"><g transform="translate(56 24) scale(.72) {fit}">{big}</g></g>'
+            f'<g data-signet="small" style="display:var(--_signet-small,none)"><g transform="{fit}">{small}</g></g>')
+
+def paints():
+    """Verläufe je Theme und die Unschärfe, einmal für alle Zeichen. Feste Werte aus den Tokens: Variablen in Verlaufsstopps
+    folgen bei <use> in Chrome und Safari nicht dem Theme der Stelle, der Verweis auf den ganzen Verlauf schon."""
+    tok = json.loads((ROOT / 'tokens' / 'tokens.json').read_text())
+    themes = {'dark': tok['glass']['signet'], 'light': {**tok['glass']['signet'], **tok['material']['glass']['light']['glass']['signet']}}
+    def stop(o, v):
+        a = f' stop-opacity="{int(v[7:9], 16) / 255:.2f}"' if len(v) == 9 else ''
+        return f'<stop offset="{o}" stop-color="{v[:7]}"{a}/>'
+    out = ''
+    for th, t in themes.items():
+        v = lambda n: t[n]['$value']
+        out += f'<linearGradient id="odsv-sg-line-{th}" gradientUnits="userSpaceOnUse" x1="80" y1="70" x2="320" y2="330">{stop(0, v("line-1"))}{stop(.55, v("line-2"))}{stop(1, v("line-3"))}</linearGradient>'
+        out += f'<linearGradient id="odsv-sg-pane-{th}" gradientUnits="userSpaceOnUse" x1="110" y1="70" x2="300" y2="330">{stop(0, v("pane-1"))}{stop(1, v("pane-2"))}</linearGradient>'
+    return f'<defs>{out}<filter id="odsv-sg-blur" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><feGaussianBlur stdDeviation="7"/></filter></defs>'
+
+
 VARIANTS = [
     ('odsv-signet', 'Basis', 'Signal / Wirkung', base, 'Standard für alle Themen'),
     ('odsv-signet-ai', 'Technik', 'KI', ai, 'Funke: Intelligenz, Generierung, Assistenz'),
@@ -240,11 +358,11 @@ VARIANTS = [
     ('odsv-signet-bike', 'Lifestyle', 'Fahrrad', bike, 'Räder und Rahmen: Radfahren, Mobilität, Touren'),
     ('odsv-signet-outdoor', 'Lifestyle', 'Outdoor', outdoor, 'Zelt unter der Sonne: Draußen, Camping, Abenteuer'),
     ('odsv-signet-route', 'Lifestyle', 'Route', route, 'Geschwungene Strecke zum Ziel: Training, Tour, Fortschritt'),
-    ('odsv-signet-success', 'Situation', 'Erfolg', success, 'Haken erreicht das Ziel, Strahlen feiern: Erfolg, Meilenstein, Abschluss'),
+    ('odsv-signet-success', 'Situation', 'Erfolg', success, 'Haken erreicht das Ziel: Erfolg, Meilenstein, Abschluss'),
     ('odsv-signet-fail', 'Situation', 'Fail', fail, 'Kurve steigt und bricht ein: Misserfolg, Rückschlag, Learnings'),
     ('odsv-signet-conflict', 'Situation', 'Konflikt', conflict, 'Zwei Pfeile prallen aufeinander: Konflikt, Zielkonflikt, Reibung'),
     ('odsv-signet-agreement', 'Situation', 'Einigung', agreement, 'Zwei Wege werden einer: Einigung, Lösung, Zusammenarbeit'),
-    ('odsv-signet-idea', 'Situation', 'Idee', idea, 'Glühbirne mit Strahlen: Idee, Innovation, Vorschlag'),
+    ('odsv-signet-idea', 'Situation', 'Idee', idea, 'Glühbirne: Idee, Innovation, Vorschlag'),
     ('odsv-signet-question', 'Situation', 'Frage', question, 'Fragezeichen: offene Frage, Unklarheit, Diskussion'),
     ('odsv-signet-progress', 'Situation', 'In Arbeit', progress, 'Ring aus Bogenstücken: in Arbeit, läuft, Zwischenstand'),
     ('odsv-signet-restart', 'Situation', 'Neustart', restart, 'Kreispfeil: Neustart, Iteration, Wiederholung'),
@@ -254,7 +372,9 @@ def symbol(sid, paths, dot):
     cols = ['var(--odsv-color-signet-1)', 'var(--odsv-color-signet-2)', 'var(--odsv-color-signet-3)', 'var(--odsv-color-signet-4)']
     body = ''.join(f'<path d="{d}" style="fill:none;stroke-width:{SW};stroke-linecap:round;stroke-linejoin:round;stroke:{c}"/>' for d, c in zip(paths, cols))
     if dot[2]: body += f'<circle cx="{dot[0]}" cy="{dot[1]}" r="{dot[2]}" style="fill:var(--odsv-color-signet-dot)"/>'
-    return f'<symbol id="{sid}" viewBox="0 0 400 400" fill="none" stroke="none">{body}</symbol>'
+    key = sid.replace('odsv-signet-', '') if sid != 'odsv-signet' else 'signal'
+    return (f'<symbol id="{sid}" viewBox="0 0 400 400" fill="none" stroke="none">'
+            f'<g data-signet="classic" style="display:var(--_signet-classic,inline)">{body}</g>{glass(key)}</symbol>')
 
 if __name__ == '__main__':
     syms, meta = [], []
@@ -267,8 +387,8 @@ if __name__ == '__main__':
     s = re.sub(r'<symbol id="odsv-signet".*?</symbol>', '', s, flags=re.S)
     s = re.sub(r'<!--SIGNETS-->.*?<!--/SIGNETS-->', '', s, flags=re.S)
     i = s.rstrip().rfind('</svg>')
-    s = s[:i].rstrip() + '\n<!--SIGNETS-->' + ''.join(syms) + '<!--/SIGNETS-->\n</svg>\n'
+    s = s[:i].rstrip() + '\n<!--SIGNETS-->' + paints() + ''.join(syms) + '<!--/SIGNETS-->\n</svg>\n'
     p.write_text(s)
     (ROOT / 'catalog').mkdir(exist_ok=True)
-    (ROOT / 'catalog' / 'signets.json').write_text(json.dumps({'grammar': __doc__.split('Grammatik')[1].split('Aufruf')[0].strip(), 'signets': meta}, ensure_ascii=False, indent=1) + '\n')
+    (ROOT / 'catalog' / 'signets.json').write_text(json.dumps({'grammar-glass': ' '.join(__doc__.split('Grammatik Glas:')[1].split('Grammatik classic')[0].split()), 'grammar': __doc__.split('Grammatik classic')[1].split('Aufruf')[0].strip(), 'signets': meta}, ensure_ascii=False, indent=1) + '\n')
     print(len(syms), 'Signets geschrieben')

@@ -1,4 +1,4 @@
-// Prüft jede Signet-Variante gegen die Grammatik (tools/build_signets.py, SPEC 10.4).
+// Prüft jede Signet-Variante gegen die Grammatik (tools/build_signets.py, SPEC 10.6): classic und Glas.
 // Aufruf: node tools/check_signets.js   → Exit-Code 1 bei Verstoß. Das Basis-Signet ist von der Sichtzone ausgenommen.
 const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require('/opt/npm-tools/node_modules/playwright'); } })();
 const CHROME = process.env.CHROME_PATH || (require('fs').existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
@@ -17,7 +17,9 @@ const css = fs.readFileSync(path.join(root, 'web', 'tokens.css'), 'utf8');
       const id = sym.id, errs = [];
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('viewBox', '0 0 400 400'); svg.setAttribute('width', 400); svg.setAttribute('height', 400);
-      svg.innerHTML = sym.innerHTML; document.body.appendChild(svg);
+      const old = sym.querySelector('[data-signet="classic"]');
+      if (!old) { out.push({ id, errs: ['Fassung classic fehlt'] }); return; }
+      svg.innerHTML = old.innerHTML; document.body.appendChild(svg);
       const paths = [...svg.querySelectorAll('path')], dots = [...svg.querySelectorAll('circle')];
       if (paths.length !== 4) errs.push(`${paths.length} Striche statt 4`);
       if (dots.length !== 1) errs.push(`${dots.length} Punkte statt 1`);
@@ -40,7 +42,26 @@ const css = fs.readFileSync(path.join(root, 'web', 'tokens.css'), 'utf8');
         if (minX < 107) errs.push(`zu weit links (x ${minX.toFixed(0)} < 107)`);
         if (zone) errs.push('berührt die Wortmarken-Zone (x < 240, y > 300)');
       }
-      svg.remove(); out.push({ id, errs });
+      svg.remove();
+      // Fassungen Glas (groß, klein): genau ein sichtbarer Punkt, Farben nur aus Tokens, Größe und Mitte angeglichen
+      for (const [k, r] of [['glass', 20], ['small', 26]]) {
+        const g = sym.querySelector(`[data-signet="${k}"]`);
+        if (!g) { errs.push(`Fassung ${k} fehlt`); continue; }
+        const dots = [...g.querySelectorAll('circle')].filter(c => !c.closest('mask'));
+        if (dots.length !== 1 || +dots[0].getAttribute('r') !== r || !/glass-signet-dot/.test(dots[0].getAttribute('style'))) errs.push(`${k}: genau ein Punkt r=${r} in glass-signet-dot`);
+        g.querySelectorAll('[mask],[filter]').forEach(e => { const ref = (e.getAttribute('mask') || e.getAttribute('filter')).slice(5, -1); if (!document.getElementById(ref)) errs.push(`${k}: Verweis #${ref} fehlt`); });
+        const s2 = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s2.setAttribute('viewBox', '0 0 400 400'); s2.setAttribute('width', 400); s2.setAttribute('height', 400);
+        s2.innerHTML = `<g transform="${g.querySelector('g[transform*="translate(200"]').getAttribute('transform').replace(/^.*?(translate\(200)/, '$1')}">${[...new Set([...g.querySelectorAll('mask')].filter(m => /-[acfgh]$/.test(m.id)).map(m => m.innerHTML))].join('')}<circle cx="${dots[0].getAttribute('cx')}" cy="${dots[0].getAttribute('cy')}" r="${r}"/></g>`;
+        document.body.appendChild(s2);
+        const o = s2.getBoundingClientRect(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        s2.querySelectorAll('path,circle,rect').forEach(e => { const b = e.getBoundingClientRect(), w = e.tagName === 'circle' || e.tagName === 'path' ? (+e.getAttribute('stroke-width') || 0) / 2 : 0;
+          x0 = Math.min(x0, b.left - o.left - w); x1 = Math.max(x1, b.right - o.left + w); y0 = Math.min(y0, b.top - o.top - w); y1 = Math.max(y1, b.bottom - o.top + w); });
+        s2.remove();
+        const size = Math.sqrt((x1 - x0) * (y1 - y0)), mx = (x0 + x1) / 2 - 200, my = (y0 + y1) / 2 - 200;
+        if (size < 180 || size > 285) errs.push(`${k}: Größe ${size.toFixed(0)} (erlaubt 180–285)`);
+        if (Math.hypot(mx, my) > 24) errs.push(`${k}: Mitte um ${mx.toFixed(0)}/${my.toFixed(0)} versetzt (höchstens 24)`);
+      }
+      out.push({ id, errs });
     });
     return out;
   });

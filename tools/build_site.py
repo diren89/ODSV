@@ -199,7 +199,7 @@ def page(path, title, body, active, crumbs=(), desc=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · ODSV</title>
 <meta name="description" content="{esc(desc or 'ODSV – Design-System für Websites, Dashboards und Präsentationen.')}">
-<link rel="icon" href="{P}assets/signets/odsv-signet.svg" type="image/svg+xml">
+<link rel="icon" href="{P}assets/signets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{P}assets/tokens.css">
 <link rel="stylesheet" href="{P}assets/odsv.css">
 <link rel="stylesheet" href="{P}assets/site.css">
@@ -538,7 +538,7 @@ def signets_page():
     for g, items in groups.items():
         cards = ''.join(f'<li><div class="odsv-signet-card"><svg class="odsv-signet-card__svg" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Signet {esc(s["name"])}"><use href="#{s["id"]}"/></svg>'
                         f'<p class="odsv-wordmark">{esc(s["name"])}</p></div><p class="odsv-body-small">{esc(s["meaning"])}</p>'
-                        f'<p class="odsv-small"><code class="odsv-code-inline">#{esc(s["id"])}</code> · <a class="odsv-link" href="{{P}}assets/signets/{esc(s["id"])}.svg" download>SVG laden</a></p></li>' for s in items)
+                        f'<p class="odsv-small"><code class="odsv-code-inline">#{esc(s["id"])}</code><br>SVG: <a class="odsv-link" href="{{P}}assets/signets/{esc(s["id"])}-glass.svg" download>dunkel</a> · <a class="odsv-link" href="{{P}}assets/signets/{esc(s["id"])}-glass-light.svg" download>hell</a> · <a class="odsv-link" href="{{P}}assets/signets/{esc(s["id"])}.svg" download>classic</a></p></li>' for s in items)
         out.append(section(g, f'<ul class="sb-signets" role="list">{cards}</ul>', slug(g)))
     ch = next((c for c in CHAPTERS if c['num'] == 10), None)
     if ch:
@@ -619,7 +619,7 @@ def index_page():
             f'<h1 class="odsv-display">ODSV</h1><p class="odsv-sub">Bedienung aus Glas, deckende Karten, ein gelber Akzent. Für Websites, Dashboards und Präsentationen.</p>'
             f'<div class="odsv-cluster"><a class="odsv-btn odsv-btn--primary" href="{{P}}komponenten/button.html">Komponenten ansehen</a>'
             f'<a class="odsv-btn odsv-btn--ghost" href="{{P}}downloads.html">{icon("download")}Dateien laden</a></div></header>'
-            f'<div class="odsv-signet-card"><svg class="odsv-signet-card__svg" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="ODSV-Signet: vier Bögen um einen gelben Punkt"><use href="#odsv-signet"/></svg><p class="odsv-wordmark">ODSV<br>Design-System</p></div></section>')
+            f'<div class="odsv-signet-card"><svg class="odsv-signet-card__svg" viewBox="0 0 400 400" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="ODSV-Signet: Bögen um einen gelben Punkt"><use href="#odsv-signet"/></svg><p class="odsv-wordmark">ODSV<br>Design-System</p></div></section>')
     out = [hero, f'<div class="sb-cards">{cardhtml}</div>', section('Prinzipien', ul(principles)),
            section('So arbeitest du mit der Seite', ul(['Links die Navigation, Taste `/` springt in die Suche.', 'Jede Komponente zeigt ihre Storys live. Je Story lassen sich Theme und Breite (390, 768, voll) umschalten, der Code ist darunter kopierbar.',
                                                       'Das Theme oben rechts gilt für die Seite und alle Storys, die du nicht einzeln umgestellt hast.', 'Der Pfeil-Knopf öffnet eine Story isoliert in einem neuen Tab, gut zum Teilen eines einzelnen Zustands.']))]
