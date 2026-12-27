@@ -245,7 +245,7 @@ META = {
   a11y=["SVG role=\"img\" mit aria-label, das das Motiv beschreibt."], content={"wordmark":"1–3 Zeilen à ≤ 20 Zeichen"}),
 "list-facts": dict(
   name="Liste und Fakten", section="weitere", roots=["list","facts"],
-  use="Aufzählung (Punkte gelb) oder nummerierte Liste; Fakten als <dl>; offene Fragen und Entscheidungsbedarf als nummerierte Listen-Karte in eigener Sektion.",
+  use="Aufzählung (Punkte pink, in classic gelb) oder nummerierte Liste; Fakten als <dl>; offene Fragen und Entscheidungsbedarf als nummerierte Listen-Karte in eigener Sektion.",
   avoid="Mehr als 7 Punkte ohne Gliederung.",
   variants={"list--numbered":"nummeriert","facts--cols":"zwei Spalten ab 600 px"},
   rules=["Als Karte: zusätzlich .odsv-card an <ul>/<ol>/<dl>.","Offene Fragen / nächste Schritte: eigene <section> mit <h2 class=\"odsv-h4\">, optional <p class=\"odsv-small\"> als Einleitung, darunter <ol class=\"odsv-list odsv-list--numbered odsv-card\">; nie als Fließtext am Seitenende.","Liste und Fakten bleiben oben bündig, auch wenn eine Rasterzelle sie auf die Höhe der Nachbarspalte streckt (align-content: start)."], a11y=["Echte Listen-Elemente (<ul>, <ol>, <dl>) – Screenreader zählen die Einträge.", "Gelbe Aufzählungspunkte sind Dekor; Reihenfolge, die zählt, als <ol>."], content={"item":"≤ 1 Zeile"}),

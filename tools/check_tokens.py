@@ -93,6 +93,7 @@ for th in ('dark', 'light', 'glass-dark', 'glass-light'):
         need(th, 'color.text.' + t, S, 4.5, 'Text')
     need(th, 'color.accent.text', S, 4.5, 'Akzent als Text')
     need(th, 'color.accent.line', S, 3, 'Akzent als Linie/Icon')
+    need(th, 'color.list.marker', S, 3, 'Listenpunkt')
     need(th, 'color.border.control', S + ['color.surface.3'], 3, 'Rand Bedienelement')
     need(th, 'color.focus.ring', S, 3, 'Fokusring')
     need(th, 'color.focus.ring-on-accent', ['color.bg.base', 'color.surface.1'], 3, 'Fokusring um Akzentfläche')

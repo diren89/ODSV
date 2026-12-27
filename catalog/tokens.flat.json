@@ -1,5 +1,5 @@
 {
- "version": "2.0.2",
+ "version": "2.1.0",
  "tokens": {
   "--odsv-color-bg-base": {
    "path": "color.bg.base",
@@ -587,6 +587,15 @@
    "type": "color",
    "description": "Checklisten-Fortschritt",
    "dark": "{color.status.success.base}"
+  },
+  "--odsv-color-list-marker": {
+   "path": "color.list.marker",
+   "type": "color",
+   "description": "Listenpunkt (Glas: Pink)",
+   "dark": "#FF7FA8",
+   "classic-dark": "{color.accent.line}",
+   "classic-light": "{color.accent.line}",
+   "light": "#D42465"
   },
   "--odsv-color-signet-1": {
    "path": "color.signet.1",

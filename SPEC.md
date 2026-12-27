@@ -1,4 +1,4 @@
-# ODSV – Design-System, Spezifikation v2.0.2
+# ODSV – Design-System, Spezifikation v2.1.0
 
 Stand 17.11.2026 · Quelle der Wahrheit für Werte: `tokens/tokens.json` · Diese Datei beschreibt Regeln, nicht Werte. Wo beides steht, gilt das Token.
 
@@ -84,6 +84,7 @@ Die Werte gelten im Web. Abweichende Werte für classic und Folien stehen in `ca
 | Akzent Hover / Pressed | `color.accent.hover / pressed` | #FFF07A / #E6C800 | Zustände |
 | Akzent Text / Linie | `color.accent.text / line` | #FFE94D | Kennzahl, Icon, Marker |
 | Auf Akzent | `color.accent.on` | #000000 | Schrift auf Gelb |
+| Listenpunkt | `color.list.marker` | #FF7FA8 (hell #D42465) | Punkt vor Aufzählungen, nie Schrift |
 | Erfolg | `color.status.success.*` | #30D158 | abgehakt, „richtig“ |
 | Warnung | `color.status.warning.*` | #FF9F0A | Vorsicht, Sicherheitshinweis |
 | Fehler | `color.status.danger.*` | #FF453A (Text #FF6961) | „falsch“, Fehler, Alarm |
@@ -95,7 +96,7 @@ Jeder Status hat fünf Stufen: `base` (Icon, Fläche), `text`, `subtle` (getönt
 
 **Farbregeln**
 
-- **Gelb** nur für: eine primäre Handlung, eine betonte Zahl, den aktiven Marker, Listenpunkte. Punkte, Marker und Linien nehmen immer `accent.line` (dunkel Gelb, hell #8A7200), `accent.fill` nur Flächen mit Schrift. Die Hauptreihe im Diagramm ist Pink (classic und Folien: Gelb). Gelbe Schrift erst ab 18 px oder fett.
+- **Gelb** nur für: eine primäre Handlung, eine betonte Zahl, den aktiven Marker. **Listenpunkte sind Pink** (`color.list.marker`; classic und Folien: Gelb). Marker und Linien nehmen immer `accent.line` (dunkel Gelb, hell #8A7200), `accent.fill` nur Flächen mit Schrift. Die Hauptreihe im Diagramm ist Pink (classic und Folien: Gelb). Gelbe Schrift erst ab 18 px oder fett.
 - **Grün** nur „erledigt/richtig“, **Rot** nur „falsch/Fehler/Alarm“, **Orange** nur „Vorsicht“. Status nie allein über Farbe: immer Icon + Wort.
 - **Der Signet-Verlauf** kommt je Produkt genau einmal groß vor (Hero, Titelfolie). Nie als Button, Text, Diagrammfarbe oder Hintergrund.
 - **Text steht in Textfarben**, nicht in Akzent- oder Reihenfarben (Ausnahme: betonte Kennzahl).
@@ -1131,6 +1132,8 @@ Semantische Versionierung `MAJOR.MINOR.PATCH`, Stand in `tokens.json → $extens
 - Entfernte Tokens bleiben eine MINOR-Version lang als Alias mit `$deprecated` erhalten.
 - Jede Änderung besteht `check_tokens.py`, bevor sie veröffentlicht wird.
 - Produkte nennen die verwendete Version (Kommentar in der CSS-Datei, Notizfeld im Folienmaster).
+
+**v2.1.0 (27.12.2026)** – Listenpunkte sind im Material Glas Pink statt Gelb: neues Token `color.list.marker` (dunkel #FF7FA8, hell #D42465; auf Karten 7,13:1 und 4,95:1). Gelb bleibt damit der Hauptaktion. In classic, im Druck und auf Folien bleiben die Punkte wie bisher.
 
 **v2.0.2 (27.12.2026)** – Korrektur. Kleine Zeichen ohne Schrift (Listenpunkt, Punkt am aktiven Menüpunkt, Optionsfeld, Anker, Zeichnungsmarke) nutzen `accent.line` statt `accent.fill`: im hellen Theme #8A7200 mit 4,07:1 auf dem Grund statt Gelb mit 1,07:1. Die nummerierte Marke bekommt den 1-px-Ring. Dunkles Theme und Primär-Button unverändert. `check-css.js` meldet Gelbflächen ohne Schrift.
 

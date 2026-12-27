@@ -1,5 +1,5 @@
-/* odsv:theme-glass v2.0.2 */
-/* ODSV Theme-Tokens Glas v2.0.2 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nur für Themes anderer Programme; Webseiten binden tokens.css ein. */
+/* odsv:theme-glass v2.1.0 */
+/* ODSV Theme-Tokens Glas v2.1.0 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nur für Themes anderer Programme; Webseiten binden tokens.css ein. */
 :root, [data-theme="dark"] {
   color-scheme: dark;
   --odsv-color-bg-base: #070D1C;
@@ -82,6 +82,7 @@
   --odsv-color-progress-track-current: #FFFFFF7A;
   --odsv-color-progress-fill: #FFFFFF;
   --odsv-color-progress-fill-success: var(--odsv-color-status-success-base);
+  --odsv-color-list-marker: #FF7FA8;
   --odsv-color-signet-1: #EC3A78;
   --odsv-color-signet-2: #EE6A2C;
   --odsv-color-signet-3: #F09A35;
@@ -459,6 +460,7 @@
   --odsv-color-status-success-text: #0F5F27;
   --odsv-color-status-warning-text: #713F00;
   --odsv-color-status-danger-text: #B00E28;
+  --odsv-color-list-marker: #D42465;
   --odsv-dataviz-categorical-1: #D42465;
   --odsv-dataviz-categorical-3: #8A6A00;
   --odsv-dataviz-context: #7C8BA0;
