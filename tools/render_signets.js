@@ -1,5 +1,7 @@
 // Rendert die Signetfamilie für andere Medien:
-//   web/signets/<id>.svg                 eigenständige SVG mit festen Hex-Farben (Figma, Office, Druck)
+//   web/signets/<id>.svg                 classic: eigenständige SVG mit festen Hex-Farben (Figma, Office, Druck)
+//   web/signets/<id>-glass.svg           Glas für dunklen Grund · <id>-glass-light.svg für hellen Grund
+//   web/signets/favicon.svg              Basis-Signet, kleine Glas-Fassung
 //   pptx/signets/<name>-card.png         Signet-Karte der Titelfolie (4,883 × 6,167 in, 300 dpi, runde Ecken, Rand)
 //   pptx/signets/<name>-mark.png         Signet-Marke des Kapiteltrenners (1,05 × 1,561 in, transparent)
 // Aufruf: node tools/render_signets.js   (nach python3 tools/build_signets.py)
@@ -17,6 +19,20 @@ for (const [k, v] of Object.entries(C)) if (!v) { console.error('Farbe fehlt in 
 const outSvg = path.join(root, 'web', 'signets'), outPng = path.join(root, 'pptx', 'signets');
 fs.mkdirSync(outSvg, { recursive: true }); fs.mkdirSync(outPng, { recursive: true });
 const symbolOf = id => { const m = sprite.match(new RegExp(`<symbol id="${id}"[^>]*>([\\s\\S]*?)</symbol>`)); return m[1]; };
+const classicOf = id => symbolOf(id).match(/<g data-signet="classic"[^>]*>([\s\S]*?)<\/g><g data-signet="glass"/)[1];
+// Glas: Tokenwerte und Verläufe fest einsetzen
+const defs = sprite.match(/<defs>([\s\S]*?)<\/defs>/)[1];
+const tok = JSON.parse(fs.readFileSync(path.join(root, 'tokens', 'tokens.json'), 'utf8'));
+const glassTok = { dark: tok.glass.signet, light: { ...tok.glass.signet, ...tok.material.glass.light.glass.signet } };
+const glassOf = (id, th, kind) => {
+  const all = symbolOf(id), i = all.indexOf('<g data-signet="glass"'), j = all.indexOf('<g data-signet="small"');
+  const g = (kind === 'small' ? all.slice(j) : all.slice(i, j)).replace(/^<g data-signet="[a-z]+" style="[^"]*">/, '<g>').replace(/translate\(56 24\) scale\(\.72\) /, '');
+  const paint = v => { const h = glassTok[th][v].$value; return `fill="${h.slice(0, 7)}"` + (h.length === 9 ? ` fill-opacity="${(parseInt(h.slice(7), 16) / 255).toFixed(2)}"` : ''); };
+  const body = g.replace(/style="fill:var\(--_signet-(line|pane)\)"/g, (_, n) => `fill="url(#odsv-sg-${n}-${th})"`).replace(/style="fill:var\(--odsv-glass-signet-([a-z0-9-]+)\)"/g, (_, n) => paint(n));
+  if (/var\(/.test(body)) throw new Error('Variable nicht aufgelöst: ' + id);
+  const own = defs.match(new RegExp(`<linearGradient id="odsv-sg-[a-z]+-${th}"[\\s\\S]*?</linearGradient>`, 'g')).join('') + (kind === 'small' ? '' : defs.match(/<filter[\s\S]*?<\/filter>/)[0]);
+  return `<defs>${own}</defs>${body}`;
+};
 const resolve = s => s.replace(/var\(--odsv-color-(signet-[1-4]|signet-dot)\)/g, (_, n) => C[n]);
 const short = id => id === 'odsv-signet' ? 'basis' : id.replace('odsv-signet-', '');
 
@@ -24,7 +40,10 @@ const short = id => id === 'odsv-signet' ? 'basis' : id.replace('odsv-signet-', 
   const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
   const page = await b.newPage({ deviceScaleFactor: 1 });
   for (const m of meta) {
-    const inner = resolve(symbolOf(m.id));
+    const inner = resolve(classicOf(m.id));
+    const file = (name, body) => fs.writeFileSync(path.join(outSvg, name + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="ODSV-Signet ${m.name}"><title>ODSV-Signet ${m.name}</title>${body}</svg>\n`);
+    file(m.id + '-glass', glassOf(m.id, 'dark')); file(m.id + '-glass-light', glassOf(m.id, 'light'));
+    if (m.id === 'odsv-signet') file('favicon', glassOf(m.id, 'light', 'small'));
     fs.writeFileSync(path.join(outSvg, m.id + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="ODSV-Signet ${m.name}"><title>ODSV-Signet ${m.name}</title>${inner}</svg>\n`);
     // Karte 1464 × 1850 px (= 4,883 × 6,167 in bei 300 dpi), Radius 0,28 in = 84 px, Rand 0,75 pt = 3 px
     const W = 1464, H = 1850;

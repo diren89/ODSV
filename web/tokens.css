@@ -1,5 +1,5 @@
-/* odsv:tokens v2.1.0 */
-/* ODSV Design-Tokens v2.1.0 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nicht von Hand ändern. */
+/* odsv:tokens v2.2.0 */
+/* ODSV Design-Tokens v2.2.0 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nicht von Hand ändern. */
 /* :root = dunkles Theme, Grundwerte und Material classic · [data-theme="light"] = helles Theme · @media print = hell + Druck */
 :root, [data-theme="dark"] {
   color-scheme: dark;
@@ -416,6 +416,15 @@
   --odsv-glass-lens: #FFFFFF38;
   --odsv-glass-edge-bright: #FFFFFF6B;
   --odsv-glass-edge-soft: #FFFFFF1F;
+  --odsv-glass-signet-line-1: #FF6A9C;
+  --odsv-glass-signet-line-2: #FF7B52;
+  --odsv-glass-signet-line-3: #FFB347;
+  --odsv-glass-signet-pane-1: #FF9DB866;
+  --odsv-glass-signet-pane-2: #FF9C5E52;
+  --odsv-glass-signet-pane-small: #FFB28A6B;
+  --odsv-glass-signet-edge: #FFD9C280;
+  --odsv-glass-signet-shine: #FFFFFFBF;
+  --odsv-glass-signet-dot: #FFE04D;
   --odsv-glass-blur-content: 34px;
   --odsv-glass-blur-control: 10px;
   --odsv-glass-blur-bar: 18px;
@@ -682,6 +691,14 @@
     --odsv-glass-lens: #FFFFFFEB;
     --odsv-glass-edge-bright: #FFFFFFF2;
     --odsv-glass-edge-soft: #FFFFFF73;
+    --odsv-glass-signet-line-1: #EE3F7C;
+    --odsv-glass-signet-line-2: #F2602F;
+    --odsv-glass-signet-line-3: #EE8A16;
+    --odsv-glass-signet-pane-1: #FF9FB457;
+    --odsv-glass-signet-pane-2: #FF9A4A66;
+    --odsv-glass-signet-pane-small: #FF9A626B;
+    --odsv-glass-signet-edge: #F07A3C8C;
+    --odsv-glass-signet-dot: #FFC814;
     --odsv-glass-saturate-content: 1.5;
     --odsv-glass-dim-content: 1;
     --odsv-glass-dim-control: 1.04;

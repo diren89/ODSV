@@ -62,3 +62,7 @@ Der Skill liegt in `plugin/odsv-design-system/`. Er liest Version und Stil aus d
 2. Skill neu speichern.
 3. Themes, dann Dashboards: je Anwendung Bericht, Kopie, Freigabe, umstellen.
 4. Geteilte Fassungen (ZIP, Server, Links) zuletzt und einzeln ersetzen.
+
+## Signets ab 2.2.0
+
+Die neuen Zeichen stecken im Icon-Sprite. Seiten mit eingebettetem Sprite zeigen die bisherigen Signets, bis du den Inhalt zwischen den Markern `<!--ODSV-SPRITE-->` durch das aktuelle `web/icons.svg` ersetzt. IDs und Markup bleiben gleich. `tools/migrate.py` tauscht das Sprite nicht aus.
