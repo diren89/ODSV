@@ -1,5 +1,5 @@
 {
- "version": "2.2.0",
+ "version": "2.2.1",
  "generated_by": "tools/build_catalog.py",
  "source": "catalog/src/charts.meta.py",
  "script": "web/odsv-charts.js",

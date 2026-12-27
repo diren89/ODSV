@@ -29,6 +29,7 @@ Das Werkzeug nennt diese Stellen, ändert sie aber nicht:
 - **Text über Farben.** „Die gelbe Linie“ stimmt nicht mehr: `dv-1` ist jetzt Pink, `dv-3` Gold (vorher umgekehrt Gelb und Pink).
 - **Diagrammfarbe am Legendentext.** Die `odsv-dv-*`-Klasse gehört an die `.odsv-swatch`, nicht an den Eintrag. Sonst ist der Text im hellen Theme zu blass.
 - **Streudiagramme** mit mehr als 3 Farben: zusammenfassen oder aufteilen.
+- **Knöpfe als Auswahl.** `.odsv-btn` mit `aria-pressed` („7 / 30 / 90 Tage“) zeigt im Glas-Stil nicht, was gewählt ist. Durch `.odsv-segmented` (eine Auswahl) oder `.odsv-pill` (Filter) ersetzen; `lint-html.js` meldet die Stellen unter `auswahl`.
 - **Eigene Styles** mit festen Farben, Versalien oder überschriebenen `odsv-*`-Klassen.
 
 Dann prüfen: `node tools/lint-html.js seite.html`, `node tools/contrast.js seite.html`, Sichtprüfung bei 390 und 1440 px in beiden Themes.

@@ -1,5 +1,5 @@
 {
- "version": "2.2.0",
+ "version": "2.2.1",
  "generated_by": "tools/build_catalog.py",
  "states": [
   "is-active",
@@ -382,7 +382,8 @@
    "rules": [
     "Genau ein .odsv-btn--primary je Ansicht.",
     "Beschriftung = Verb + Ziel („Projekt starten“), nie „OK“, „Hier klicken“, „Weiter“ ohne Ziel.",
-    "Element: <button type=\"button\"> für Handlungen, <a href> nur wenn navigiert wird."
+    "Element: <button type=\"button\"> für Handlungen, <a href> nur wenn navigiert wird.",
+    "Kein gewählter Zustand (aria-pressed): Auswahl mit .odsv-segmented, Filter mit .odsv-pill."
    ],
    "a11y": [
     "Icon-only braucht aria-label.",
@@ -2374,7 +2375,7 @@
     {
      "title": "Liste und Fakten",
      "captions": [],
-     "html": "<div class=\"odsv-grid\">\n<div class=\"odsv-col-12 odsv-col-md-6\"><ul class=\"odsv-list odsv-card\"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>\n<div class=\"odsv-col-12 odsv-col-md-6\"><ol class=\"odsv-list odsv-list--numbered odsv-card\"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>\n<div class=\"odsv-col-12\"><dl class=\"odsv-facts odsv-facts--cols odsv-card\"><div><dt>Version</dt><dd>2.2.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>\n</div>"
+     "html": "<div class=\"odsv-grid\">\n<div class=\"odsv-col-12 odsv-col-md-6\"><ul class=\"odsv-list odsv-card\"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>\n<div class=\"odsv-col-12 odsv-col-md-6\"><ol class=\"odsv-list odsv-list--numbered odsv-card\"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>\n<div class=\"odsv-col-12\"><dl class=\"odsv-facts odsv-facts--cols odsv-card\"><div><dt>Version</dt><dd>2.2.1</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>\n</div>"
     },
     {
      "title": "Liste: offene Fragen als eigene Sektion",

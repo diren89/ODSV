@@ -40,7 +40,12 @@ const iconBtn = css => `${head}<style>${css}</style><main class="odsv-container"
 <button class="odsv-icon-btn mein-menue" type="button" aria-label="Menü öffnen"><svg class="odsv-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></main></body></html>`;
 const iconFlex = path.join(tmp, 'icon-flex.html'), iconSchief = path.join(tmp, 'icon-schief.html');
 fs.writeFileSync(iconFlex, iconBtn('.mein-menue { display: inline-flex; }')); fs.writeFileSync(iconSchief, iconBtn('.mein-menue { display: inline-flex; justify-content: flex-start; }'));
-const files = [iconFlex, iconSchief, ...classic, glassBad, src, inlined, bare, longBrand, titleBrand, kpiFix, kpiNoFix];
+// Auswahl: aria-pressed gehört an Umschalter oder Pille, nicht an .odsv-btn (2.2.1)
+const wahl = cls => `${head}<main class="odsv-container"><header class="odsv-hgroup"><p class="odsv-eyebrow">Test</p><h1 class="odsv-h1">Auswahl</h1><p class="odsv-sub">Zeitraum wählen.</p></header>
+<button class="${cls}" type="button" aria-pressed="true">7 Tage</button><button class="${cls}" type="button" aria-pressed="false">30 Tage</button></main></body></html>`;
+const wahlBtn = path.join(tmp, 'auswahl-btn.html'), wahlPill = path.join(tmp, 'auswahl-pill.html');
+fs.writeFileSync(wahlBtn, wahl('odsv-btn odsv-btn--secondary')); fs.writeFileSync(wahlPill, wahl('odsv-pill'));
+const files = [wahlBtn, wahlPill, iconFlex, iconSchief, ...classic, glassBad, src, inlined, bare, longBrand, titleBrand, kpiFix, kpiNoFix];
 const run = spawnSync('node', [path.join(__dirname, 'lint-html.js'), ...files, '--json'], { encoding: 'utf8' });
 let report;
 try { report = JSON.parse(run.stdout); } catch (e) { console.error('lint-html.js lieferte kein JSON:\n' + run.stdout + run.stderr); process.exit(1); }
@@ -62,6 +67,8 @@ const cases = [
   ['Material falsch verwendet: drei Fehler material', errs(glassBad).filter(x => x.rule === 'material').length === 3, of(glassBad)],
   ['Icon-Button mit display: inline-flex bleibt mittig', !has(iconFlex, 'icon'), of(iconFlex)],
   ['Icon-Button mit verrutschtem Icon: Fehler icon', has(iconSchief, 'icon', 'error'), of(iconSchief)],
+  ['Button mit aria-pressed: Warnung auswahl', has(wahlBtn, 'auswahl', 'warn'), of(wahlBtn)],
+  ['Pille mit aria-pressed: keine Warnung', !has(wahlPill, 'auswahl'), of(wahlPill)],
 ];
 let failed = 0;
 for (const [name, ok, detail] of cases) {

@@ -23,7 +23,7 @@ Einbindung **im `<head>` ohne `defer`**. So wird das gespeicherte Theme vor dem 
 **Globale API**
 
 ```js
-ODSV.version                // "2.2.0"
+ODSV.version                // "2.2.1"
 ODSV.setTheme('light')      // 'dark' | 'light', speichert die Wahl
 ODSV.setMaterial('classic')  // 'glass' | 'classic', speichert die Wahl; nur für Anwendungen, die beide Stile anbieten. Event odsv:material
 ODSV.init(container)        // Hooks und fit für nachträglich eingefügtes HTML

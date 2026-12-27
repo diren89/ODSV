@@ -1,4 +1,4 @@
-# ODSV – Design-System, Spezifikation v2.2.0
+# ODSV – Design-System, Spezifikation v2.2.1
 
 Stand 17.11.2026 · Quelle der Wahrheit für Werte: `tokens/tokens.json` · Diese Datei beschreibt Regeln, nicht Werte. Wo beides steht, gilt das Token.
 
@@ -1145,6 +1145,8 @@ Semantische Versionierung `MAJOR.MINOR.PATCH`, Stand in `tokens.json → $extens
 - Entfernte Tokens bleiben eine MINOR-Version lang als Alias mit `$deprecated` erhalten.
 - Jede Änderung besteht `check_tokens.py`, bevor sie veröffentlicht wird.
 - Produkte nennen die verwendete Version (Kommentar in der CSS-Datei, Notizfeld im Folienmaster).
+
+**v2.2.1 (27.12.2026)** – Korrekturen. `.odsv-textarea` nutzt im Material Glas `radius.inset` (18 px) statt der Pille, `.odsv-toast` `radius.card`, damit mehrzeiliger Text nicht an die Rundung stößt; einzeilige Felder und classic unverändert. Die Lade-Pille `.odsv-stage__loading` steht im Material Glas in normaler Schreibweise. `lint-html.js` warnt unter `auswahl` bei `.odsv-btn[aria-pressed]` und verweist auf `.odsv-segmented` und `.odsv-pill`.
 
 **v2.2.0 (27.12.2026)** – Neue Signets im Material Glas: feine Linie, Glasscheibe, Punkt; alle 18 Motive in Größe und Mitte angeglichen, eigene kleine Fassung für Top-Bar und Marke, eigene Farben je Theme (neue Tokens `glass.signet.*`). IDs und Markup bleiben gleich. Die Symbole enthalten beide Fassungen: classic, Druck und Folien zeigen weiter die bisherigen Zeichen. Neue Dateien `web/signets/*-glass.svg`, `*-glass-light.svg` und `favicon.svg`.
 
