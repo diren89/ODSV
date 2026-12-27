@@ -1,6 +1,6 @@
 # ODSV – Anleitung für AI-Agents
 
-ODSV 2.2.0 ist ein markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Im Web gilt das Material Glas: durchscheinende Bedienung, deckende Karten, Headlines in normaler Schreibweise, Gelb nur für die Hauptaktion. Du musst dafür nichts einschalten. Folien und Druck nutzen den Stil classic (dunkel, gesperrte Versalien). Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
+ODSV 2.2.1 ist ein markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Im Web gilt das Material Glas: durchscheinende Bedienung, deckende Karten, Headlines in normaler Schreibweise, Gelb nur für die Hauptaktion. Du musst dafür nichts einschalten. Folien und Druck nutzen den Stil classic (dunkel, gesperrte Versalien). Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
 
 <!-- odsv-cli -->
 **Schnellster Einstieg:** `python3 tools/odsv.py build "<Zweck>"` nennt Vorlage, Komponenten, Diagrammformen, Signet und Prüfschritte für dein Vorhaben. Details ohne Volltext: `component <id>`, `chart <id>`, `search <Begriff>`, `list`; `--json` für Maschinen. Die CLI liest nur `catalog/`, braucht nur Python und fragt nie zurück. Die Regeln dieser Datei gelten weiter.
@@ -67,7 +67,7 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 1. `tokens.css` und `odsv.css` einbinden – per `<link>` oder eingebettet mit `tools/inline.js` –, `odsv.js` im `<head>` ohne `defer`, `<html lang="de" data-theme="dark">` (einbindung). Keine Fehler in der Konsole (konsole).
 2. Nur Klassen aus `catalog/classes.json` (klasse). Keine Farben im `style`-Attribut, nur `var(--odsv-…)` (token).
 3. Genau **ein** `.odsv-btn--primary` je Ansicht (Sektion, Dialog) (primaer).
-4. Buttons: Verb plus Ziel, nie „OK“, „Weiter“ oder „Hier klicken“ (buttontext). Jedes Bedienelement hat einen Namen (name).
+4. Buttons: Verb plus Ziel, nie „OK“, „Weiter“ oder „Hier klicken“ (buttontext). Jedes Bedienelement hat einen Namen (name). Eine Auswahl zeigt `.odsv-segmented` oder `.odsv-pill`, nie `.odsv-btn` mit `aria-pressed` (auswahl).
 5. Headlines **nicht in Versalien tippen** (versalien). Höchstens 44 Zeichen, im Material classic 24 (headline).
 6. Dreiklang: `.odsv-eyebrow` → `.odsv-display` oder `.odsv-h1` → `.odsv-sub` (dreiklang). Genau ein `<h1>`, keine übersprungenen Ebenen (ueberschriften).
 7. Diagramme in `<figure class="odsv-chart">`: Titel als **Aussage**, SVG mit `aria-label`, Fuß „Quelle: … · Stand …“ (diagramm). Form nach Aufgabe der Daten (SPEC 7.3), Tabellenansicht über `[data-odsv-chart-table]` anbieten.
@@ -90,6 +90,7 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 | `primaer` | Fehler | mehr als ein `.odsv-btn--primary` in einer Sektion/einem Dialog | weitere auf `--secondary` oder `--ghost` |
 | `name` | Fehler | Button oder Link ohne Text/`aria-label` | sichtbaren Text oder `aria-label` ergänzen |
 | `buttontext` | Warnung | „OK“, „Weiter“, „Hier klicken“ u. ä. | Verb + Ziel: „Bericht öffnen“ |
+| `auswahl` | Warnung | `.odsv-btn` mit `aria-pressed`: gewählt und nicht gewählt sehen gleich aus | eine Auswahl → `.odsv-segmented`, Filter → `.odsv-pill` |
 | `versalien` | Warnung | Headline im Quelltext in Großbuchstaben | normal schreiben; in classic versalisiert das CSS |
 | `headline` | Warnung | Headline über 44 Zeichen (classic: 24) | kürzen; Erklärung in den Zweitsatz |
 | `dreiklang` | Warnung | Headline ohne `.odsv-sub` direkt danach | Zweitsatz ergänzen (1 Satz, ≤ 90 Zeichen) |

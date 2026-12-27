@@ -1,4 +1,4 @@
-# ODSV Design-System 2.2.0
+# ODSV Design-System 2.2.1
 
 > ODSV (OneDay Super Visuals) ist ein markenneutrales Design-System für Websites, Dashboards und Präsentationen. Standard im Web ist das Material Glas: durchscheinende Bedienung, deckende Karten (Radius 28), Headlines in normaler Schreibweise, Gelb (#FFE94D) nur für die Hauptaktion, Pink als erste Diagrammfarbe; dunkles und helles Theme. Folien, Druck und `<html data-material="classic">` zeigen den Stil bis 1.x (schwarz, gesperrte Versalien). Sprache Deutsch. Werte nur über CSS-Variablen `--odsv-*`, Klassen nur aus `catalog/classes.json`.
 
@@ -28,7 +28,7 @@ Einstieg für Agents: AGENTS.md (Entscheidungsbaum, Muss-Regeln, Lint-Meldung �
 - `python3 tools/odsv.py`: CLI für Agents (build, search, component, chart, list)
 - `python3 tests/vibe/score.py`: Vibe-Tests bewerten, Ablauf in [tests/vibe/README.md](tests/vibe/README.md)
 - `python3 tools/migrate.py PFAD`: bestehende Seiten auf diese Version umstellen (Bericht, `--to`, `--write`, `--undo`); Themes lesen `tokens/theme-glass.css`; Anleitung [MIGRATION.md](MIGRATION.md)
-- `node tools/lint-html.js seite.html`: ODSV-Regeln für erzeugtes HTML (21 Regel-IDs, Behebung in AGENTS.md 3.1)
+- `node tools/lint-html.js seite.html`: ODSV-Regeln für erzeugtes HTML (22 Regel-IDs, Behebung in AGENTS.md 3.1)
 - `node tools/contrast.js seite.html [--material classic]`: gerenderten Textkontrast messen, auch durch Glas
 - `bash tools/validate.sh [--full]`: alles erzeugen und prüfen, auch die Doku gegen den Code (`tools/check_docs.py`)
 - `node tools/inline.js seite.html > seite.standalone.html`: Einzeldatei zum Weitergeben (ODSV-Dateien eingebettet, besteht lint-html)

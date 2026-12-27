@@ -36,7 +36,7 @@ META = {
   avoid="Navigation zu anderer Seite ohne Handlung (dafür .odsv-link); mehrere Primär-Buttons nebeneinander.",
   variants={"btn--primary":"gelb, Haupthandlung, ab 600 px min. 240 px breit","btn--secondary":"Glas, zweite Handlung","btn--ghost":"Glas, Nebenhandlung","btn--danger":"zerstörerische Handlung (rot)","btn--md":"44 px hoch","btn--sm":"36 px hoch (auf Touch 44 px)","btn--icon":"quadratisch, nur Icon","btn--block":"volle Breite","btn--block-sm":"volle Breite nur mobil"},
   states={"is-loading":"zeigt Ladekreis, aria-busy=\"true\" setzen","disabled / aria-disabled=\"true\"":"deaktiviert","is-hover / is-active / is-focus":"nur für Dokumentation"},
-  rules=["Genau ein .odsv-btn--primary je Ansicht.","Beschriftung = Verb + Ziel („Projekt starten“), nie „OK“, „Hier klicken“, „Weiter“ ohne Ziel.","Element: <button type=\"button\"> für Handlungen, <a href> nur wenn navigiert wird."],
+  rules=["Genau ein .odsv-btn--primary je Ansicht.","Beschriftung = Verb + Ziel („Projekt starten“), nie „OK“, „Hier klicken“, „Weiter“ ohne Ziel.","Element: <button type=\"button\"> für Handlungen, <a href> nur wenn navigiert wird.","Kein gewählter Zustand (aria-pressed): Auswahl mit .odsv-segmented, Filter mit .odsv-pill."],
   a11y=["Icon-only braucht aria-label.","Fokusring nie entfernen."],
   content={"label":"1–3 Wörter"}),
 "link": dict(

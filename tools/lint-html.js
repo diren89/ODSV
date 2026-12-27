@@ -45,6 +45,7 @@ function rules(valid) {
   document.querySelectorAll('.odsv-btn, button').forEach(b => { if (!vis(b) || b.closest('[class*=docs-]')) return; const t = txt(b), l = b.getAttribute('aria-label');
     if (!t && !l) add('error', 'name', b, 'Button ohne Namen (Text oder aria-label).');
     else if (vague.test(t)) add('warn', 'buttontext', b, `Button „${t}“: Verb + Ziel verwenden (z. B. „Bericht öffnen“).`); });
+  document.querySelectorAll('.odsv-btn[aria-pressed]').forEach(b => { if (vis(b) && !b.closest('[class*=docs-]')) add('warn', 'auswahl', b, `Button „${txt(b) || b.getAttribute('aria-label') || ''}“ mit aria-pressed: .odsv-btn zeigt keinen gewählten Zustand – .odsv-segmented (eine Auswahl) oder .odsv-pill (Filter) verwenden.`); });
   document.querySelectorAll('a[href]').forEach(a => { if (vis(a) && !txt(a) && !a.getAttribute('aria-label')) add('error', 'name', a, 'Link ohne Namen.'); });
   // 6 Versalien getippt und Headline-Länge
   document.querySelectorAll('.odsv-display,.odsv-h1,.odsv-h2,.odsv-eyebrow,.odsv-label').forEach(h => { const t = txt(h);

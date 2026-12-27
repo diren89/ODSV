@@ -1,5 +1,5 @@
-/* odsv:theme-glass v2.2.0 */
-/* ODSV Theme-Tokens Glas v2.2.0 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nur für Themes anderer Programme; Webseiten binden tokens.css ein. */
+/* odsv:theme-glass v2.2.1 */
+/* ODSV Theme-Tokens Glas v2.2.1 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nur für Themes anderer Programme; Webseiten binden tokens.css ein. */
 :root, [data-theme="dark"] {
   color-scheme: dark;
   --odsv-color-bg-base: #070D1C;
