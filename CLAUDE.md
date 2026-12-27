@@ -18,6 +18,7 @@ Dieses Repository ist das ODSV-Design-System (Websites, Dashboards, Präsentatio
 | Beispiele (werden zu `examples[]` im Katalog) | `<template class="docs-src">` in `web/index.html`; Demodaten der Diagramme in `web/docs.js` (`renderCharts`) |
 | JS-API-Doku | `catalog/js-api.md` – **von Hand gepflegt**, die einzige nicht erzeugte Datei in `catalog/` (außer `catalog/src/`) |
 | Signets | `tools/build_signets.py` |
+| Banner der GitHub-Seite | `tools/build_banner.js` → `.github/banner/*.png`; von Hand aufrufen, nicht Teil von `validate.sh` |
 | Folien | `pptx/odsv_pptx.py`, `tokens/pptx.json` |
 | Website | `tools/build_site.py`, `tools/site/site.css`, `tools/site/site.js` |
 | Umstieg bestehender Anwendungen | `tools/migrate.py` mit Tests in `tools/migrate-test.py`, Anleitung `MIGRATION.md` |
