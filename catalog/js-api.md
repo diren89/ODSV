@@ -1,4 +1,4 @@
-# ODSV 1.1 – JavaScript-API
+# ODSV 2.0 – JavaScript-API
 
 `odsv.css` gestaltet vollständig ohne JavaScript. Die beiden Skripte sind optional und brauchen keine Bibliothek.
 
@@ -17,15 +17,17 @@ Einbindung **im `<head>` ohne `defer`**. So wird das gespeicherte Theme vor dem 
 | `data-odsv-sheet-open="#id"` / `data-odsv-sheet-close` | Bottom-Sheet als Dialog: Fokus geht hinein und bleibt dort, Escape schließt, Fokus kehrt zum Auslöser zurück. | `<div class="odsv-sheet" id role="dialog" aria-modal="true" aria-labelledby hidden>` mit `.odsv-sheet__backdrop[data-odsv-sheet-close]` |
 | `data-odsv-copy="#id"` | Kopiert den Text des Ziels in die Zwischenablage; der Button zeigt 1,6 s lang „Kopiert“. | `<button data-odsv-copy="#code">` |
 | `data-odsv-fit` | Wendet `ODSV.fit` auch auf Elemente an, die keine Headline-Klasse tragen. | beliebiges Textelement |
+| `data-odsv-lens` | Lichtbrechung am Rand eines Bedienelements. Nicht im Material classic und nur in Chromium; sonst bleibt die Unschärfe aus `odsv.css`. Aus bei „Transparenz reduzieren“ und „Kontrast erhöhen“. Höchstens sechs je Ansicht. | Bedienelement mit Glasfläche, z. B. `.odsv-segmented`, `.odsv-btn--ghost`, `.odsv-glass` |
 | Tooltips | `.odsv-tooltip`: Escape schließt (`is-dismissed`), Hover oder Fokus öffnet wieder. | siehe Komponentenkatalog |
 
 **Globale API**
 
 ```js
-ODSV.version                // "1.0.0"
+ODSV.version                // "2.0.0"
 ODSV.setTheme('light')      // 'dark' | 'light', speichert die Wahl
+ODSV.setMaterial('classic')  // 'glass' | 'classic', speichert die Wahl; nur für Anwendungen, die beide Stile anbieten. Event odsv:material
 ODSV.init(container)        // Hooks und fit für nachträglich eingefügtes HTML
-ODSV.fit(container?)        // lange Versalien-Wörter einpassen (läuft automatisch bei Laden, Resize, fonts.ready)
+ODSV.fit(container?)        // lange Headline-Wörter einpassen (läuft automatisch bei Laden, Resize, fonts.ready)
 ```
 
 `ODSV.fit` wirkt auf `.odsv-display`, `.odsv-h1`, `.odsv-h2` und `[data-odsv-fit]`. Passt das längste Wort nicht in die Breite, setzt es zuerst `.odsv-fit-tight` (Laufweite 0,12 em) und verkleinert dann die Schrift auf höchstens 72 %. Steht im Text ein `&shy;`, greift es nicht ein.
@@ -105,7 +107,7 @@ ODSVCharts.format(-1234.5)                        // "−1.234,5"
 - `el` ist `.odsv-chart__plot` innerhalb einer `<figure class="odsv-chart">` mit Titel, Legende und Quelle. Die Legende ist HTML, nicht SVG.
 - Form nach Aufgabe der Daten wählen (SPEC 7.3). Reihenfarben in fester Reihenfolge `dv-1`, `dv-2`, … Für das Fokus-Muster `dv-highlight` plus `dv-context`.
 - Balken und Säulen beginnen immer bei 0. `yMax` nur setzen, wenn mehrere Diagramme vergleichbar sein müssen.
-- Streudiagramm dunkel höchstens 5, hell höchstens 3 Farben. Heatmap nur in `dv-seq`, Abweichung nur in `dv-div`.
+- Streudiagramm höchstens 3 Farben. Heatmap nur in `dv-seq`, Abweichung nur in `dv-div`.
 - Der Donut hat höchstens 3 Teile, „Offen“ oder „Sonstige“ in `odsv-dv-neutral`.
 - Sparkline-Container tragen `data-odsv-spark` (und eine Höhe, z. B. 32 px): `ODSVCharts.redraw()` zeichnet nur `.odsv-chart__plot` und `[data-odsv-spark]` neu.
 - Daten gelangen als Text ins SVG und in die Tabelle (`textContent`); Tooltip-Inhalte werden maskiert.

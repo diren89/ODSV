@@ -10,11 +10,13 @@ tok = json.load(open(os.path.join(ROOT, 'tokens.json'), encoding='utf-8'))
 ppt = json.load(open(os.path.join(ROOT, 'pptx.json'), encoding='utf-8'))
 css = open(os.path.join(ROOT, 'tokens.css'), encoding='utf-8').read()
 errors = []
+GL = tok['material']['glass']
 
 
 def get(path, theme='dark'):
     """Tokenwert mit Theme-Overrides (print erbt von light) und aufgelösten Aliassen"""
-    chain = {'dark': [tok], 'light': [tok['theme']['light'], tok], 'print': [tok['theme']['print'], tok['theme']['light'], tok]}[theme]
+    chain = {'dark': [tok], 'light': [tok['theme']['light'], tok], 'print': [tok['theme']['print'], tok['theme']['light'], tok],
+             'glass-dark': [GL['dark'], GL['all'], tok], 'glass-light': [GL['light'], GL['all'], tok['theme']['light'], tok]}[theme]
     for root in chain:
         n = root
         try:
@@ -50,13 +52,18 @@ def ratio(a, b):
 
 
 # ---------- 1. CSS <-> JSON ----------
-base = {k: v for k, v in tok.items() if k != 'theme'}
+base = {k: v for k, v in tok.items() if k not in ('theme', 'material')}
 names = {n for p, t in B.walk(base) for n, _ in B.decls(p, t)}
 for th in ('light', 'print'):
     for p, t in B.walk(tok['theme'][th]):
         for n, _ in B.decls(p, t):
             if n not in names:
                 errors.append('Theme %s überschreibt unbekanntes Token: %s' % (th, n))
+for mode, sub in GL.items():
+    for p, t in B.walk(sub):
+        for n, _ in B.decls(p, t):
+            if n not in names:
+                errors.append('Material Glas (%s) überschreibt unbekanntes Token: %s' % (mode, n))
 in_css = set(re.findall(r'(--odsv-[a-z0-9-]+)', css))
 for n in sorted(in_css - names):
     errors.append('CSS-Variable ohne Token in tokens.json: ' + n)
@@ -81,7 +88,7 @@ def need(theme, fg, bgs, minimum, what, via=None):
             errors.append('Kontrast %s: %s auf %s = %.2f < %s (%s)' % (theme, fg, bg, r, minimum, what))
 
 
-for th in ('dark', 'light'):
+for th in ('dark', 'light', 'glass-dark', 'glass-light'):
     for t in ('primary', 'body', 'secondary', 'muted', 'faint'):
         need(th, 'color.text.' + t, S, 4.5, 'Text')
     need(th, 'color.accent.text', S, 4.5, 'Akzent als Text')
@@ -102,6 +109,8 @@ for th in ('dark', 'light'):
         need(th, 'color.status.%s.on' % s, ['color.status.%s.base' % s], 4.5, 'Text auf Statusfläche')
         need(th, 'color.text.body', ['color.status.%s.subtle' % s], 4.5, 'Fließtext im Callout')
         need(th, 'color.status.%s.text' % s, ['color.status.%s.subtle' % s], 4.5, 'Statuswort im Callout')
+        if th.startswith('glass'):
+            need(th, 'color.status.%s.text' % s, ['color.status.%s.subtle' % s], 4.5, 'Badge in ausgewählter Zeile', via='color.surface.3')
     need(th, 'color.progress.track', ['color.bg.base'], 3, 'Fortschritt: offenes Segment')
     need(th, 'color.progress.fill', ['color.progress.track-current'], 3, 'Fortschritt: Füllung auf Spur', via='color.bg.base')
     need(th, 'color.lineart.stroke', S, 3, 'Line-Art Hauptlinie')
@@ -116,6 +125,18 @@ for th in ('dark', 'light'):
 need('print', 'color.text.body', ['color.bg.base'], 7, 'Druck Fließtext')
 need('print', 'color.text.faint', ['color.bg.base'], 7, 'Druck Fußnote')
 need('print', 'color.border.subtle', ['color.bg.base'], 3, 'Druck Kartenrand')
+
+# Material Glas: Text auf durchscheinenden Flächen, gerechnet gegen JEDE Szenenfarbe (ohne Unschärfe-Filter; gerendert misst tools/contrast.js)
+for th in ('glass-dark', 'glass-light'):
+    scene = ['glass.scene.' + k for k in ('sky-1', 'sky-2', 'wave-1', 'wave-2', 'wave-3', 'light')]
+    for t in ('primary', 'body', 'secondary'):
+        need(th, 'color.text.' + t, scene, 4.5, 'Text auf der Szene')
+    for sc in scene:
+        need(th, 'color.text.secondary', ['glass.content.matte', 'glass.control.scene', 'glass.control.scene-hover'], 4.5, 'Text auf Glas über der Szene', via=sc)
+    for bg in ('color.bg.base', 'color.surface.1'):
+        need(th, 'color.text.secondary', ['glass.control.base', 'glass.control.hover'], 4.5, 'Text auf Bedienglas', via=bg)
+        need(th, 'color.text.secondary', ['glass.well.base', 'glass.well.hover'], 4.5, 'Text in der Mulde', via=bg)
+    need(th, 'color.text.muted', ['glass.content.solid'], 4.5, 'Text in Menü und Sheet', via='color.bg.base')
 
 # inaktive Schritt-Karte: ganze Karte mit opacity.inactive über dem Grund
 for th in ('dark', 'light'):

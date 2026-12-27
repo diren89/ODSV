@@ -66,6 +66,7 @@ SYN_COMP = {
     'erfolg': ['signet', 'toast'], 'fehler': ['callout', 'signet'], '3d': ['label3d'], 'bild': ['label3d'], 'symbol': ['icon', 'tile'], 'icon': ['icon'],
     'diagramm': ['chart'], 'grafik': ['chart'], 'chart': ['chart'], 'zeitreihe': ['chart'], 'verteilung': ['analysis'], 'korrelation': ['analysis'],
     'zusammenhang': ['analysis'], 'abweichung': ['analysis'], 'trichter': ['analysis'], 'funnel': ['analysis'], 'heatmap': ['analysis'],
+    'glas': ['glass'], 'apple': ['glass'], 'transparen': ['glass'], 'durchschein': ['glass'],
     'druck': ['utilities'], 'barrierefrei': ['utilities'],
 }
 # Begriff (Wortanfang) → Diagrammform (SPEC 7.3).
@@ -170,7 +171,7 @@ def build(purpose):
     if kind == 'dashboard' and not chart_ids: chart_ids = ['line', 'hbars']
     if any(charts[c]['id'] in ('histogram', 'boxplot', 'scatter', 'heatmap', 'diverging', 'slope', 'funnel', 'multiples') for c in chart_ids) and 'analysis' not in picked:
         picked.append('analysis')
-    rules = ['genau ein .odsv-btn--primary je Ansicht', 'Headline ≤ 24 Zeichen, nicht in Versalien tippen, danach .odsv-sub',
+    rules = ['genau ein .odsv-btn--primary je Ansicht', 'Headline ≤ 44 Zeichen, nicht in Versalien tippen, danach .odsv-sub',
              'nur Klassen aus catalog/classes.json, Farben nur var(--odsv-…)', 'jede Zahl mit Einheit und Quelle („Quelle: Beispieldaten“)']
     if kind == 'deck':
         picked = []

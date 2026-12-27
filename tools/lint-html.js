@@ -15,6 +15,7 @@ function rules(valid) {
   const out = [], V = new Set(valid);
   const add = (level, rule, el, msg) => out.push({ level, rule, where: el ? where(el) : '', msg });
   function where(e) { const s = e.closest('section[id],[id]'); return (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '') + (s && s !== e ? ' in #' + s.id : '') + (txt(e) ? ' „' + txt(e).slice(0, 28) + '“' : '')).slice(0, 120); }
+  const glassOn = document.documentElement.getAttribute('data-material') !== 'classic';
   const vis = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
   const txt = e => (e.textContent || '').replace(/\s+/g, ' ').trim();
   const all = [...document.querySelectorAll('body *')].filter(e => !e.closest('template,svg,script,style,.docs-snippet'));
@@ -48,7 +49,7 @@ function rules(valid) {
   // 6 Versalien getippt und Headline-Länge
   document.querySelectorAll('.odsv-display,.odsv-h1,.odsv-h2,.odsv-eyebrow,.odsv-label').forEach(h => { const t = txt(h);
     if (t.length > 3 && /[a-zäöü]/i.test(t) && t === t.toUpperCase() && !/^[A-Z0-9-]{2,6}$/.test(t)) add('warn', 'versalien', h, `„${t.slice(0, 30)}“ ist getippt in Versalien – normal schreiben, CSS setzt Versalien.`);
-    if ((h.matches('.odsv-display,.odsv-h1')) && t.length > 24) add('warn', 'headline', h, `Headline hat ${t.length} Zeichen (Ziel ≤ 24, höchstens 3 Wörter).`); });
+    if ((h.matches('.odsv-display,.odsv-h1')) && t.length > (glassOn ? 44 : 24)) add('warn', 'headline', h, `Headline hat ${t.length} Zeichen (Ziel ≤ ${glassOn ? '44' : '24 im Material classic'}).`); });
   // 7 Dreiklang: Headline ohne Zweitsatz
   document.querySelectorAll('.odsv-display,.odsv-h1').forEach(h => { if (h.closest('[class*=docs-type]')) return; const n = h.nextElementSibling; if (!n || !n.matches('.odsv-sub')) add('warn', 'dreiklang', h, 'Headline ohne grauen Zweitsatz (.odsv-sub) direkt danach.'); });
   // 8 Überschriften-Hierarchie
@@ -68,7 +69,15 @@ function rules(valid) {
   const tiles = [...document.querySelectorAll('.odsv-tile--accent')].filter(vis); if (tiles.length > 3) add('warn', 'akzent', null, `${tiles.length} gelbe Icon-Kacheln – Gelb nur für den Hauptmoment.`);
   // 12 Wortmarke: kurze Marke, Seitentitel gehören in die Headline-Gruppe (Ausnahme: .odsv-brand--title)
   document.querySelectorAll('.odsv-brand__name').forEach(n => { const t = txt(n); if (t.length > 24 && !n.closest('.odsv-brand--title')) add('warn', 'wortmarke', n, `Wortmarke hat ${t.length} Zeichen (Ziel ≤ 24) – Seitentitel in die Headline-Gruppe oder .odsv-brand--title setzen.`); });
-  // 13 Überlauf
+  // 13 Material (SPEC 3.4): Glas ist Standard, classic nur für die ganze Seite
+  document.querySelectorAll('[data-material]').forEach(m => { const v = m.getAttribute('data-material');
+    if (v !== 'glass' && v !== 'classic') add('error', 'material', m, `data-material="${v}" gibt es nicht – weglassen (Glas) oder "classic".`);
+    else if (m !== document.documentElement) add('error', 'material', m, 'data-material gehört an <html> – ein Material je Seite.'); });
+  document.querySelectorAll('.odsv-glass, .odsv-scene').forEach(g => { if (g.parentElement.closest('.odsv-card,.odsv-kpi,.odsv-chart,.odsv-table-wrap,.odsv-glass,.odsv-sheet__panel')) add('error', 'material', g, 'Glas oder Szene in einer Karte oder in Glas – nie Glas auf Glas.'); });
+  const glassScenes = [...document.querySelectorAll('.odsv-scene')].filter(s => glassOn && !s.closest('[class*=docs-]'));
+  if (glassScenes.length > 2) add('warn', 'material', null, `${glassScenes.length} Szenen – höchstens zwei je Seite (Kopf und Schluss).`);
+  glassScenes.filter(s => s.closest('.odsv-app')).forEach(s => add('warn', 'material', s, 'Szene auf einer Arbeitsfläche – Dashboards und Detailseiten bleiben ruhig.'));
+  // 14 Überlauf
   if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) add('error', 'ueberlauf', null, 'Seite scrollt seitlich.');
   return out;
 }

@@ -1,5 +1,5 @@
 {
- "version": "1.4.0",
+ "version": "2.0.0",
  "generated_by": "tools/build_catalog.py",
  "states": [
   "is-active",
@@ -68,9 +68,9 @@
    "elements": [],
    "modifiers": [],
    "variants": {
-    "display": "Hero-/Titel-Headline, 28→64 px, Versalien 0,2 em",
-    "h1": "Sektions-Headline, 22→40 px, Versalien",
-    "h2": "Unterabschnitt, 24 px, Versalien 0,12 em",
+    "display": "Hero-/Titel-Headline, 28→64 px, enge Laufweite",
+    "h1": "Sektions-Headline, 22→40 px",
+    "h2": "Unterabschnitt, 24 px",
     "h3": "Karten-/Block-Headline, normale Schreibweise",
     "h4": "kleine Überschrift 17 px",
     "sub": "grauer Zweitsatz unter jeder Headline",
@@ -86,8 +86,8 @@
    },
    "states": {},
    "rules": [
-    "Headline höchstens 3 Wörter / 24 Zeichen / 2 Zeilen.",
-    "Versalien nur per CSS (text-transform), im Quelltext normale Schreibweise.",
+    "Headline höchstens 44 Zeichen / 2 Zeilen (classic: 3 Wörter / 24 Zeichen).",
+    "Im Quelltext immer normale Schreibweise; Versalien setzt nur das Material classic per CSS.",
     "Eyebrow ist ein <p>, keine Überschrift; Headline-Ebenen: ein h1 je Seite, h2 je Sektion, h3 in Karten (Klasse ≠ Element: <h2 class=\"odsv-h1\"> ist erlaubt).",
     "Lange Wörter: &shy; setzen oder odsv.js einbinden (ODSV.fit verhindert Bruch mitten im Wort).",
     "Zahlen, die untereinander stehen oder sich ändern: .odsv-tabular bzw. .odsv-number."
@@ -99,7 +99,7 @@
    "js": "",
    "content_limits": {
     "eyebrow": "1–4 Wörter",
-    "headline": "1–3 Wörter, ≤ 24 Zeichen",
+    "headline": "≤ 44 Zeichen (classic: 1–3 Wörter, ≤ 24)",
     "sub": "1 Satz, ≤ 90 Zeichen",
     "body": "Absätze ≤ 4 Sätze"
    },
@@ -365,8 +365,8 @@
    ],
    "variants": {
     "btn--primary": "gelb, Haupthandlung, ab 600 px min. 240 px breit",
-    "btn--secondary": "hellgrau, zweite Handlung",
-    "btn--ghost": "dunkel mit Rand, Nebenhandlung",
+    "btn--secondary": "Glas, zweite Handlung",
+    "btn--ghost": "Glas, Nebenhandlung",
     "btn--danger": "zerstörerische Handlung (rot)",
     "btn--md": "44 px hoch",
     "btn--sm": "36 px hoch (auf Touch 44 px)",
@@ -491,7 +491,7 @@
   {
    "id": "card",
    "name": "Karte",
-   "use": "Gruppiert zusammengehörige Inhalte auf einer Fläche (surface-1, 1-px-Rand, Radius 28).",
+   "use": "Gruppiert zusammengehörige Inhalte auf einer Fläche (surface-1, deckend, Radius 28).",
    "avoid": "Eine Karte als einziger Träger einer Gruppierung bei wichtigen Informationen (Rand ist Dekor); Karten in Karten in Karten.",
    "root_classes": [
     "odsv-card"
@@ -554,7 +554,7 @@
    "states": {},
    "rules": [
     "Aufbau: .odsv-card__label (optional) → .odsv-card__title (h3) → .odsv-card__text → .odsv-card__footer.",
-    "Kein Schatten; Tiefe nur über Flächenstufen.",
+    "Keine eigenen Schatten; das Material bringt sie mit.",
     "Statusfarbe am Rand nur zusammen mit Wort/Icon im Inhalt."
    ],
    "a11y": [
@@ -827,7 +827,7 @@
     "sm"
    ],
    "variants": {
-    "segmented--inverse": "aktiv weiß statt gelb (Gegenwahl)",
+    "segmented--inverse": "nur im Material classic: aktiv weiß statt gelb",
     "segmented--sm": "klein",
     "segmented--block": "volle Breite"
    },
@@ -890,7 +890,7 @@
    "variants": {},
    "states": {},
    "rules": [
-    "Label in Versalien (.odsv-check__title), Erklärung grau (.odsv-check__text).",
+    "Label (.odsv-check__title), Erklärung grau (.odsv-check__text).",
     "Gruppen in <fieldset> mit <legend class=\"odsv-label\">."
    ],
    "a11y": [
@@ -997,7 +997,7 @@
    },
    "rules": [
     "Immer in .odsv-table-wrap (role=\"region\", aria-label, tabindex=\"0\") – scrollt seitlich statt die Seite.",
-    "Zahlen rechtsbündig, Text links; Kopf in Versalien klein."
+    "Zahlen rechtsbündig, Text links; Kopf klein."
    ],
    "a11y": [
     "<caption> (gern .odsv-sr-only), <th scope>."
@@ -1925,7 +1925,7 @@
     "title": "Aussage, ≤ 60 Zeichen",
     "subtitle": "Einheit, Bezug, n",
     "Kategorien": "hbars bis 12, columns bis 12 Gruppen, heatmap bis 24 Spalten",
-    "Reihen": "line bis 4, columns bis 4, scatter bis 5 (hell 3), multiples bis 12"
+    "Reihen": "line bis 4, columns bis 4, scatter bis 3 Farben, multiples bis 12"
    },
    "reference": "web/index.html#analyse",
    "examples": [
@@ -2049,6 +2049,69 @@
      "title": "Auf einer Bühne",
      "captions": [],
      "html": "<div class=\"odsv-stage\" style=\"min-height:220px\">\n<p class=\"odsv-stage__hint\">Wischen zum Drehen</p>\n<svg aria-label=\"Schema: Komponente in einem Gehäuse\" height=\"220\" role=\"img\" style=\"position:absolute;inset:0\" viewbox=\"0 0 400 220\" width=\"100%\">\n<rect class=\"odsv-lineart\" height=\"70\" rx=\"14\" width=\"180\" x=\"110\" y=\"95\"></rect>\n<path class=\"odsv-lineart odsv-lineart--dim\" d=\"M290 130h40\" stroke-dasharray=\"6 5\"></path>\n<circle class=\"odsv-lineart--marker\" cx=\"200\" cy=\"130\" r=\"9\"></circle>\n</svg>\n<span aria-hidden=\"true\" class=\"odsv-label3d odsv-label3d--strong\" style=\"left:50%;top:120px;margin-top:-30px\">Komponente</span>\n<span aria-hidden=\"true\" class=\"odsv-label3d\" style=\"left:calc(50% + 130px);top:130px\">Gehäuse</span>\n<div class=\"odsv-stage__controls\"><button aria-label=\"Zurücksetzen\" class=\"odsv-icon-btn\" type=\"button\"><svg aria-hidden=\"true\" class=\"odsv-icon\"><use href=\"#odsv-icon-plus\"></use></svg></button></div>\n</div>"
+    }
+   ]
+  },
+  {
+   "id": "glass",
+   "name": "Material Glas",
+   "use": "Standard-Material im Web, ohne Attribut aktiv: Die Bedienung ist durchscheinend, Karten sind deckend. .odsv-scene (Himmel) nur für Einstiege: Website-Kopf, Schluss, Kampagnenfläche.",
+   "avoid": "Szene auf Dashboards, Detailseiten oder hinter langen Texten; Glas auf Glas; einzelne Komponenten von Hand durchsichtig machen; zwei Materialien auf einer Seite mischen.",
+   "root_classes": [
+    "odsv-scene",
+    "odsv-glass"
+   ],
+   "classes": [
+    "odsv-glass",
+    "odsv-scene",
+    "odsv-scene--top"
+   ],
+   "elements": [],
+   "modifiers": [
+    "top"
+   ],
+   "variants": {
+    "data-material=\"classic\"": "an <html>: Stil bis 1.x für die ganze Seite (schwarz, gesperrte Versalien), nur auf Wunsch",
+    "scene": "Einstiegsfläche mit Himmel und Wellen; Karten darin werden mattes Glas",
+    "scene--top": "erste Szene der Seite: reicht unter die schwebende Top-Bar",
+    "glass": "eigene Bedienleiste als EIN Glas (Kapsel); Umschalter und Buttons darin werden Mulden",
+    "--scene-x / --scene-y": "Stand des Lichts (Standard 78 %) und Höhe der Wellen (Standard 46 %) an .odsv-scene"
+   },
+   "states": {},
+   "rules": [
+    "Arbeitsfläche oder Einstieg: Dashboard, Detailseite und Lesetext ohne Szene; Website-Kopf und Schluss mit Szene.",
+    "Höchstens zwei Szenen je Seite (Kopf und Schluss).",
+    "Gelb nur für die Hauptaktion: Auswahl ist eine helle Lupe, in Diagrammen führt Pink (dv-1).",
+    "Headlines in normaler Schreibweise, bis ca. 44 Zeichen.",
+    "data-odsv-lens an höchstens sechs Bedienelemente je Ansicht.",
+    "Keine Signets oder Muster als Hintergrund."
+   ],
+   "a11y": [
+    "Kontrast gerechnet gegen jede Szenenfarbe (tools/check_tokens.py), gerendert gemessen mit tools/contrast.js.",
+    "„Transparenz reduzieren“ und Browser ohne Unschärfe zeigen deckende Flächen, „Kontrast erhöhen“ zusätzlich Ränder.",
+    "Druck: immer Grundwerte auf Weiß."
+   ],
+   "js": "data-odsv-lens ergänzt Lichtbrechung am Rand (nur Chromium; sonst bleibt die Unschärfe).",
+   "content_limits": {
+    "Headline": "bis ca. 44 Zeichen, normale Schreibweise",
+    "Szenen": "höchstens 2 je Seite"
+   },
+   "reference": "web/index.html#material",
+   "examples": [
+    {
+     "title": "Arbeitsfläche",
+     "captions": [],
+     "html": "<div class=\"odsv-section odsv-section--tight\" data-theme=\"light\">\n<div class=\"odsv-container odsv-stack odsv-stack--3\">\n<div class=\"odsv-cluster\">\n<div aria-label=\"Zeitraum\" class=\"odsv-segmented\" data-odsv-lens=\"\" data-odsv-segmented=\"\" role=\"radiogroup\">\n<button aria-checked=\"false\" class=\"odsv-segmented__item\" data-value=\"7\" role=\"radio\" type=\"button\">7 Tage</button>\n<button aria-checked=\"true\" class=\"odsv-segmented__item\" data-value=\"30\" role=\"radio\" type=\"button\">30 Tage</button>\n</div>\n<button aria-pressed=\"true\" class=\"odsv-pill\" type=\"button\">Alle Plattformen</button>\n<button class=\"odsv-btn odsv-btn--ghost odsv-btn--md\" type=\"button\">Zeitraum wählen</button>\n</div>\n<div class=\"odsv-grid odsv-grid--dashboard\">\n<div class=\"odsv-col-12 odsv-col-md-6\"><dl class=\"odsv-kpi\"><dt class=\"odsv-kpi__label\">Registrierungen</dt><dd class=\"odsv-kpi__value\">1.284</dd><dd class=\"odsv-kpi__row\"><span class=\"odsv-trend odsv-trend--positive\"><svg aria-hidden=\"true\" class=\"odsv-icon\"><use href=\"#odsv-icon-trend-up\"></use></svg>+4,2 %</span><span class=\"odsv-kpi__note\">ggü. Vorzeitraum · Beispieldaten</span></dd></dl></div>\n<div class=\"odsv-col-12 odsv-col-md-6\"><article class=\"odsv-card odsv-card--compact\"><div class=\"odsv-stack odsv-stack--3\"><h4 class=\"odsv-card__title\">Bedienung in einer Karte</h4><p class=\"odsv-card__text\">Hier wird Glas zur Mulde.</p><div><button class=\"odsv-btn odsv-btn--ghost odsv-btn--md\" type=\"button\">Vorgang öffnen</button></div></div></article></div>\n</div>\n</div>\n</div>"
+    },
+    {
+     "title": "Einstieg am Tag",
+     "captions": [],
+     "html": "<div class=\"odsv-scene odsv-section odsv-section--tight\" data-theme=\"light\">\n<div class=\"odsv-container odsv-stack odsv-stack--6\">\n<div class=\"odsv-stack odsv-stack--3\"><h4 class=\"odsv-h2\">Ein Satz zum Nutzen</h4><p class=\"odsv-sub\">Was es ist und für wen.</p></div>\n<article class=\"odsv-card odsv-card--compact\"><div class=\"odsv-stack odsv-stack--3\"><h5 class=\"odsv-card__title\">Datenimport</h5><p class=\"odsv-card__text\">1.284 Zeilen übernommen. Quelle: Beispieldaten.</p><div><span class=\"odsv-badge odsv-badge--success\"><svg aria-hidden=\"true\" class=\"odsv-icon\"><use href=\"#odsv-icon-check\"></use></svg>Fertig</span></div></div></article>\n<div class=\"odsv-cluster\"><button class=\"odsv-btn odsv-btn--primary odsv-btn--md\" type=\"button\">Import prüfen</button>\n<div aria-label=\"Zeitraum\" class=\"odsv-segmented\" data-odsv-lens=\"\" data-odsv-segmented=\"\" role=\"radiogroup\">\n<button aria-checked=\"false\" class=\"odsv-segmented__item\" data-value=\"7\" role=\"radio\" type=\"button\">7 Tage</button>\n<button aria-checked=\"true\" class=\"odsv-segmented__item\" data-value=\"30\" role=\"radio\" type=\"button\">30 Tage</button>\n</div>\n</div>\n</div>\n</div>"
+    },
+    {
+     "title": "Einstieg bei Nacht",
+     "captions": [],
+     "html": "<div class=\"odsv-scene odsv-section odsv-section--tight\" data-theme=\"dark\">\n<div class=\"odsv-container odsv-stack odsv-stack--6\">\n<div class=\"odsv-stack odsv-stack--3\"><h4 class=\"odsv-h2\">Ein Satz zum Nutzen</h4><p class=\"odsv-sub\">Was es ist und für wen.</p></div>\n<article class=\"odsv-card odsv-card--compact\"><div class=\"odsv-stack odsv-stack--3\"><h5 class=\"odsv-card__title\">Datenimport</h5><p class=\"odsv-card__text\">1.284 Zeilen übernommen. Quelle: Beispieldaten.</p><div><span class=\"odsv-badge odsv-badge--success\"><svg aria-hidden=\"true\" class=\"odsv-icon\"><use href=\"#odsv-icon-check\"></use></svg>Fertig</span></div></div></article>\n<div class=\"odsv-cluster\"><button class=\"odsv-btn odsv-btn--ghost odsv-btn--md\" type=\"button\">Import prüfen</button>\n<div aria-label=\"Zeitraum\" class=\"odsv-segmented\" data-odsv-lens=\"\" data-odsv-segmented=\"\" role=\"radiogroup\">\n<button aria-checked=\"false\" class=\"odsv-segmented__item\" data-value=\"7\" role=\"radio\" type=\"button\">7 Tage</button>\n<button aria-checked=\"true\" class=\"odsv-segmented__item\" data-value=\"30\" role=\"radio\" type=\"button\">30 Tage</button>\n</div>\n</div>\n</div>\n</div>"
     }
    ]
   },
@@ -2311,7 +2374,7 @@
     {
      "title": "Liste und Fakten",
      "captions": [],
-     "html": "<div class=\"odsv-grid\">\n<div class=\"odsv-col-12 odsv-col-md-6\"><ul class=\"odsv-list odsv-card\"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>\n<div class=\"odsv-col-12 odsv-col-md-6\"><ol class=\"odsv-list odsv-list--numbered odsv-card\"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>\n<div class=\"odsv-col-12\"><dl class=\"odsv-facts odsv-facts--cols odsv-card\"><div><dt>Version</dt><dd>1.4.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>\n</div>"
+     "html": "<div class=\"odsv-grid\">\n<div class=\"odsv-col-12 odsv-col-md-6\"><ul class=\"odsv-list odsv-card\"><li>Keine Installation</li><li>Daten in der EU gespeichert</li><li>Barrierearm nach WCAG 2.2 AA</li></ul></div>\n<div class=\"odsv-col-12 odsv-col-md-6\"><ol class=\"odsv-list odsv-list--numbered odsv-card\"><li>Konto anlegen</li><li>Daten importieren</li><li>Team einladen</li></ol></div>\n<div class=\"odsv-col-12\"><dl class=\"odsv-facts odsv-facts--cols odsv-card\"><div><dt>Version</dt><dd>2.0.0</dd></div><div><dt>Lizenz</dt><dd>intern</dd></div></dl></div>\n</div>"
     },
     {
      "title": "Liste: offene Fragen als eigene Sektion",
@@ -2360,7 +2423,7 @@
    "js": "",
    "content_limits": {
     "eyebrow": "1–4 Wörter",
-    "headline": "1–3 Wörter, ≤ 24 Zeichen",
+    "headline": "≤ 44 Zeichen (classic: 1–3 Wörter, ≤ 24)",
     "sub": "1 Satz, ≤ 90 Zeichen"
    },
    "reference": "web/index.html#weitere",

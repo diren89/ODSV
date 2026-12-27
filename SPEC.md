@@ -1,8 +1,10 @@
-# ODSV – Design-System, Spezifikation v1.4.0
+# ODSV – Design-System, Spezifikation v2.0.0
 
 Stand 17.11.2026 · Quelle der Wahrheit für Werte: `tokens/tokens.json` · Diese Datei beschreibt Regeln, nicht Werte. Wo beides steht, gilt das Token.
 
-ODSV ist ein markenneutrales System für **Websites, Dashboards und Präsentationen**. Stilmerkmale: fast schwarzer Grund, gesperrte Versalien-Headlines, ein gelber Akzent, dunkle Karten mit großen Radien, weiße Line-Art, segmentierte Fortschrittsleiste, ein Signet im Verlauf Pink → Orange → Gelb.
+ODSV ist ein markenneutrales System für **Websites, Dashboards und Präsentationen**. Stilmerkmale im Web: Bedienung aus Glas auf ruhigem, kühl getöntem Grund, deckende Karten mit großen Radien, Headlines in normaler Schreibweise, Gelb nur für die Hauptaktion, Line-Art, segmentierte Fortschrittsleiste, ein Signet im Verlauf Pink → Orange → Gelb.
+
+**Zwei Materialien:** **Glas** ist seit 2.0.0 der Standard im Web (3.4). **classic** ist der Stil bis 1.x: schwarzer Grund, gesperrte Versalien, Gelb als erste Diagrammfarbe, keine Schatten. Er gilt für die Folienvorlage (Kapitel 9) und den Druck und lässt sich im Web mit `<html data-material="classic">` einschalten. Wo eine Regel nur für classic gilt, steht es dabei.
 
 **Für AI-Agents:** Einstieg ist `AGENTS.md`; maschinenlesbar sind `catalog/` (Komponenten, Klassen, Tokens, Icons, Folienlayouts) und die Prüfwerkzeuge `tools/lint-html.js` und `tools/validate.sh` (Kapitel 15).
 
@@ -14,13 +16,13 @@ Inhalt: 1 Markenidee · 2 Ton · 3 Farbe · 4 Typografie · 5 Raster · 6 Kompon
 
 ## 1. Markenidee und Prinzipien
 
-**Idee:** Ein Werkzeug, das sich wie ein gutes Kamera-Onboarding anfühlt. Schwarz ist die Bühne, der Inhalt ist das Licht. Ein einziger Akzent sagt „hier“. Alles andere ist Weiß in Abstufungen.
+**Idee:** Ein Werkzeug, das sich wie ein gutes Kamera-Onboarding anfühlt. Der Grund ist ruhig, der Inhalt steht deckend davor, die Bedienung schwebt als Glas darüber. Ein einziger Akzent sagt „hier“.
 
 | # | Prinzip | Do | Don't |
 |---|---|---|---|
-| 1 | **Schwarz ist die Bühne.** Der Grund ist `color.bg.base`, Tiefe entsteht durch Flächenstufen, nicht durch Schatten. | Karten in `surface.1` mit 1-px-Rand; Karte in Karte `surface.2`. | Schlagschatten unter Karten, farbige Sektionshintergründe, Verläufe als Fläche. |
-| 2 | **Ein Akzent, eine Bedeutung.** Gelb heißt „hier handeln“ oder „hier schauen“. | Ein gelber Button je Ansicht; eine gelbe Zahl je Kachelgruppe; die betonte Diagrammreihe. | Gelb als Dekor, zwei gelbe Buttons nebeneinander, gelber Fließtext, Gelb für „Warnung“. |
-| 3 | **Dreiklang.** Jeder Abschnitt beginnt mit Eyebrow → Versalien-Headline → grauem Zweitsatz. | Headline ein bis drei Wörter; der Zweitsatz erklärt in einem Satz. | Headline als ganzer Satz in Versalien; Zweitsatz weglassen und die Headline überladen. |
+| 1 | **Inhalt deckt, Bedienung schwebt.** Der Grund ist `color.bg.base`, Karten sind deckend, nur Bedienung ist Glas (3.4). | Karten in `surface.1`; Karte in Karte `surface.2`; Schatten nur aus `glass.shadow.*`. | Glas auf Glas, durchsichtige Karten hinter Zahlen, eigene Schatten, Muster als Hintergrund. |
+| 2 | **Ein Akzent, eine Bedeutung.** Gelb heißt „hier handeln“. | Ein gelber Button je Ansicht; die betonte Diagrammreihe in `dataviz.highlight` (Pink). | Gelb als Dekor, zwei gelbe Buttons nebeneinander, gelber Fließtext, Gelb für „Warnung“. |
+| 3 | **Dreiklang.** Jeder Abschnitt beginnt mit Eyebrow → Headline → grauem Zweitsatz. | Headline kurz, höchstens 44 Zeichen; der Zweitsatz erklärt in einem Satz. | Headline getippt in Versalien; Zweitsatz weglassen und die Headline überladen. |
 | 4 | **Linie statt Fläche.** Illustrationen und Icons sind Strichzeichnungen; gefüllt ist nur, was Akzent oder Hand ist. | Weiße Line-Art 2–3 px, runde Enden, Gelb als einziger Farbfleck. | Fotostock, 3D-Glanz, Emoji, mehrfarbige Icons, gefüllte Icon-Sets. |
 | 5 | **Fortschritt ist sichtbar.** Wer liest, sieht, wo er ist: segmentierte Leiste, Schrittnummer, Zähler. | Segment je Kapitel; „7 von 23“ neben der Leiste. | Prozentringe, Konfetti, Fortschritt nur über Farbe. |
 | 6 | **Ruhig und genau.** Bewegung erklärt einen Zustandswechsel und endet. | 200–400 ms, eine Bewegung zur Zeit, Scroll steuert. | Federn, Schleifen, Parallax-Dekor, Scroll-Hijacking. |
@@ -38,8 +40,8 @@ Sprache ist Deutsch, Anrede „du“ oder neutral – je Produkt einmal festlege
 
 | Teil | Form | Länge | Beispiel |
 |---|---|---|---|
-| Eyebrow | kleine gesperrte Versalien, ordnet ein (Kategorie, Quelle, Kapitel) | 1–4 Wörter | `QUARTALSBERICHT` |
-| Headline | große gesperrte Versalien, benennt | 1–3 Wörter, höchstens 24 Zeichen | `KENNZAHLEN` |
+| Eyebrow | kleine Zeile, ordnet ein (Kategorie, Quelle, Kapitel) | 1–4 Wörter | „Quartalsbericht“ |
+| Headline | groß, enge Laufweite, normale Schreibweise, benennt | höchstens 44 Zeichen, 2 Zeilen (classic und Folien: 1–3 Wörter, 24 Zeichen, Versalien) | „Kennzahlen“ |
 | Zweitsatz | normale Schreibweise, grau, erklärt | ein Satz, höchstens 90 Zeichen | „Alle Werte beziehen sich auf das dritte Quartal.“ |
 
 Erst danach folgt Fließtext. In Karten gilt das kleine Muster: fette Kurz-Headline in normaler Schreibweise + grauer Erklärsatz.
@@ -49,7 +51,7 @@ Erst danach folgt Fließtext. In Karten gilt das kleine Muster: fette Kurz-Headl
 1. **Kurz und selbstbewusst, nie übertrieben.** Keine Superlative („revolutionär“, „garantiert“). Was nicht belegt ist, wird nicht behauptet.
 2. **Verben auf Buttons.** „Projekt starten“, „Zur Übersicht“, „Bericht öffnen“. Nie „OK“, „Weiter“ ohne Ziel, „Hier klicken“.
 3. **Zahlen mit Einheit und geschütztem Leerzeichen:** `1.284&nbsp;Nutzer`, `ca.&nbsp;15&nbsp;min`, `3–5&nbsp;Tage`. Dezimalkomma, Tausenderpunkt, Bis-Strich ohne Leerzeichen. Unsichere Werte mit „ca.“ oder „bis zu“.
-4. **Versalien nur per Stil**, nie im Quelltext getippt (`text-transform: uppercase`, in PowerPoint „Großbuchstaben“ / `cap="all"`). Sonst buchstabieren Screenreader, und Kopieren liefert Geschrei.
+4. **Versalien nur in classic und auf Folien, und nur per Stil**, nie im Quelltext getippt (`text-transform: uppercase`, in PowerPoint „Großbuchstaben“ / `cap="all"`). Sonst buchstabieren Screenreader, und Kopieren liefert Geschrei.
 5. **„ß“ in Versalien vermeiden.** Headline umformulieren; wenn unvermeidbar, bewusst „SS“.
 6. **Lange deutsche Wörter:** Versalien-Headlines dürfen nicht mitten im Wort brechen (z. B. „BARRIEREFREIHEIT“ auf schmalen Displays). Entweder Trennstelle vorgeben (`&shy;`), kürzer formulieren oder `font.tracking.display-tight` verwenden – siehe 4.3.
 7. **Fehler- und Leertexte** sagen, was ist, und was als Nächstes geht: „Keine Daten für diesen Zeitraum. Zeitraum ändern.“ Keine Schuldzuweisung, kein „Ups“.
@@ -63,18 +65,20 @@ Wortliste: „Überspringen“ (nicht „Skip“), „Zurücksetzen“, „Mehr 
 
 ### 3.1 Rollen (dunkles Theme = Standard)
 
+Die Werte gelten im Web. Abweichende Werte für classic und Folien stehen in `catalog/tokens.flat.json` als `classic-dark` und `classic-light`.
+
 | Rolle | Token | Wert | Einsatz |
 |---|---|---|---|
-| Grund | `color.bg.base` | #000000 | Seite, Folie |
-| Grund abgesetzt | `color.bg.subtle` | #0A0A0A | Signet-Karte, abgesetzte Sektion |
+| Grund | `color.bg.base` | #070D1C | Seite, Folie |
+| Grund abgesetzt | `color.bg.subtle` | #0B1325 | Signet-Karte, abgesetzte Sektion |
 | Bühne | `color.bg.stage` | #050505 | 3D, Explosionszeichnung, Vollbild-Diagramm |
-| Karte 1 | `color.surface.1` | #1C1C1E | Karte |
-| Karte 2 | `color.surface.2` | #232325 | Karte in Karte, Hover |
-| Karte 3 | `color.surface.3` | #2C2C2E | gedrückt, ausgewählte Zeile |
-| Rand dekorativ | `color.border.subtle` | #2C2C2E | Kartenrand, Trennlinie |
-| Rand betont | `color.border.strong` | #48484A | Label-Pille, Tabellenkopf-Linie |
-| Rand Bedienelement | `color.border.control` | #7C7C80 | Formularfeld, Checkbox |
-| Text 1–5 | `color.text.primary / body / secondary / muted / faint` | #FFFFFF / #E6E6E6 / #CCCCCC / #A1A1A6 / #8E8E93 | Headline · Fließtext · Eyebrow/Label · Zweitsatz · Fußnote |
+| Karte 1 | `color.surface.1` | #131C33 | Karte |
+| Karte 2 | `color.surface.2` | #252D43 | Karte in Karte, Hover |
+| Karte 3 | `color.surface.3` | #303950 | gedrückt, ausgewählte Zeile |
+| Rand dekorativ | `color.border.subtle` | #FFFFFF21 | Kartenrand, Trennlinie |
+| Rand betont | `color.border.strong` | #FFFFFF47 | Label-Pille, Tabellenkopf-Linie |
+| Rand Bedienelement | `color.border.control` | #8E9AB0 | Formularfeld, Checkbox |
+| Text 1–5 | `color.text.primary / body / secondary / muted / faint` | #FFFFFF / #E8ECF4 / #D3DAE7 / #B9C3D4 / #A9B4C7 | Headline · Fließtext · Eyebrow/Label · Zweitsatz · Fußnote |
 | Text deaktiviert | `color.text.disabled` | #636366 | nie für Information |
 | Akzent Fläche | `color.accent.fill` → `fill-end` | #FFE94D → #F5D400 | Primär-Button (Verlauf `gradient.action-primary`) |
 | Akzent Hover / Pressed | `color.accent.hover / pressed` | #FFF07A / #E6C800 | Zustände |
@@ -91,7 +95,7 @@ Jeder Status hat fünf Stufen: `base` (Icon, Fläche), `text`, `subtle` (getönt
 
 **Farbregeln**
 
-- **Gelb** nur für: eine primäre Handlung, eine betonte Zahl, den aktiven Marker, Listenpunkte, die Hauptreihe im Diagramm. Gelbe Schrift erst ab 18 px oder fett.
+- **Gelb** nur für: eine primäre Handlung, eine betonte Zahl, den aktiven Marker, Listenpunkte. Die Hauptreihe im Diagramm ist Pink (classic und Folien: Gelb). Gelbe Schrift erst ab 18 px oder fett.
 - **Grün** nur „erledigt/richtig“, **Rot** nur „falsch/Fehler/Alarm“, **Orange** nur „Vorsicht“. Status nie allein über Farbe: immer Icon + Wort.
 - **Der Signet-Verlauf** kommt je Produkt genau einmal groß vor (Hero, Titelfolie). Nie als Button, Text, Diagrammfarbe oder Hintergrund.
 - **Text steht in Textfarben**, nicht in Akzent- oder Reihenfarben (Ausnahme: betonte Kennzahl).
@@ -103,37 +107,39 @@ Ergänzung für Druck und helle Umgebungen, nicht der Normalfall.
 
 | Rolle | Wert hell | Anmerkung |
 |---|---|---|
-| Grund / Karte 1 / 2 / 3 | #FFFFFF / #F5F5F7 / #EBEBF0 / #E5E5EA | |
-| Rand dekorativ / betont / Bedienelement | #D2D2D7 / #A1A1A6 / #808085 | |
-| Text 1–5 | #000000 / #1D1D1F / #3A3A3C / #58585C / #68686D | |
-| Akzent Fläche | #FFE94D | bleibt; Primär-Button bekommt 1-px-Rand `color.action.primary.border` (#8A7200) |
+| Grund / Karte 1 / 2 / 3 | #E9F0F7 / #FFFFFF / #EEF0F1 / #E2E4E7 | |
+| Rand dekorativ / betont / Bedienelement | #0E1E341C / #0E1E343D / #5F6B7C | |
+| Text 1–5 | #0B1524 / #1B2738 / #2F3C50 / #435065 / #4C596D | |
+| Akzent Fläche | #FFE94D | bleibt; Schatten und Lichtkante trennen den Primär-Button vom Grund (im Material classic 1-px-Rand #8A7200) |
 | Akzent Text / Linie | #6B5800 / #8A7200 | **Gelb auf Weiß hat 1,23:1 und ist verboten** |
 | Sekundär-Button | #1D1D1F mit weißer Schrift | kehrt sich um |
-| Status Erfolg / Warnung / Fehler / Info | #146C2E / #804900 / #C8102E / #1F5FC4 | dunkle Stufen, weiße Schrift auf `base` |
-| Fokusring | #000000 | Gelb trägt auf Weiß nicht |
+| Status Erfolg / Warnung / Fehler / Info | #146C2E / #804900 / #C8102E / #1F5FC4 (als Text #0F5F27 / #713F00 / #B00E28 / #1B52AB) | dunkle Stufen, weiße Schrift auf `base` |
+| Fokusring | #0B1524 | Gelb trägt auf Weiß nicht |
 
 **Druck** (`@media print`) schaltet unabhängig vom gesetzten Theme auf Hell und zusätzlich: alle Karten weiß mit Rand #86868B, keine Schatten, Fließtext schwarz, Schriftgrößen in pt (17 px → 11 pt). Top-Bar, Bottom-Sheets, 3D-Bühnen und Bedienelemente werden ausgeblendet; Akkordeons gedruckt geöffnet; Link-Ziele hinter dem Linktext ausgeschrieben.
 
 ### 3.3 Kontrastwerte (WCAG 2.2, nachgerechnet)
 
-Berechnet mit `tools/check_tokens.py` (relative Leuchtdichte nach WCAG, transparente Farben vorher auf den Grund gerechnet). Werte je Fläche: Grund / Karte 1 / Karte 2.
+Berechnet mit `tools/check_tokens.py` (relative Leuchtdichte nach WCAG, transparente Farben vorher auf den Grund gerechnet). Werte je Fläche: Grund / Karte 1 / Karte 2. Text auf Glas prüft dasselbe Werkzeug gegen jede Szenenfarbe (3.4).
 
 | Vordergrund | Dunkel | Hell | Soll |
 |---|---|---|---|
-| `text.primary` | 21,00 / 17,01 / 15,69 | 21,00 / 19,29 / 17,67 | ≥ 4,5 |
-| `text.body` | 16,83 / 13,63 / 12,57 | 16,83 / 15,46 / 14,16 | ≥ 4,5 |
-| `text.secondary` | 13,08 / 10,59 / 9,77 | 11,35 / 10,42 / 9,55 | ≥ 4,5 |
-| `text.muted` | 8,16 / 6,61 / 6,10 | 7,08 / 6,50 / 5,96 | ≥ 4,5 |
-| `text.faint` | 6,44 / 5,22 / 4,81 | 5,54 / 5,09 / 4,66 | ≥ 4,5 |
-| `accent.text` | 17,01 / 13,79 / 12,71 | 6,95 / 6,38 / 5,85 | ≥ 4,5 |
-| `accent.line` | 17,01 / 13,79 / 12,71 | 4,68 / 4,30 / 3,94 | ≥ 3 |
-| `status.success.text` | 10,39 / 8,42 / 7,76 | 6,53 / 6,00 / 5,50 | ≥ 4,5 |
-| `status.warning.text` | 10,22 / 8,28 / 7,63 | 6,22 / 5,71 / 5,24 | ≥ 4,5 |
-| `status.danger.text` | 7,45 / 6,03 / 5,56 | 5,88 / 5,40 / 4,95 | ≥ 4,5 |
-| `status.danger.base` (Icon, Rand) | 6,16 / 4,99 / 4,61 | 5,88 / 5,40 / 4,95 | ≥ 3 |
-| `status.info.text` | 12,20 / 9,89 / 9,12 | 6,01 / 5,52 / 5,06 | ≥ 4,5 |
-| `border.control` (zusätzlich Karte 3) | 5,05 / 4,09 / 3,77 / 3,35 | 3,93 / 3,61 / 3,31 / 3,13 | ≥ 3 |
-| `lineart.dim` | 6,44 / 5,22 / 4,81 | 5,07 / 4,66 / 4,27 | ≥ 3 |
+| `text.primary` | 19,38 / 16,91 / 13,68 | 15,93 / 18,31 / 16,02 | ≥ 4,5 |
+| `text.body` | 16,37 / 14,28 / 11,55 | 13,11 / 15,07 / 13,18 | ≥ 4,5 |
+| `text.secondary` | 13,80 / 12,04 / 9,74 | 9,70 / 11,15 / 9,76 | ≥ 4,5 |
+| `text.muted` | 10,91 / 9,52 / 7,70 | 7,10 / 8,16 / 7,14 | ≥ 4,5 |
+| `text.faint` | 9,27 / 8,09 / 6,54 | 6,18 / 7,10 / 6,21 | ≥ 4,5 |
+| `accent.text` | 15,71 / 13,70 / 11,08 | 6,05 / 6,95 / 6,08 | ≥ 4,5 |
+| `accent.line` | 15,71 / 13,70 / 11,08 | 4,07 / 4,68 / 4,09 | ≥ 3 |
+| `status.success.text` | 11,26 / 9,82 / 7,94 | 6,80 / 7,82 / 6,84 | ≥ 4,5 |
+| `status.warning.text` | 10,87 / 9,48 / 7,67 | 7,57 / 8,70 / 7,61 | ≥ 4,5 |
+| `status.danger.text` | 9,24 / 8,06 / 6,52 | 6,22 / 7,14 / 6,25 | ≥ 4,5 |
+| `status.danger.base` (Icon, Rand) | 5,69 / 4,96 / 4,02 | 5,12 / 5,88 / 5,15 | ≥ 3 |
+| `status.info.text` | 11,27 / 9,83 / 7,95 | 6,43 / 7,39 / 6,46 | ≥ 4,5 |
+| `border.control` (zusätzlich Karte 3) | 6,83 / 5,96 / 4,82 / 4,05 | 4,71 / 5,41 / 4,73 / 4,25 | ≥ 3 |
+| `lineart.dim` | 5,95 / 5,19 / 4,20 | 4,41 / 5,07 / 4,44 | ≥ 3 |
+
+Die folgenden Paare sind im Material classic gerechnet; die Entsprechungen im Glas prüft `check_tokens.py` mit denselben Sollwerten.
 
 | Paar | Dunkel | Hell | Soll |
 |---|---|---|---|
@@ -151,11 +157,36 @@ Berechnet mit `tools/check_tokens.py` (relative Leuchtdichte nach WCAG, transpar
 
 **Bewusst unter 3:1 – und warum das zulässig ist**
 
-- `border.subtle` auf Grund 1,51:1, auf Karte 1,22:1; Karte 1 gegen Grund 1,23:1. Kartenränder sind Dekor. Folge: **Eine Karte darf nie der einzige Träger einer Information sein** („diese Gruppe gehört zusammen“ muss auch aus Überschrift und Abstand hervorgehen). Bedienelemente nutzen `border.control`.
+- Kartenränder (`border.subtle`) und der Abstand Karte zu Grund liegen unter 3:1. Sie sind Dekor. Folge: **Eine Karte darf nie der einzige Träger einer Information sein** („diese Gruppe gehört zusammen“ muss auch aus Überschrift und Abstand hervorgehen). Bedienelemente nutzen `border.control`.
 - `text.disabled` 3,51 / 2,84:1 – deaktivierte Elemente sind von WCAG ausgenommen; trotzdem nie Information darin ablegen.
 - Gelb auf Weiß 1,23:1 – deshalb gibt es im hellen Theme `accent.text` und `accent.line`.
 
-**Kontrastregel:** Ein Grau unter 4,5:1 (z. B. Weiß 45 % ≙ #737373: 4,43:1 auf Schwarz, 3,59:1 auf Karten) ist für kleine Schrift unzulässig. Die blasseste Textstufe ist deshalb `text.faint` #8E8E93. Die Spur der Fortschrittsleiste erreicht mindestens 3:1.
+**Kontrastregel:** Ein Grau unter 4,5:1 (z. B. Weiß 45 % ≙ #737373: 4,43:1 auf Schwarz, 3,59:1 auf Karten) ist für kleine Schrift unzulässig. Die blasseste Textstufe ist `text.faint`. Die Spur der Fortschrittsleiste erreicht mindestens 3:1.
+
+### 3.4 Material Glas (Standard im Web)
+
+Glas gilt auf jeder Seite ohne weiteres Attribut, in beiden Themes und auch in Teilbereichen mit `data-theme`. `<html data-material="classic">` schaltet die ganze Seite auf den Stil bis 1.x. Im Druck gelten immer die Grundwerte auf Weiß. Technisch sind die Grundwerte in `tokens.json` classic; Glas liegt als Ebene `material.glass` darüber.
+
+**Zwei Flächen**
+
+| Fläche | Grund | Karten | Bedienung | Wofür |
+|---|---|---|---|---|
+| Arbeit (Standard) | ruhig getönt: #E9F0F7 hell, #070D1C dunkel | deckend: #FFFFFF / #131C33 | Glas | Dashboard, Detailseite, Lesetext |
+| Einstieg (`.odsv-scene`) | Himmel mit weichem Licht und drei Wellen | mattes Glas | Glas | Website-Kopf, Schluss |
+
+**Regeln**
+
+- **Glas trägt Bedienung, nicht Inhalt.** Top-Bar, Seitenleiste, Umschalter, Pillen und Nebenbuttons sind durchscheinend. Karten, Diagramme und Tabellen bleiben auf Arbeitsflächen deckend.
+- **Nie Glas auf Glas.** Bedienung in einer Karte oder Leiste wird zur Mulde (`glass.well.*`). Das erledigt `odsv.css`.
+- **Gelb gehört der Hauptaktion.** Auswahl ist eine helle Lupe (`glass.lens`). In Diagrammen führt Pink (`dv-1`), Gold übernimmt `dv-3`.
+- **Höchstens zwei Szenen je Seite,** nie auf Dashboards oder Detailseiten. `--scene-x` stellt das Licht, `--scene-y` die Höhe der Wellen. Kein Signet und kein Muster als Hintergrund.
+- **Schrift:** normale Schreibweise, enge Laufweite; Headlines bis ca. 44 Zeichen.
+- **Schatten** kommen nur aus `glass.shadow.*`; eigene Schatten sind nicht erlaubt.
+- **Lichtbrechung** (`data-odsv-lens`) ist Zugabe: nur Chromium, höchstens sechs Elemente je Ansicht.
+
+**Ohne Transparenz:** Browser ohne `backdrop-filter` und „Transparenz reduzieren“ zeigen deckende Flächen, „Kontrast erhöhen“ zusätzlich Ränder.
+
+**Kontrast:** `tools/check_tokens.py` rechnet Text auf Glas gegen jede Szenenfarbe (≥ 4,5:1). Was der Browser wirklich zeichnet, misst `node tools/contrast.js seite.html` am ungünstigsten Bildpunkt hinter jedem Text.
 
 ---
 
@@ -195,7 +226,11 @@ Feste Stufen `font.size.*` (px): 11 · 12 · 13 · 14 · 15 · 16 · 17 · 20 ·
 | `wordmark` | 15 px (md 18, lg 20) | 600 | 0,14 em | 1,4 | ja | primary 92 % | Wortmarke |
 | `code` | 14 px | 400 | 0 | 1,5 | – | body | Code, IDs |
 
-### 4.3 Regeln für gesperrte Versalien
+Laufweite und Versalien in der Tabelle gelten für classic und Folien. Im Glas ist nichts versalisiert: `display`, `headline` und `title` laufen eng, Eyebrow, Label, Chip und Wortmarke normal.
+
+### 4.3 Regeln für Headlines und Versalien
+
+Im Glas: höchstens 44 Zeichen, zwei Zeilen, normale Schreibweise. Die ersten drei Punkte gelten nur für classic und Folien.
 
 - Höchstens **drei Wörter / 24 Zeichen**, höchstens zwei Zeilen. Sperrung frisst Breite: ein Zeichen braucht rund 0,9 em.
 - `text-wrap: balance; hyphens: manual; overflow-wrap: normal`. Lange Wörter bekommen `&shy;` an der Wortfuge. Notanker: `font.tracking.display-tight` (0,12 em). Ohne Trennstelle übernimmt `odsv.js` (`ODSV.fit`): Passt das längste Wort nicht, setzt es zuerst die enge Laufweite und verkleinert dann die Schrift auf höchstens 72 %. Das Wort bricht nie mitten im Wort.
@@ -256,6 +291,8 @@ Für alle Komponenten gilt, wenn nichts anderes steht:
 
 ### 6.1 Button
 
+Glas: Buttons sind Kapseln; Sekundär und Ghost sind Glas, in Karten eine Mulde, und unterscheiden sich nur in der Rolle. Die Tabelle nennt die classic-Werte für Fläche und Radius.
+
 | | Primär | Sekundär | Ghost |
 |---|---|---|---|
 | Fläche | `gradient.action-primary` (Gelb) | `color.action.secondary.bg` (#F2F2F7; hell: #1D1D1F) | `color.action.ghost.bg` + 1 px `border.subtle` |
@@ -290,7 +327,7 @@ Für alle Komponenten gilt, wenn nichts anderes steht:
 
 ### 6.5 Karte
 
-- **Anatomie:** Fläche `surface.1` · Rand 1 px `border.subtle` · Radius 28 px · Innenabstand 24 px · kein Schatten. Inhalt: optional Label → Titel (`text.title`) → Text.
+- **Anatomie:** Fläche `surface.1` · Rand 1 px `border.subtle` · Radius 28 px · Innenabstand 24 px · weicher Schatten aus `glass.shadow.*` (classic: keiner). Inhalt: optional Label → Titel (`text.title`) → Text.
 - **Varianten:** Standard · eingesetzt (`surface.2`, Radius 16, in einer Karte) · Medien-/Bühnenkarte (`bg.stage`) · klickbar (ganze Karte ist Link; Hover `surface.2`, Rand `border.strong`) · aktiv (Rand `border.active`) · Status (Rand `status.*.border`) · kompakt (Dashboard: Radius 20, Innenabstand 16).
 - **Zustände:** nicht klickbare Karten haben keinen Hover.
 - **Barrierefreiheit:** klickbare Karte = ein Link um den Titel mit gedehnter Trefferfläche, keine verschachtelten Links. Siehe 3.3: Rand ist Dekor.
@@ -370,7 +407,7 @@ Für alle Komponenten gilt, wenn nichts anderes steht:
 
 - **Anatomie:** klebend, Höhe 72 px (ab `lg` 76 px), Fläche `surface.bar` mit `blur.bar` 20 px, `z.topbar` · Website: Kapitelleiste + Zeile (Kapitelname, Leistenlink) · Dashboard: Wortmarke links, Bereichs-Tabs mittig, Werkzeuge rechts (Suche, Zeitraum, Konto).
 - **Wortmarke:** höchstens ca. 24 Zeichen (`.odsv-brand__name` bricht nicht um). Seitentitel gehören in die Headline-Gruppe, nicht in die Top-Bar; lint-Regel `wortmarke`. Ausnahme: Trägt die Top-Bar eines Dashboards den Projekttitel, setzt `.odsv-brand--title` die Marke mehrzeilig (`flex: 1 1 auto`, `min-width: 0`), statt die Seite zu verbreitern. Auf Detailseiten verlinkt die Wortmarke zurück zur Übersicht.
-- **Varianten:** Seitenleiste (Dashboard ab `lg`): Einträge 44 px, Icon 22 px + Text 15 px; aktiv: `surface.2`, weißer Text, 3 px gelber Strich links; eingeklappt nur Icons mit Tooltip.
+- **Varianten:** Seitenleiste (Dashboard ab `lg`): Einträge 44 px, Icon 22 px + Text 15 px; aktiv: helle Lupe (`glass.lens`), Text primary (classic: `surface.2` mit 3 px gelbem Strich links); eingeklappt nur Icons mit Tooltip.
 - **Barrierefreiheit:** `header` + `nav` mit Namen; Sprunglink „Zum Inhalt“ als erstes Element (`z.skip`, gelbe Fläche). `aria-current="page"` am aktiven Eintrag. `scroll-padding-top` = Leistenhöhe + 12 px. Ohne `backdrop-filter` deckende Fläche.
 
 ### 6.16 Formularfelder
@@ -452,9 +489,9 @@ Für alle Komponenten gilt, wenn nichts anderes steht:
 
 ### 7.1 Grundsätze
 
-- Ein Dashboard beantwortet **eine Frage je Seite**. Die Headline nennt sie („UMSATZ“), der Zweitsatz den Stand („Stand 17.11.2026, 09:00 Uhr · alle Märkte“).
-- Schwarz bleibt Grund, Karten tragen Inhalte. Gelb markiert **eine** Sache: die betonte Kennzahl oder die betonte Reihe.
-- Status (gut/schlecht) ist selten. Die meisten Zahlen sind neutral weiß.
+- Ein Dashboard beantwortet **eine Frage je Seite**. Die Headline nennt sie („Umsatz“), der Zweitsatz den Stand („Stand 17.11.2026, 09:00 Uhr · alle Märkte“).
+- Der Grund bleibt ruhig, ohne Szene; deckende Karten tragen Inhalte. **Eine** Reihe ist betont (`dataviz.highlight`), Gelb bleibt der Hauptaktion.
+- Status (gut/schlecht) ist selten. Die meisten Zahlen sind neutral (`text.primary`).
 - Filter stehen in **einer Zeile** über den Diagrammen und wirken auf alles darunter. Reihenfolge: Zeitraum → Dimension → Vergleich.
 
 ### 7.2 KPI-Muster
@@ -462,7 +499,7 @@ Für alle Komponenten gilt, wenn nichts anderes steht:
 | Muster | Aufbau | Wann |
 |---|---|---|
 | **KPI-Reihe** | 4 Kacheln à 3 Spalten: Label · Wert (28–36 px) · Veränderung | Standard-Kopf jeder Seite |
-| **Leit-KPI** | 1 Kachel à 6 Spalten mit Wert 48–64 px in Gelb + Sparkline, daneben 2–3 kleine | wenn eine Zahl führt |
+| **Leit-KPI** | 1 Kachel à 6 Spalten mit Wert 48–64 px + Sparkline in `dataviz.highlight`, daneben 2–3 kleine | wenn eine Zahl führt |
 | **KPI mit Ziel** | Wert · Zähl-Leiste oder Balken zum Ziel · „82 % von 1.200“ | Fortschritt auf ein Ziel |
 | **KPI mit Sparkline** | Wert · Linie 4:1, 2 px, ohne Achsen, letzter Punkt markiert | Verlauf ohne Details |
 | **KPI-Gruppe** | 2 × 2 mit Haarlinien in einer Karte, Wert 17 px/600 | Eckdaten, nicht messend |
@@ -481,7 +518,7 @@ Regeln: höchstens **6 KPIs** je Seite sichtbar · jede Zahl mit Einheit, Zeitra
 | Teile und Summe über wenige Zeitpunkte | gestapelte Säulen (bis 4 Teile), Anteile als 100 % | mehr als 4 Teile je Säule | `columns` (`stacked`, `percent`) |
 | Anteile an einem Ganzen | gestapelter Einzelbalken (bis 5 Teile) oder sortierte Balken | Kreis/Ring mit mehr als 3 Teilen, 3D | `.odsv-stackbar`, `hbars`; `donut` bis 3 Teile |
 | Verteilung | Histogramm, Boxplot als Strich + Punkt | – | `histogram` (`mark: 'median'`), `boxplot` |
-| Zusammenhang zweier Größen | Streudiagramm (höchstens 5 Farben, hell 3) | – | `scatter` (`trend`, Blasengröße über `r`) |
+| Zusammenhang zweier Größen | Streudiagramm (höchstens 3 Farben) | – | `scatter` (`trend`, Blasengröße über `r`) |
 | Abweichung von Ziel/Null | Balken ab Nulllinie in divergierenden Farben | Rot/Grün ohne Vorzeichen | `diverging` |
 | Größe über zwei Dimensionen | Heatmap in der sequenziellen Palette | Regenbogen | `heatmap` |
 | Rang im Zeitverlauf | Steigungsdiagramm (zwei Zeitpunkte) | – | `slope` |
@@ -527,35 +564,35 @@ Regeln: dieselbe Reihenfolge auf allen Detailseiten eines Dashboards; fehlende W
 | Menge (wie viel) | sequenziell, eine Farbe, 6 Stufen | `dataviz.sequential.1–6` |
 | Richtung (über/unter Basis) | divergierend, Blau ↔ Grau ↔ Orange | `dataviz.diverging.neg-3 … pos-3` |
 | Zustand (gut/schlecht) | Statusfarben, mit Icon und Wort | `dataviz.positive/negative` |
-| betonen | eine Reihe Gelb, Rest grau | `dataviz.highlight`, `dataviz.context` |
+| betonen | eine Reihe Pink, Rest grau | `dataviz.highlight`, `dataviz.context` |
 
-**Kategorial** (Kontrast auf Grund / Karte):
+**Kategorial** (Kontrast auf Grund / Karte). In classic und auf Folien ist Slot 1 Gelb (#FFE94D, hell #A67C00) und Slot 3 Pink (#EC3A78, hell #C2185B):
 
 | Slot | Farbe | Dunkel | Kontrast | Hell | Kontrast |
 |---|---|---|---|---|---|
-| 1 | Gelb / Gold | #FFE94D | 17,01 / 13,79 | #A67C00 | 3,82 / 3,50 |
-| 2 | Blau | #4797FF | 7,14 / 5,78 | #1F6FE0 | 4,76 / 4,37 |
-| 3 | Pink | #EC3A78 | 5,44 / 4,41 | #C2185B | 5,87 / 5,39 |
-| 4 | Türkis | #2FCFC2 | 10,83 / 8,77 | #0C968B | 3,65 / 3,35 |
-| 5 | Orange | #F5893A | 8,52 / 6,90 | #D9641A | 3,63 / 3,33 |
-| 6 | Violett | #B9A1FF | 9,60 / 7,78 | #7A5AE0 | 4,81 / 4,42 |
-| 7 | Grün | #8FD46A | 11,79 / 9,56 | #3F8F1F | 4,07 / 3,74 |
-| – | Sonstige | #8E8E93 | 6,44 / 5,22 | #86868B | 3,62 / 3,33 |
+| 1 | Pink | #FF7FA8 | 8,17 / 7,13 | #D42465 | 4,31 / 4,95 |
+| 2 | Blau | #4797FF | 6,59 / 5,75 | #1F6FE0 | 4,14 / 4,76 |
+| 3 | Gold | #D9B84A | 10,07 / 8,78 | #8A6A00 | 4,41 / 5,07 |
+| 4 | Türkis | #2FCFC2 | 9,99 / 8,72 | #0C968B | 3,18 / 3,65 |
+| 5 | Orange | #F5893A | 7,87 / 6,86 | #D9641A | 3,16 / 3,63 |
+| 6 | Violett | #B9A1FF | 8,87 / 7,74 | #7A5AE0 | 4,18 / 4,81 |
+| 7 | Grün | #8FD46A | 10,89 / 9,50 | #3F8F1F | 3,54 / 4,07 |
+| – | Sonstige | #8E8E93 | 5,95 / 5,19 | #86868B | 3,15 / 3,62 |
 
-Einmalig geprüft mit dem Paletten-Validator der Datenvis-Skill (`validate_palette.js`: OKLab-ΔE × 100, Farbfehlsichtigkeit simuliert nach Machado 2009). Dieser Validator liegt nicht im Ordner; `check_tokens.py` prüft nur die Kontraste. Wer eine Diagrammfarbe ändert, muss die Unterscheidbarkeit neu prüfen. Ergebnis:
+Geprüft am 27.12.2026 mit dem Paletten-Validator der Datenvis-Skill (`validate_palette.js`: OKLab-ΔE × 100, Farbfehlsichtigkeit simuliert nach Machado 2009). Dieser Validator liegt nicht im Ordner; `check_tokens.py` prüft nur die Kontraste. Wer eine Diagrammfarbe ändert, muss die Unterscheidbarkeit neu prüfen. Ergebnis:
 
-- **Dunkel:** benachbarte Slots Rot-Grün-Schwäche ΔE ≥ 13,7 (Ziel ≥ 8), Normalsicht ≥ 25,4 (Untergrenze 15). Alle Paare untereinander bestehen für die **ersten fünf** Slots; mit allen sieben fallen Blau↔Violett (6,1) und Türkis↔Grün (12,7) darunter.
-- **Hell:** benachbart ΔE ≥ 8,1; alle Paare nur für die **ersten drei** Slots.
-- **Bewusste Abweichung:** Der Validator verlangt ein gemeinsames Helligkeitsband; das Gelb (OKLCH-L 0,93) liegt darüber, die übrigen Slots liegen bei 0,62–0,79. Das ist gewollt: Slot 1 ist die betonte Reihe. Wer gleich gewichtete Reihen braucht, beginnt bei Slot 2.
+- **Dunkel:** benachbarte Slots Rot-Grün-Schwäche ΔE ≥ 13,2 (Ziel ≥ 8), Normalsicht ≥ 19,0 (Untergrenze 15). Alle Paare untereinander bestehen für die **ersten drei** Slots (12,2); ab Slot 4 fällt Pink↔Türkis auf 4,2.
+- **Hell:** benachbart ΔE ≥ 13,7, Normalsicht ≥ 17,5; alle Paare nur für die **ersten drei** Slots, knapp (Pink↔Gold 8,0) – dort zusätzlich direkt beschriften.
+- **Bewusste Abweichung:** Der Validator verlangt ein gemeinsames Helligkeitsband; im dunklen Theme liegen alle Slots außer Blau leicht darüber (OKLCH-L 0,74–0,80). Das ist gewollt: Auf dunklen Karten brauchen dünne Linien Helligkeit.
 
 Folgen daraus:
 
 - Reihenfolge fest, **nie umsortieren, nie zyklisch wiederholen**. Farbe folgt der Sache, nicht dem Rang – ein Filter färbt die verbleibenden Reihen nicht um.
-- Linien, Balken, Stapel (nur Nachbarn berühren sich): bis 7 Reihen. Streudiagramm, Karte, kleine Vielfache: dunkel höchstens 5, hell höchstens 3 Farben.
+- Linien, Balken, Stapel (nur Nachbarn berühren sich): bis 7 Reihen. Streudiagramm, Karte, kleine Vielfache: höchstens 3 Farben (classic dunkel: 5).
 - Ab der 8. Reihe: „Sonstige“ in `dataviz.neutral` oder kleine Vielfache.
 - Pink, Orange und Grün der Palette sind **keine** Statusfarben. Bedeutet eine Reihe gut/schlecht, trägt sie Statusfarben – nie beides in einem Diagramm.
-- Sequenziell auf Dunkel: dunkel = wenig, hell (Gelb) = viel; auf Hell umgekehrt. Schwächste Stufe ≥ 2:1 zur Karte (2,17 / 2,05).
-- Divergierend: Mitte ist neutrales Grau (2,22:1 zur Karte), nie eine Farbe. Blau/Orange statt Rot/Grün.
+- Sequenziell auf Dunkel: dunkel = wenig, hell (Gelb) = viel; auf Hell umgekehrt. Schwächste Stufe ≥ 2:1 zur Karte (2,15 / 2,47).
+- Divergierend: Mitte ist neutrales Grau (2,21 / 2,51:1 zur Karte), nie eine Farbe. Blau/Orange statt Rot/Grün.
 - Druck in Schwarzweiß und erzwungene Farben: zusätzlich Strichmuster (durchgezogen, gestrichelt 6/5, gepunktet) bzw. Schraffur 45°/135°.
 
 ### 8.2 Achsen, Gitter, Legende, Tooltip
@@ -1087,13 +1124,15 @@ Semantische Versionierung `MAJOR.MINOR.PATCH`, Stand in `tokens.json → $extens
 
 | Stufe | Wann | Beispiel |
 |---|---|---|
-| MAJOR | Token entfernt oder umbenannt; Rolle ändert Bedeutung; Folienraster ändert Maße | `color.text.faint` entfällt |
-| MINOR | neues Token, neue Komponente, neues Layout, neues Theme | Analyse-Diagramme (v1.1.0), neues Icon (Schwarm, v1.2.0) |
+| MAJOR | Token entfernt oder umbenannt; Rolle ändert Bedeutung; Standard-Material oder -Theme wechselt; Folienraster ändert Maße | `color.text.faint` entfällt |
+| MINOR | neues Token, neue Komponente, neues Layout, neues Theme oder Material | Analyse-Diagramme (v1.1.0), neues Icon (Schwarm, v1.2.0) |
 | PATCH | Wert korrigiert ohne Rollenwechsel, Text in der Spezifikation | Kontrastkorrektur einer Farbe |
 
 - Entfernte Tokens bleiben eine MINOR-Version lang als Alias mit `$deprecated` erhalten.
 - Jede Änderung besteht `check_tokens.py`, bevor sie veröffentlicht wird.
 - Produkte nennen die verwendete Version (Kommentar in der CSS-Datei, Notizfeld im Folienmaster).
+
+**v2.0.0 (27.12.2026)** – Material Glas ist der neue Standard im Web (3.4). Bedienung durchscheinend, Karten deckend, normale Schreibweise statt Versalien, Headlines bis 44 Zeichen, Pink statt Gelb als erste Diagrammfarbe, Streudiagramme höchstens 3 Farben. Neue Klassen `odsv-scene`, `odsv-scene--top`, `odsv-glass`; neue Tokens `glass.*` und `material.glass.*`; neuer Hook `data-odsv-lens`; Lint-Regel `material`; `tools/contrast.js` misst den gerenderten Kontrast. Neue Werkzeuge und Dateien für bestehende Anwendungen: `tools/migrate.py` (Bericht, Kopie, Umstellen mit Sicherung, Rückweg), `tokens/theme-glass.css` für Themes anderer Programme, `ODSV.setMaterial()`, Skill unter `plugin/`; Anleitung `MIGRATION.md`. Geprüft in Chrome sowie mit den Engines WebKit und Firefox. **Umstieg:** Jede Seite sieht nach dem Update anders aus. Wer den bisherigen Stil behalten will, setzt `<html data-material="classic">`; Klassen und Markup bleiben gleich. In `catalog/tokens.flat.json` nennen `dark` und `light` jetzt die Glas-Werte, die bisherigen stehen in `classic-dark` und `classic-light`. Druck und PowerPoint-Vorlage bleiben im Stil classic.
 
 **v1.4.0 (02.12.2026)** – Agenten-Schnittstelle. Neue CLI `tools/odsv.py` (nur Standardbibliothek): `build "<Zweck>"` empfiehlt Vorlage, Komponenten, Diagrammformen, Signet und Prüfschritte aus den Katalogfeldern `use`, `avoid` und `task`; `search`, `component`, `chart`, `list`, jeweils mit `--json`. Neue Vibe-Tests in `tests/vibe/`: 20 Aufgaben mit verdeckten Erwartungen, Varianten mit CLI, nur mit Doku und ohne Design-System, Abnutzung über bis zu 10 Runden, maschinelle Bewertung über `lint-html.js`, erwartete Komponenten und Diagrammformen. `validate.sh` prüft CLI und Bewerter. Keine Token-, Klassen- oder Komponentenänderung.
 
@@ -1118,9 +1157,12 @@ ODSV ist so aufgebaut, dass Agents ohne Rückfragen korrekt bauen und sich selbs
 | Werte mit Bedeutung | `catalog/tokens.flat.json` |
 | Folien befüllen | `catalog/pptx-layouts.json` + `pptx/odsv_pptx.py` |
 | Startpunkt | `templates/` |
+| Bestehendes umstellen | `MIGRATION.md`, `python3 tools/migrate.py PFAD` |
+| Themes anderer Programme | `tokens/theme-glass.css` |
 | Empfehlung je Vorhaben | `python3 tools/odsv.py build "<Zweck>"` |
 | Abfrage statt Volltext | `python3 tools/odsv.py search|component|chart|list` (`--json`) |
 | Selbstprüfung Web | `node tools/lint-html.js seite.html` (Regel-IDs entsprechen AGENTS.md Abschnitt 3; Exit-Code 1 bei Fehlern) |
+| Kontrast gerendert messen | `node tools/contrast.js seite.html [--material classic]` |
 | Selbstprüfung Folien | `Deck.check()` + `Deck.render_png()` |
 | Gesamtprüfung | `bash tools/validate.sh [--full]` |
 | Wirkung der Doku messen | Vibe-Tests: `python3 tests/vibe/run.py` und `tests/vibe/score.py` (Ablauf in `tests/vibe/README.md`) |

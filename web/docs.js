@@ -26,7 +26,7 @@
 
   /* name, Rolle, Kontrast gegen [var,…] (für Flächen: Text darauf; "text:" = Vordergrund gegen Fläche) */
   var COLORS = [
-    ['Flächen', 'Bühne und Karten – Tiefe entsteht durch Stufen, nicht durch Schatten.', [
+    ['Flächen', 'Bühne und Karten – deckend, damit Inhalte ruhig stehen.', [
       ['color-bg-base', 'Seite, Folie', ['color-text-primary']],
       ['color-bg-subtle', 'Signet-Karte, abgesetzte Sektion', ['color-text-primary']],
       ['color-bg-stage', '3D, Explosionszeichnung, Vollbild-Diagramm', ['color-text-primary']],

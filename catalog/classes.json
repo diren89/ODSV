@@ -1,5 +1,5 @@
 {
- "version": "1.4.0",
+ "version": "2.0.0",
  "classes": [
   "odsv-accent",
   "odsv-accordion",
@@ -234,6 +234,7 @@
   "odsv-fit-tight",
   "odsv-footer",
   "odsv-footer__grid",
+  "odsv-glass",
   "odsv-gradient-signet",
   "odsv-grid",
   "odsv-grid--dashboard",
@@ -311,6 +312,8 @@
   "odsv-progress__seg",
   "odsv-radio",
   "odsv-reveal",
+  "odsv-scene",
+  "odsv-scene--top",
   "odsv-scroll-x",
   "odsv-search",
   "odsv-section",

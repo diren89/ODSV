@@ -63,12 +63,12 @@ CHARTS = {
     limits={"groups": 10}, keyboard=True, table=True, legend_toggle=False,
     example="ODSVCharts.boxplot(el, { groups: [{ label: 'Team A', values: a }, { label: 'Team B', values: b, cls: 'odsv-dv-highlight' }], label: 'Team B streut am stärksten.' })"),
   "scatter": dict(
-    task="Zusammenhang zweier Größen", use="Punkte oder Blasen (r = dritte Größe); Trendlinie mit R²", avoid="mehr als 5 Farben (hell 3); Trendlinie bei wenigen Punkten",
+    task="Zusammenhang zweier Größen", use="Punkte oder Blasen (r = dritte Größe); Trendlinie mit R²", avoid="mehr als 3 Farben; Trendlinie bei wenigen Punkten",
     options={"series": dict(type="array<{name:string, cls:string, points:array<{x:number, y:number, r?:number, label?:string, highlight?:boolean}>}>", required=True),
              "xLabel": dict(type="string"), "yLabel": dict(type="string"), "sizeName": dict(type="string", desc="Name der Blasengröße"), "trend": dict(type="boolean", default=False),
              "xZero": dict(type="boolean", default=False), "yZero": dict(type="boolean", default=False), "xMin": dict(type="number"), "xMax": dict(type="number"), "yMin": dict(type="number"), "yMax": dict(type="number"),
              "xFormat": FMT, "yFormat": FMT, "height": dict(type="number", default=300)},
-    limits={"series": 5, "series_light": 3, "points": 500}, keyboard=True, table=True, legend_toggle=True,
+    limits={"series": 3, "points": 500}, keyboard=True, table=True, legend_toggle=True,
     example="ODSVCharts.scatter(el, { series: [{ name: 'Online', cls: 'odsv-dv-2', points: [{ x: 10, y: 52 }, { x: 25, y: 81 }] }], xLabel: 'Budget, Tsd. €', yLabel: 'Leads', trend: true, label: 'Mehr Budget bringt mehr Leads.' })"),
   "heatmap": dict(
     task="Größe über zwei Dimensionen", use="6 Stufen dv-seq mit Skala; leere Zelle = null", avoid="Regenbogen; divergierende Daten ohne Mittelwert",

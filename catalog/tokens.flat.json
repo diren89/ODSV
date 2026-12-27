@@ -1,20 +1,24 @@
 {
- "version": "1.4.0",
+ "version": "2.0.0",
  "tokens": {
   "--odsv-color-bg-base": {
    "path": "color.bg.base",
    "type": "color",
    "description": "Seitengrund, Foliengrund",
-   "dark": "#000000",
-   "light": "#FFFFFF"
+   "dark": "#070D1C",
+   "light": "#E9F0F7",
+   "classic-dark": "#000000",
+   "classic-light": "#FFFFFF"
   },
   "--odsv-color-bg-subtle": {
    "path": "color.bg.subtle",
    "type": "color",
    "description": "abgesetzte Sektion, Signet-Karte",
-   "dark": "#0A0A0A",
-   "light": "#F5F5F7",
-   "print": "#FFFFFF"
+   "dark": "#0B1325",
+   "light": "#E1EAF3",
+   "print": "#FFFFFF",
+   "classic-dark": "#0A0A0A",
+   "classic-light": "#F5F5F7"
   },
   "--odsv-color-bg-stage": {
    "path": "color.bg.stage",
@@ -35,33 +39,40 @@
    "path": "color.surface.1",
    "type": "color",
    "description": "Karte (Ebene 1)",
-   "dark": "#1C1C1E",
-   "light": "#F5F5F7",
-   "print": "#FFFFFF"
+   "dark": "#131C33",
+   "light": "#FFFFFF",
+   "print": "#FFFFFF",
+   "classic-dark": "#1C1C1E",
+   "classic-light": "#F5F5F7"
   },
   "--odsv-color-surface-2": {
    "path": "color.surface.2",
    "type": "color",
    "description": "Karte in Karte, Hover (Ebene 2)",
-   "dark": "#232325",
-   "light": "#EBEBF0",
-   "print": "#FFFFFF"
+   "dark": "#252D43",
+   "light": "#EEF0F1",
+   "print": "#FFFFFF",
+   "classic-dark": "#232325",
+   "classic-light": "#EBEBF0"
   },
   "--odsv-color-surface-3": {
    "path": "color.surface.3",
    "type": "color",
    "description": "gedrückt, ausgewählte Zeile (Ebene 3)",
-   "dark": "#2C2C2E",
-   "light": "#E5E5EA",
-   "print": "#F5F5F7"
+   "dark": "#303950",
+   "light": "#E2E4E7",
+   "print": "#F5F5F7",
+   "classic-dark": "#2C2C2E",
+   "classic-light": "#E5E5EA"
   },
   "--odsv-color-surface-overlay": {
    "path": "color.surface.overlay",
    "type": "color",
    "description": "Ghost-Button, Label-Pille, Tooltip (90 %)",
-   "dark": "#1C1C1EE6",
+   "dark": "#10182CEB",
    "light": "#FFFFFFE6",
-   "print": "#FFFFFF"
+   "print": "#FFFFFF",
+   "classic-dark": "#1C1C1EE6"
   },
   "--odsv-color-surface-bar": {
    "path": "color.surface.bar",
@@ -89,23 +100,29 @@
    "path": "color.border.subtle",
    "type": "color",
    "description": "dekorativ: Kartenrand, Trennlinie (1,2–1,5:1 – kein Informationsträger)",
-   "dark": "#2C2C2E",
-   "light": "#D2D2D7",
-   "print": "#86868B"
+   "dark": "#FFFFFF21",
+   "light": "#0E1E341C",
+   "print": "#86868B",
+   "classic-dark": "#2C2C2E",
+   "classic-light": "#D2D2D7"
   },
   "--odsv-color-border-strong": {
    "path": "color.border.strong",
    "type": "color",
    "description": "betonte Trennung, Label-Pille",
-   "dark": "#48484A",
-   "light": "#A1A1A6"
+   "dark": "#FFFFFF47",
+   "light": "#0E1E343D",
+   "classic-dark": "#48484A",
+   "classic-light": "#A1A1A6"
   },
   "--odsv-color-border-control": {
    "path": "color.border.control",
    "type": "color",
    "description": "Rand von Formularfeldern/Checkboxen, ≥ 3:1 auf allen Flächen",
-   "dark": "#7C7C80",
-   "light": "#808085"
+   "dark": "#8E9AB0",
+   "light": "#5F6B7C",
+   "classic-dark": "#7C7C80",
+   "classic-light": "#808085"
   },
   "--odsv-color-border-active": {
    "path": "color.border.active",
@@ -126,38 +143,47 @@
    "type": "color",
    "description": "Headlines, Werte",
    "dark": "#FFFFFF",
-   "light": "#000000"
+   "light": "#0B1524",
+   "classic-light": "#000000"
   },
   "--odsv-color-text-body": {
    "path": "color.text.body",
    "type": "color",
    "description": "Fließtext (≙ Weiß 90 %)",
-   "dark": "#E6E6E6",
-   "light": "#1D1D1F",
-   "print": "#000000"
+   "dark": "#E8ECF4",
+   "light": "#1B2738",
+   "print": "#000000",
+   "classic-dark": "#E6E6E6",
+   "classic-light": "#1D1D1F"
   },
   "--odsv-color-text-secondary": {
    "path": "color.text.secondary",
    "type": "color",
    "description": "Eyebrow, Label (≙ Weiß 80 %)",
-   "dark": "#CCCCCC",
-   "light": "#3A3A3C"
+   "dark": "#D3DAE7",
+   "light": "#2F3C50",
+   "classic-dark": "#CCCCCC",
+   "classic-light": "#3A3A3C"
   },
   "--odsv-color-text-muted": {
    "path": "color.text.muted",
    "type": "color",
    "description": "grauer Zweitsatz, Erklärtext",
-   "dark": "#A1A1A6",
-   "light": "#58585C",
-   "print": "#3A3A3C"
+   "dark": "#B9C3D4",
+   "light": "#435065",
+   "print": "#3A3A3C",
+   "classic-dark": "#A1A1A6",
+   "classic-light": "#58585C"
   },
   "--odsv-color-text-faint": {
    "path": "color.text.faint",
    "type": "color",
    "description": "Fußnote, Achsentext – kleinste zulässige Textfarbe",
-   "dark": "#8E8E93",
-   "light": "#68686D",
-   "print": "#3A3A3C"
+   "dark": "#A9B4C7",
+   "light": "#4C596D",
+   "print": "#3A3A3C",
+   "classic-dark": "#8E8E93",
+   "classic-light": "#68686D"
   },
   "--odsv-color-text-disabled": {
    "path": "color.text.disabled",
@@ -291,7 +317,8 @@
    "type": "color",
    "description": "im dunklen Theme ohne Rand",
    "dark": "#FFE94D00",
-   "light": "#8A7200"
+   "light": "#FFE94D00",
+   "classic-light": "#8A7200"
   },
   "--odsv-color-action-secondary-bg": {
    "path": "color.action.secondary.bg",
@@ -383,8 +410,10 @@
    "path": "color.status.success.text",
    "type": "color",
    "description": "Status als Textfarbe (AA auf allen Flächen des Themes)",
-   "dark": "#30D158",
-   "light": "#146C2E"
+   "dark": "#4BE070",
+   "light": "#0F5F27",
+   "classic-dark": "#30D158",
+   "classic-light": "#146C2E"
   },
   "--odsv-color-status-success-subtle": {
    "path": "color.status.success.subtle",
@@ -418,8 +447,10 @@
    "path": "color.status.warning.text",
    "type": "color",
    "description": "Status als Textfarbe (AA auf allen Flächen des Themes)",
-   "dark": "#FF9F0A",
-   "light": "#804900"
+   "dark": "#FFB340",
+   "light": "#713F00",
+   "classic-dark": "#FF9F0A",
+   "classic-light": "#804900"
   },
   "--odsv-color-status-warning-subtle": {
    "path": "color.status.warning.subtle",
@@ -453,8 +484,10 @@
    "path": "color.status.danger.text",
    "type": "color",
    "description": "Status als Textfarbe (AA auf allen Flächen des Themes)",
-   "dark": "#FF6961",
-   "light": "#C8102E"
+   "dark": "#FF968F",
+   "light": "#B00E28",
+   "classic-dark": "#FF6961",
+   "classic-light": "#C8102E"
   },
   "--odsv-color-status-danger-subtle": {
    "path": "color.status.danger.subtle",
@@ -489,7 +522,8 @@
    "type": "color",
    "description": "Status als Textfarbe (AA auf allen Flächen des Themes)",
    "dark": "#64D2FF",
-   "light": "#1F5FC4"
+   "light": "#1B52AB",
+   "classic-light": "#1F5FC4"
   },
   "--odsv-color-status-info-subtle": {
    "path": "color.status.info.subtle",
@@ -517,7 +551,8 @@
    "type": "color",
    "description": "Fokusring 2 px, 3 px Abstand",
    "dark": "#FFE94D",
-   "light": "#000000"
+   "light": "#0B1524",
+   "classic-light": "#000000"
   },
   "--odsv-color-focus-ring-on-accent": {
    "path": "color.focus.ring-on-accent",
@@ -759,8 +794,10 @@
    "path": "dataviz.categorical.1",
    "type": "color",
    "description": "Gelb – Hauptreihe · 17,0:1 auf Schwarz",
-   "dark": "#FFE94D",
-   "light": "#A67C00"
+   "dark": "#FF7FA8",
+   "light": "#D42465",
+   "classic-dark": "#FFE94D",
+   "classic-light": "#A67C00"
   },
   "--odsv-dataviz-categorical-2": {
    "path": "dataviz.categorical.2",
@@ -773,8 +810,10 @@
    "path": "dataviz.categorical.3",
    "type": "color",
    "description": "Pink · 5,4:1",
-   "dark": "#EC3A78",
-   "light": "#C2185B"
+   "dark": "#D9B84A",
+   "light": "#8A6A00",
+   "classic-dark": "#EC3A78",
+   "classic-light": "#C2185B"
   },
   "--odsv-dataviz-categorical-4": {
    "path": "dataviz.categorical.4",
@@ -815,22 +854,27 @@
    "path": "dataviz.context",
    "type": "color",
    "description": "zurückgenommene Kontextreihen (Fokus-Muster: eine Reihe gelb, Rest grau)",
-   "dark": "#636366",
-   "light": "#A1A1A6"
+   "dark": "#7D8AA3",
+   "light": "#7C8BA0",
+   "classic-dark": "#636366",
+   "classic-light": "#A1A1A6"
   },
   "--odsv-dataviz-highlight": {
    "path": "dataviz.highlight",
    "type": "color",
    "description": "Betonte Datenreihe (Fokus-Muster)",
-   "dark": "{color.accent.fill}",
-   "light": "#A67C00"
+   "dark": "#FF7FA8",
+   "light": "#D42465",
+   "classic-dark": "{color.accent.fill}",
+   "classic-light": "#A67C00"
   },
   "--odsv-dataviz-sequential-1": {
    "path": "dataviz.sequential.1",
    "type": "color",
    "description": "Sequenziell Stufe 1 von 6 (dunkel = wenig, hell = viel im dunklen Theme)",
    "dark": "#5C5216",
-   "light": "#C9AC25"
+   "light": "#C0A31C",
+   "classic-light": "#C9AC25"
   },
   "--odsv-dataviz-sequential-2": {
    "path": "dataviz.sequential.2",
@@ -893,7 +937,8 @@
    "type": "color",
    "description": "Divergierend: neutrale Mitte",
    "dark": "#535356",
-   "light": "#ABABB0"
+   "light": "#A3A3A9",
+   "classic-light": "#ABABB0"
   },
   "--odsv-dataviz-diverging-pos-1": {
    "path": "dataviz.diverging.pos-1",
@@ -932,15 +977,19 @@
    "path": "dataviz.grid",
    "type": "color",
    "description": "Gitterlinien, 1 px",
-   "dark": "#2C2C2E",
-   "light": "#E5E5EA"
+   "dark": "#FFFFFF1F",
+   "light": "#0E1E341F",
+   "classic-dark": "#2C2C2E",
+   "classic-light": "#E5E5EA"
   },
   "--odsv-dataviz-axis": {
    "path": "dataviz.axis",
    "type": "color",
    "description": "Achsen-/Basislinie",
-   "dark": "#48484A",
-   "light": "#A1A1A6"
+   "dark": "#FFFFFF4C",
+   "light": "#0E1E344C",
+   "classic-dark": "#48484A",
+   "classic-light": "#A1A1A6"
   },
   "--odsv-dataviz-axis-text": {
    "path": "dataviz.axis-text",
@@ -1189,31 +1238,46 @@
    "path": "font.tracking.display-tight",
    "type": "dimension",
    "description": "Versalien-Headline bei wenig Platz (Dashboard-Titel, lange Wörter mobil)",
-   "dark": "0.12em"
+   "dark": "-0.02em",
+   "classic-dark": "0.12em",
+   "classic-light": "0.12em",
+   "light": "-0.02em"
   },
   "--odsv-font-tracking-eyebrow": {
    "path": "font.tracking.eyebrow",
    "type": "dimension",
    "description": "Laufweite Eyebrow (Versalien)",
-   "dark": "0.2em"
+   "dark": "0em",
+   "classic-dark": "0.2em",
+   "classic-light": "0.2em",
+   "light": "0em"
   },
   "--odsv-font-tracking-label": {
    "path": "font.tracking.label",
    "type": "dimension",
    "description": "Labels, Tabellenkopf, Checklisten-Label",
-   "dark": "0.15em"
+   "dark": "0em",
+   "classic-dark": "0.15em",
+   "classic-light": "0.15em",
+   "light": "0em"
   },
   "--odsv-font-tracking-chip": {
    "path": "font.tracking.chip",
    "type": "dimension",
    "description": "Pillen/Diagramm-Labels 11 px, KPI-Label",
-   "dark": "0.12em"
+   "dark": "0em",
+   "classic-dark": "0.12em",
+   "classic-light": "0.12em",
+   "light": "0em"
   },
   "--odsv-font-tracking-wordmark": {
    "path": "font.tracking.wordmark",
    "type": "dimension",
    "description": "Laufweite Wortmarke",
-   "dark": "0.14em"
+   "dark": "-0.01em",
+   "classic-dark": "0.14em",
+   "classic-light": "0.14em",
+   "light": "-0.01em"
   },
   "--odsv-font-tracking-normal": {
    "path": "font.tracking.normal",
@@ -1259,7 +1323,28 @@
     "fontFamily": "{font.family.display}",
     "fontSize": "{font.size.display}",
     "fontWeight": "{font.weight.semibold}",
+    "letterSpacing": "-0.03em",
+    "lineHeight": "{font.leading.snug}"
+   },
+   "classic-dark": {
+    "fontFamily": "{font.family.display}",
+    "fontSize": "{font.size.display}",
+    "fontWeight": "{font.weight.semibold}",
     "letterSpacing": "{font.tracking.display}",
+    "lineHeight": "{font.leading.snug}"
+   },
+   "classic-light": {
+    "fontFamily": "{font.family.display}",
+    "fontSize": "{font.size.display}",
+    "fontWeight": "{font.weight.semibold}",
+    "letterSpacing": "{font.tracking.display}",
+    "lineHeight": "{font.leading.snug}"
+   },
+   "light": {
+    "fontFamily": "{font.family.display}",
+    "fontSize": "{font.size.display}",
+    "fontWeight": "{font.weight.semibold}",
+    "letterSpacing": "-0.03em",
     "lineHeight": "{font.leading.snug}"
    }
   },
@@ -1283,7 +1368,28 @@
     "fontFamily": "{font.family.display}",
     "fontSize": "{font.size.title}",
     "fontWeight": "{font.weight.bold}",
+    "letterSpacing": "-0.015em",
+    "lineHeight": "{font.leading.snug}"
+   },
+   "classic-dark": {
+    "fontFamily": "{font.family.display}",
+    "fontSize": "{font.size.title}",
+    "fontWeight": "{font.weight.bold}",
     "letterSpacing": "{font.tracking.tight}",
+    "lineHeight": "{font.leading.snug}"
+   },
+   "classic-light": {
+    "fontFamily": "{font.family.display}",
+    "fontSize": "{font.size.title}",
+    "fontWeight": "{font.weight.bold}",
+    "letterSpacing": "{font.tracking.tight}",
+    "lineHeight": "{font.leading.snug}"
+   },
+   "light": {
+    "fontFamily": "{font.family.display}",
+    "fontSize": "{font.size.title}",
+    "fontWeight": "{font.weight.bold}",
+    "letterSpacing": "-0.015em",
     "lineHeight": "{font.leading.snug}"
    }
   },
@@ -1783,31 +1889,46 @@
    "path": "radius.sm",
    "type": "dimension",
    "description": "Tooltip, Skip-Link, Tabellen-Zelle mit Fokus",
-   "dark": "10px"
+   "dark": "12px",
+   "classic-dark": "10px",
+   "classic-light": "10px",
+   "light": "12px"
   },
   "--odsv-radius-control-inner": {
    "path": "radius.control-inner",
    "type": "dimension",
    "description": "Icon-Button, Segment im Umschalter",
-   "dark": "12px"
+   "dark": "999px",
+   "classic-dark": "12px",
+   "classic-light": "12px",
+   "light": "999px"
   },
   "--odsv-radius-control": {
    "path": "radius.control",
    "type": "dimension",
    "description": "Button, Formularfeld",
-   "dark": "14px"
+   "dark": "999px",
+   "classic-dark": "14px",
+   "classic-light": "14px",
+   "light": "999px"
   },
   "--odsv-radius-inset": {
    "path": "radius.inset",
    "type": "dimension",
    "description": "Karte in Karte, Umschalter, Medienfläche",
-   "dark": "16px"
+   "dark": "18px",
+   "classic-dark": "16px",
+   "classic-light": "16px",
+   "light": "18px"
   },
   "--odsv-radius-card-sm": {
    "path": "radius.card-sm",
    "type": "dimension",
    "description": "KPI-Gruppe, Dashboard-Karte, kleine Icon-Kachel",
-   "dark": "20px"
+   "dark": "26px",
+   "classic-dark": "20px",
+   "classic-light": "20px",
+   "light": "26px"
   },
   "--odsv-radius-tile": {
    "path": "radius.tile",
@@ -1819,7 +1940,10 @@
    "path": "radius.card",
    "type": "dimension",
    "description": "Karte, Bottom-Sheet oben",
-   "dark": "28px"
+   "dark": "30px",
+   "classic-dark": "28px",
+   "classic-light": "28px",
+   "light": "30px"
   },
   "--odsv-radius-pill": {
    "path": "radius.pill",
@@ -2274,6 +2398,232 @@
    "type": "number",
    "description": "Sprunglink",
    "dark": 100
+  },
+  "--odsv-glass-scene-sky-1": {
+   "path": "glass.scene.sky-1",
+   "type": "color",
+   "description": "Himmel oben",
+   "dark": "#050B1C",
+   "light": "#6FB4EE"
+  },
+  "--odsv-glass-scene-sky-2": {
+   "path": "glass.scene.sky-2",
+   "type": "color",
+   "description": "Himmel unten",
+   "dark": "#12315C",
+   "light": "#CBE5F8"
+  },
+  "--odsv-glass-scene-wave-1": {
+   "path": "glass.scene.wave-1",
+   "type": "color",
+   "description": "Welle vorn",
+   "dark": "#5E1F4E",
+   "light": "#FFB3C6"
+  },
+  "--odsv-glass-scene-wave-2": {
+   "path": "glass.scene.wave-2",
+   "type": "color",
+   "description": "Welle Mitte",
+   "dark": "#6B3230",
+   "light": "#FFCBA4"
+  },
+  "--odsv-glass-scene-wave-3": {
+   "path": "glass.scene.wave-3",
+   "type": "color",
+   "description": "Welle hinten",
+   "dark": "#1D3F73",
+   "light": "#A9D3F5"
+  },
+  "--odsv-glass-scene-light": {
+   "path": "glass.scene.light",
+   "type": "color",
+   "description": "weiches Licht am Horizont",
+   "dark": "#2B4C86",
+   "light": "#FFF1E0"
+  },
+  "--odsv-glass-content-matte": {
+   "path": "glass.content.matte",
+   "type": "color",
+   "description": "Karte im Einstieg: mattes Glas über der Szene",
+   "dark": "#0D1426B8",
+   "light": "#FFFFFFC7"
+  },
+  "--odsv-glass-content-solid": {
+   "path": "glass.content.solid",
+   "type": "color",
+   "description": "Menü, Sheet, untere Leiste: fast deckend",
+   "dark": "#10182CEB",
+   "light": "#FFFFFFE6"
+  },
+  "--odsv-glass-control-base": {
+   "path": "glass.control.base",
+   "type": "color",
+   "description": "Bedienung auf Arbeitsflächen",
+   "dark": "#1E2A48A8",
+   "light": "#CCD9E88A"
+  },
+  "--odsv-glass-control-hover": {
+   "path": "glass.control.hover",
+   "type": "color",
+   "description": "Bedienung auf Arbeitsflächen, Hover",
+   "dark": "#3442629E",
+   "light": "#BECDDFB8"
+  },
+  "--odsv-glass-control-scene": {
+   "path": "glass.control.scene",
+   "type": "color",
+   "description": "Bedienung über der Szene",
+   "dark": "#121B31A8",
+   "light": "#FFFFFF85"
+  },
+  "--odsv-glass-control-scene-hover": {
+   "path": "glass.control.scene-hover",
+   "type": "color",
+   "description": "Bedienung über der Szene, Hover",
+   "dark": "#3442629E",
+   "light": "#FFFFFFBD"
+  },
+  "--odsv-glass-well-base": {
+   "path": "glass.well.base",
+   "type": "color",
+   "description": "Mulde: Bedienung in einer Fläche, statt Glas auf Glas",
+   "dark": "#FFFFFF17",
+   "light": "#0E1E3412"
+  },
+  "--odsv-glass-well-hover": {
+   "path": "glass.well.hover",
+   "type": "color",
+   "description": "Mulde, Hover",
+   "dark": "#FFFFFF29",
+   "light": "#0E1E341F"
+  },
+  "--odsv-glass-lens": {
+   "path": "glass.lens",
+   "type": "color",
+   "description": "Auswahl im Umschalter und in der Navigation",
+   "dark": "#FFFFFF38",
+   "light": "#FFFFFFEB"
+  },
+  "--odsv-glass-edge-bright": {
+   "path": "glass.edge.bright",
+   "type": "color",
+   "description": "Lichtkante oben links und unten rechts",
+   "dark": "#FFFFFF6B",
+   "light": "#FFFFFFF2"
+  },
+  "--odsv-glass-edge-soft": {
+   "path": "glass.edge.soft",
+   "type": "color",
+   "description": "umlaufende Kante",
+   "dark": "#FFFFFF1F",
+   "light": "#FFFFFF73"
+  },
+  "--odsv-glass-blur-content": {
+   "path": "glass.blur.content",
+   "type": "dimension",
+   "description": "Unschärfe hinter matten Karten",
+   "dark": "34px"
+  },
+  "--odsv-glass-blur-control": {
+   "path": "glass.blur.control",
+   "type": "dimension",
+   "description": "Unschärfe hinter Bedienung",
+   "dark": "10px"
+  },
+  "--odsv-glass-blur-bar": {
+   "path": "glass.blur.bar",
+   "type": "dimension",
+   "description": "Unschärfe hinter Top-Bar und Seitenleiste",
+   "dark": "18px"
+  },
+  "--odsv-glass-saturate-content": {
+   "path": "glass.saturate.content",
+   "type": "number",
+   "description": "Sättigung hinter Karten",
+   "dark": 1.4,
+   "light": 1.5
+  },
+  "--odsv-glass-saturate-control": {
+   "path": "glass.saturate.control",
+   "type": "number",
+   "description": "Sättigung hinter Bedienung",
+   "dark": 1.7
+  },
+  "--odsv-glass-dim-content": {
+   "path": "glass.dim.content",
+   "type": "number",
+   "description": "Helligkeit hinter Karten",
+   "dark": 0.62,
+   "light": 1
+  },
+  "--odsv-glass-dim-control": {
+   "path": "glass.dim.control",
+   "type": "number",
+   "description": "Helligkeit hinter Bedienung",
+   "dark": 0.7,
+   "light": 1.04
+  },
+  "--odsv-glass-shadow-control": {
+   "path": "glass.shadow.control",
+   "type": "shadow",
+   "description": "Schwebende Bedienung",
+   "dark": {
+    "color": "#00000099",
+    "offsetX": "0px",
+    "offsetY": "12px",
+    "blur": "34px",
+    "spread": "-8px"
+   },
+   "light": {
+    "color": "#0A285047",
+    "offsetX": "0px",
+    "offsetY": "10px",
+    "blur": "30px",
+    "spread": "-8px"
+   }
+  },
+  "--odsv-glass-shadow-content": {
+   "path": "glass.shadow.content",
+   "type": "shadow",
+   "description": "Karten im Material Glas",
+   "dark": {
+    "color": "#000000B2",
+    "offsetX": "0px",
+    "offsetY": "20px",
+    "blur": "48px",
+    "spread": "-22px"
+   },
+   "light": {
+    "color": "#0A285057",
+    "offsetX": "0px",
+    "offsetY": "18px",
+    "blur": "44px",
+    "spread": "-22px"
+   }
+  },
+  "--odsv-glass-shadow-lens": {
+   "path": "glass.shadow.lens",
+   "type": "shadow",
+   "description": "Auswahl",
+   "dark": {
+    "color": "#0A1E3C38",
+    "offsetX": "0px",
+    "offsetY": "1px",
+    "blur": "3px",
+    "spread": "0px"
+   }
+  },
+  "--odsv-glass-shadow-action": {
+   "path": "glass.shadow.action",
+   "type": "shadow",
+   "description": "Primär-Button",
+   "dark": {
+    "color": "#78560099",
+    "offsetX": "0px",
+    "offsetY": "10px",
+    "blur": "24px",
+    "spread": "-10px"
+   }
   }
  }
 }

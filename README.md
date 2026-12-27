@@ -1,6 +1,6 @@
-# ODSV – Design-System v1.4.0
+# ODSV – Design-System v2.0.0
 
-Dunkel, gesperrte Versalien, ein gelber Akzent. Für Websites, Dashboards und Präsentationen.
+Bedienung aus Glas, deckende Karten, Gelb nur für die Hauptaktion. Für Websites, Dashboards und Präsentationen. Den Stil bis 1.x (dunkel, gesperrte Versalien) gibt es weiter: `<html data-material="classic">`; Folien nutzen ihn immer.
 
 **AI-Agents beginnen mit [`AGENTS.md`](AGENTS.md)**, Menschen mit der Referenzseite `web/index.html` und [`SPEC.md`](SPEC.md).
 
@@ -23,15 +23,20 @@ Beiträge per Zweig und Pull Request nach [`CONTRIBUTING.md`](CONTRIBUTING.md). 
 
 ## Releasenotes
 
-Aktuelle Version: **1.4.0** (02.12.2026). Details in [`SPEC.md`](SPEC.md) Kapitel 14, jede Version ist als Git-Tag (`v1.2.0` usw.) abrufbar.
+Aktuelle Version: **2.0.0** (27.12.2026). Details in [`SPEC.md`](SPEC.md) Kapitel 14, jede Version ist als Git-Tag (`v1.2.0` usw.) abrufbar.
 
 | Version | Datum | Was ist neu |
 |---|---|---|
-| **1.4.0** | 02.12.2026 | Agent-CLI `tools/odsv.py` (build, search, component, chart) und Vibe-Tests in `tests/vibe/`, die messen, wie gut Agents mit ODSV bauen. Keine Token-Änderung |
+| **2.0.0** | 27.12.2026 | **Glas ist der neue Standard im Web:** durchscheinende Bedienung, deckende Karten, normale Schreibweise, Pink als erste Diagrammfarbe, Himmel für Einstiege. Bestehende Seiten ändern ihr Aussehen; `<html data-material="classic">` behält den bisherigen Stil. Folien und Druck unverändert |
+| 1.4.0 | 02.12.2026 | Agent-CLI `tools/odsv.py` (build, search, component, chart) und Vibe-Tests in `tests/vibe/`, die messen, wie gut Agents mit ODSV bauen. Keine Token-Änderung |
 | 1.3.0 | 30.11.2026 | Dashboards mit Detailseiten: Vorlage `templates/detail.html`, Pager, Seitenrhythmus, Muster „Offene Fragen“, Status-KPI; Korrekturen für Fakten-Karte, Badge und Wortmarke; Einzeldatei mit `tools/inline.js`. Keine Token-Änderung |
 | 1.2.0 | 23.11.2026 | Themen-Signet Schwarm (`odsv-signet-swarm`, Gruppe Technik). Keine Token-Änderung |
 | 1.1.0 | 17.11.2026 | Analyse-Diagramme: zehn neue Formen in `odsv-charts.js` mit Tastatur, Tabellenansicht und Legende als Schalter. Keine Token-Änderung |
 | 1.0.0 | 17.11.2026 | Erste Fassung: Tokens, Komponenten, helles Theme, Folienvorlage mit 16 Layouts, 17 Signets |
+
+## Bestehende Anwendungen umstellen
+
+`python3 tools/migrate.py PFAD` zeigt, welche ODSV-Dateien ein Projekt nutzt und was zu tun ist. Mit `--to KOPIE` entsteht eine umgestellte Vorschau, mit `--write` wird umgestellt (mit Sicherung), mit `--undo` geht es zurück. Themes für andere Programme lesen `tokens/theme-glass.css`. Anleitung: [`MIGRATION.md`](MIGRATION.md).
 
 ## Website
 
