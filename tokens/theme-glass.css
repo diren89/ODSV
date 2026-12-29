@@ -1,28 +1,28 @@
-/* odsv:theme-glass v2.2.1 */
-/* ODSV Theme-Tokens Glas v2.2.1 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nur für Themes anderer Programme; Webseiten binden tokens.css ein. */
+/* odsv:theme-glass v2.3.0 */
+/* ODSV Theme-Tokens Glas v2.3.0 – ERZEUGT aus tokens.json (tools/build_tokens.py). Nur für Themes anderer Programme; Webseiten binden tokens.css ein. */
 :root, [data-theme="dark"] {
   color-scheme: dark;
-  --odsv-color-bg-base: #070D1C;
-  --odsv-color-bg-subtle: #0B1325;
+  --odsv-color-bg-base: #141517;
+  --odsv-color-bg-subtle: #1A1B1D;
   --odsv-color-bg-stage: #050505;
   --odsv-color-bg-inverse: #FFFFFF;
-  --odsv-color-surface-1: #131C33;
-  --odsv-color-surface-2: #252D43;
-  --odsv-color-surface-3: #303950;
-  --odsv-color-surface-overlay: #10182CEB;
+  --odsv-color-surface-1: #212224;
+  --odsv-color-surface-2: #303133;
+  --odsv-color-surface-3: #3D3D40;
+  --odsv-color-surface-overlay: #1F1F21EB;
   --odsv-color-surface-bar: #000000B8;
   --odsv-color-surface-scrim: #00000099;
   --odsv-color-surface-inverse: #F2F2F7;
   --odsv-color-border-subtle: #FFFFFF21;
   --odsv-color-border-strong: #FFFFFF47;
-  --odsv-color-border-control: #8E9AB0;
+  --odsv-color-border-control: #999A9C;
   --odsv-color-border-active: #FFFFFF47;
   --odsv-color-border-inverse: #FFFFFF;
   --odsv-color-text-primary: #FFFFFF;
-  --odsv-color-text-body: #E8ECF4;
-  --odsv-color-text-secondary: #D3DAE7;
-  --odsv-color-text-muted: #B9C3D4;
-  --odsv-color-text-faint: #A9B4C7;
+  --odsv-color-text-body: #EBECEE;
+  --odsv-color-text-secondary: #D9DADC;
+  --odsv-color-text-muted: #C2C2C4;
+  --odsv-color-text-faint: #B3B4B6;
   --odsv-color-text-disabled: #636366;
   --odsv-color-text-inverse: #000000;
   --odsv-color-text-link: var(--odsv-color-text-primary);
@@ -111,7 +111,7 @@
   --odsv-dataviz-categorical-6: #B9A1FF;
   --odsv-dataviz-categorical-7: #8FD46A;
   --odsv-dataviz-neutral: #8E8E93;
-  --odsv-dataviz-context: #7D8AA3;
+  --odsv-dataviz-context: #87878A;
   --odsv-dataviz-highlight: #FF7FA8;
   --odsv-dataviz-sequential-1: #5C5216;
   --odsv-dataviz-sequential-2: #7C6F1E;
@@ -398,18 +398,18 @@
   --odsv-z-tooltip: 85;
   --odsv-z-toast: 90;
   --odsv-z-skip: 100;
-  --odsv-glass-scene-sky-1: #050B1C;
-  --odsv-glass-scene-sky-2: #12315C;
-  --odsv-glass-scene-wave-1: #5E1F4E;
-  --odsv-glass-scene-wave-2: #6B3230;
-  --odsv-glass-scene-wave-3: #1D3F73;
-  --odsv-glass-scene-light: #2B4C86;
-  --odsv-glass-content-matte: #121B31;
-  --odsv-glass-content-solid: #16213A;
-  --odsv-glass-control-base: #1C2844;
-  --odsv-glass-control-hover: #2A3859;
-  --odsv-glass-control-scene: #1C2844;
-  --odsv-glass-control-scene-hover: #2A3859;
+  --odsv-glass-scene-sky-1: #0B0B0D;
+  --odsv-glass-scene-sky-2: #222325;
+  --odsv-glass-scene-wave-1: #3F4042;
+  --odsv-glass-scene-wave-2: #202022;
+  --odsv-glass-scene-wave-3: #3A3A3D;
+  --odsv-glass-scene-light: #3F4042;
+  --odsv-glass-content-matte: #1C1C1E;
+  --odsv-glass-content-solid: #1F1F21;
+  --odsv-glass-control-base: #2A2A2D;
+  --odsv-glass-control-hover: #3D3D40;
+  --odsv-glass-control-scene: #2A2A2D;
+  --odsv-glass-control-scene-hover: #3D3D40;
   --odsv-glass-well-base: #FFFFFF17;
   --odsv-glass-well-hover: #FFFFFF29;
   --odsv-glass-lens: #FFFFFF38;
@@ -433,7 +433,7 @@
   --odsv-glass-dim-control: 0.7;
   --odsv-glass-shadow-control: 0px 12px 34px -8px #00000099;
   --odsv-glass-shadow-content: 0px 20px 48px -22px #000000B2;
-  --odsv-glass-shadow-lens: 0px 1px 3px 0px #0A1E3C38;
+  --odsv-glass-shadow-lens: 0px 1px 3px 0px #15161838;
   --odsv-glass-shadow-action: 0px 10px 24px -10px #78560099;
 }
 [data-theme="light"] {
@@ -453,35 +453,35 @@
   --odsv-dataviz-axis-text: var(--odsv-color-text-faint);
   --odsv-dataviz-label: var(--odsv-color-text-secondary);
   --odsv-dataviz-gap: var(--odsv-color-surface-1);
-  --odsv-color-bg-base: #E9F0F7;
-  --odsv-color-bg-subtle: #E1EAF3;
+  --odsv-color-bg-base: #EEEFF1;
+  --odsv-color-bg-subtle: #E8E9EB;
   --odsv-color-surface-1: #FFFFFF;
-  --odsv-color-surface-2: #EEF0F1;
-  --odsv-color-surface-3: #E2E4E7;
+  --odsv-color-surface-2: #EFF0F2;
+  --odsv-color-surface-3: #E3E4E6;
   --odsv-color-surface-overlay: #FFFFFFE6;
-  --odsv-color-border-subtle: #0E1E341C;
-  --odsv-color-border-strong: #0E1E343D;
-  --odsv-color-border-control: #5F6B7C;
-  --odsv-color-text-body: #1B2738;
-  --odsv-color-text-secondary: #2F3C50;
-  --odsv-color-text-muted: #435065;
-  --odsv-color-text-faint: #4C596D;
+  --odsv-color-border-subtle: #1D1E1F1C;
+  --odsv-color-border-strong: #1D1E1F3D;
+  --odsv-color-border-control: #696A6C;
+  --odsv-color-text-body: #262628;
+  --odsv-color-text-secondary: #3B3B3D;
+  --odsv-color-text-muted: #4F4F51;
+  --odsv-color-text-faint: #58585A;
   --odsv-color-status-success-text: #0F5F27;
   --odsv-color-status-warning-text: #713F00;
   --odsv-color-status-danger-text: #B00E28;
   --odsv-color-list-marker: #D42465;
   --odsv-dataviz-categorical-1: #D42465;
   --odsv-dataviz-categorical-3: #8A6A00;
-  --odsv-dataviz-context: #7C8BA0;
+  --odsv-dataviz-context: #898A8C;
   --odsv-dataviz-highlight: #D42465;
-  --odsv-dataviz-grid: #0E1E341F;
-  --odsv-dataviz-axis: #0E1E344C;
-  --odsv-glass-content-matte: #FAFCFE;
+  --odsv-dataviz-grid: #1D1E1F1F;
+  --odsv-dataviz-axis: #1D1E1F4C;
+  --odsv-glass-content-matte: #FBFBFD;
   --odsv-glass-content-solid: #FFFFFF;
   --odsv-glass-control-base: #FFFFFF;
-  --odsv-glass-control-hover: #EEF4F9;
+  --odsv-glass-control-hover: #F3F3F5;
   --odsv-glass-control-scene: #FFFFFF;
-  --odsv-glass-control-scene-hover: #EEF4F9;
+  --odsv-glass-control-scene-hover: #F3F3F5;
   --odsv-color-bg-stage: #F5F5F7;
   --odsv-color-bg-inverse: #000000;
   --odsv-color-surface-bar: #FFFFFFCC;
@@ -489,7 +489,7 @@
   --odsv-color-surface-inverse: #1D1D1F;
   --odsv-color-border-active: #00000059;
   --odsv-color-border-inverse: #000000;
-  --odsv-color-text-primary: #0B1524;
+  --odsv-color-text-primary: #141516;
   --odsv-color-text-disabled: #A1A1A6;
   --odsv-color-text-inverse: #FFFFFF;
   --odsv-color-accent-hover: #FFF07A;
@@ -522,7 +522,7 @@
   --odsv-color-status-info-subtle: #1F5FC41A;
   --odsv-color-status-info-border: #1F5FC480;
   --odsv-color-status-info-on: #FFFFFF;
-  --odsv-color-focus-ring: #0B1524;
+  --odsv-color-focus-ring: #141516;
   --odsv-color-focus-ring-on-accent: #000000;
   --odsv-color-progress-track: #00000078;
   --odsv-color-progress-track-current: #00000099;
@@ -564,14 +564,14 @@
   --odsv-shadow-glow-accent: 0px 0px 0px 2px #8A720066;
   --odsv-shadow-glow-danger: 0px 0px 0px 2px #C8102E66;
   --odsv-shadow-text-on-stage: 0px 1px 8px 0px #FFFFFF;
-  --odsv-glass-scene-sky-1: #6FB4EE;
-  --odsv-glass-scene-sky-2: #CBE5F8;
-  --odsv-glass-scene-wave-1: #FFB3C6;
-  --odsv-glass-scene-wave-2: #FFCBA4;
-  --odsv-glass-scene-wave-3: #A9D3F5;
-  --odsv-glass-scene-light: #FFF1E0;
-  --odsv-glass-well-base: #0E1E3412;
-  --odsv-glass-well-hover: #0E1E341F;
+  --odsv-glass-scene-sky-1: #CFCFD1;
+  --odsv-glass-scene-sky-2: #E9E9EC;
+  --odsv-glass-scene-wave-1: #D2D2D5;
+  --odsv-glass-scene-wave-2: #EEEEF1;
+  --odsv-glass-scene-wave-3: #D8D9DB;
+  --odsv-glass-scene-light: #F6F7F9;
+  --odsv-glass-well-base: #1D1E1F12;
+  --odsv-glass-well-hover: #1D1E1F1F;
   --odsv-glass-lens: #FFFFFFEB;
   --odsv-glass-edge-bright: #FFFFFFF2;
   --odsv-glass-edge-soft: #FFFFFF73;
@@ -586,8 +586,8 @@
   --odsv-glass-saturate-content: 1.5;
   --odsv-glass-dim-content: 1;
   --odsv-glass-dim-control: 1.04;
-  --odsv-glass-shadow-control: 0px 10px 30px -8px #0A285047;
-  --odsv-glass-shadow-content: 0px 18px 44px -22px #0A285057;
+  --odsv-glass-shadow-control: 0px 10px 30px -8px #15161838;
+  --odsv-glass-shadow-content: 0px 18px 44px -22px #1516184D;
 }
 @media (prefers-reduced-motion: reduce) {
   :root, [data-theme] {

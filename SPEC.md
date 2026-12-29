@@ -1,4 +1,4 @@
-# ODSV – Design-System, Spezifikation v2.2.1
+# ODSV – Design-System, Spezifikation v2.3.0
 
 Stand 17.11.2026 · Quelle der Wahrheit für Werte: `tokens/tokens.json` · Diese Datei beschreibt Regeln, nicht Werte. Wo beides steht, gilt das Token.
 
@@ -69,16 +69,16 @@ Die Werte gelten im Web. Abweichende Werte für classic und Folien stehen in `ca
 
 | Rolle | Token | Wert | Einsatz |
 |---|---|---|---|
-| Grund | `color.bg.base` | #070D1C | Seite, Folie |
-| Grund abgesetzt | `color.bg.subtle` | #0B1325 | Signet-Karte, abgesetzte Sektion |
+| Grund | `color.bg.base` | #141517 | Seite, Folie |
+| Grund abgesetzt | `color.bg.subtle` | #1A1B1D | Signet-Karte, abgesetzte Sektion |
 | Bühne | `color.bg.stage` | #050505 | 3D, Explosionszeichnung, Vollbild-Diagramm |
-| Karte 1 | `color.surface.1` | #131C33 | Karte |
-| Karte 2 | `color.surface.2` | #252D43 | Karte in Karte, Hover |
-| Karte 3 | `color.surface.3` | #303950 | gedrückt, ausgewählte Zeile |
+| Karte 1 | `color.surface.1` | #212224 | Karte |
+| Karte 2 | `color.surface.2` | #303133 | Karte in Karte, Hover |
+| Karte 3 | `color.surface.3` | #3D3D40 | gedrückt, ausgewählte Zeile |
 | Rand dekorativ | `color.border.subtle` | #FFFFFF21 | Kartenrand, Trennlinie |
 | Rand betont | `color.border.strong` | #FFFFFF47 | Label-Pille, Tabellenkopf-Linie |
-| Rand Bedienelement | `color.border.control` | #8E9AB0 | Formularfeld, Checkbox |
-| Text 1–5 | `color.text.primary / body / secondary / muted / faint` | #FFFFFF / #E8ECF4 / #D3DAE7 / #B9C3D4 / #A9B4C7 | Headline · Fließtext · Eyebrow/Label · Zweitsatz · Fußnote |
+| Rand Bedienelement | `color.border.control` | #999A9C | Formularfeld, Checkbox |
+| Text 1–5 | `color.text.primary / body / secondary / muted / faint` | #FFFFFF / #EBECEE / #D9DADC / #C2C2C4 / #B3B4B6 | Headline · Fließtext · Eyebrow/Label · Zweitsatz · Fußnote |
 | Text deaktiviert | `color.text.disabled` | #636366 | nie für Information |
 | Akzent Fläche | `color.accent.fill` → `fill-end` | #FFE94D → #F5D400 | Primär-Button (Verlauf `gradient.action-primary`) |
 | Akzent Hover / Pressed | `color.accent.hover / pressed` | #FFF07A / #E6C800 | Zustände |
@@ -108,14 +108,14 @@ Ergänzung für Druck und helle Umgebungen, nicht der Normalfall.
 
 | Rolle | Wert hell | Anmerkung |
 |---|---|---|
-| Grund / Karte 1 / 2 / 3 | #E9F0F7 / #FFFFFF / #EEF0F1 / #E2E4E7 | |
-| Rand dekorativ / betont / Bedienelement | #0E1E341C / #0E1E343D / #5F6B7C | |
-| Text 1–5 | #0B1524 / #1B2738 / #2F3C50 / #435065 / #4C596D | |
+| Grund / Karte 1 / 2 / 3 | #EEEFF1 / #FFFFFF / #EFF0F2 / #E3E4E6 | |
+| Rand dekorativ / betont / Bedienelement | #1D1E1F1C / #1D1E1F3D / #696A6C | |
+| Text 1–5 | #141516 / #262628 / #3B3B3D / #4F4F51 / #58585A | |
 | Akzent Fläche | #FFE94D | bleibt; Schatten und Lichtkante trennen den Primär-Button vom Grund (im Material classic 1-px-Rand #8A7200) |
 | Akzent Text / Linie | #6B5800 / #8A7200 | **Gelb auf Weiß hat 1,23:1 und ist verboten** |
 | Sekundär-Button | #1D1D1F mit weißer Schrift | kehrt sich um |
 | Status Erfolg / Warnung / Fehler / Info | #146C2E / #804900 / #C8102E / #1F5FC4 (als Text #0F5F27 / #713F00 / #B00E28 / #1B52AB) | dunkle Stufen, weiße Schrift auf `base` |
-| Fokusring | #0B1524 | Gelb trägt auf Weiß nicht |
+| Fokusring | #141516 | Gelb trägt auf Weiß nicht |
 
 **Druck** (`@media print`) schaltet unabhängig vom gesetzten Theme auf Hell und zusätzlich: alle Karten weiß mit Rand #86868B, keine Schatten, Fließtext schwarz, Schriftgrößen in pt (17 px → 11 pt). Top-Bar, Bottom-Sheets, 3D-Bühnen und Bedienelemente werden ausgeblendet; Akkordeons gedruckt geöffnet; Link-Ziele hinter dem Linktext ausgeschrieben.
 
@@ -125,20 +125,20 @@ Berechnet mit `tools/check_tokens.py` (relative Leuchtdichte nach WCAG, transpar
 
 | Vordergrund | Dunkel | Hell | Soll |
 |---|---|---|---|
-| `text.primary` | 19,38 / 16,91 / 13,68 | 15,93 / 18,31 / 16,02 | ≥ 4,5 |
-| `text.body` | 16,37 / 14,28 / 11,55 | 13,11 / 15,07 / 13,18 | ≥ 4,5 |
-| `text.secondary` | 13,80 / 12,04 / 9,74 | 9,70 / 11,15 / 9,76 | ≥ 4,5 |
-| `text.muted` | 10,91 / 9,52 / 7,70 | 7,10 / 8,16 / 7,14 | ≥ 4,5 |
-| `text.faint` | 9,27 / 8,09 / 6,54 | 6,18 / 7,10 / 6,21 | ≥ 4,5 |
-| `accent.text` | 15,71 / 13,70 / 11,08 | 6,05 / 6,95 / 6,08 | ≥ 4,5 |
-| `accent.line` | 15,71 / 13,70 / 11,08 | 4,07 / 4,68 / 4,09 | ≥ 3 |
-| `status.success.text` | 11,26 / 9,82 / 7,94 | 6,80 / 7,82 / 6,84 | ≥ 4,5 |
-| `status.warning.text` | 10,87 / 9,48 / 7,67 | 7,57 / 8,70 / 7,61 | ≥ 4,5 |
-| `status.danger.text` | 9,24 / 8,06 / 6,52 | 6,22 / 7,14 / 6,25 | ≥ 4,5 |
-| `status.danger.base` (Icon, Rand) | 5,69 / 4,96 / 4,02 | 5,12 / 5,88 / 5,15 | ≥ 3 |
-| `status.info.text` | 11,27 / 9,83 / 7,95 | 6,43 / 7,39 / 6,46 | ≥ 4,5 |
-| `border.control` (zusätzlich Karte 3) | 6,83 / 5,96 / 4,82 / 4,05 | 4,71 / 5,41 / 4,73 / 4,25 | ≥ 3 |
-| `lineart.dim` | 5,95 / 5,19 / 4,20 | 4,41 / 5,07 / 4,44 | ≥ 3 |
+| `text.primary` | 18,27 / 15,92 / 13,02 | 15,89 / 18,28 / 16,03 | ≥ 4,5 |
+| `text.body` | 15,46 / 13,47 / 11,02 | 13,13 / 15,10 / 13,25 | ≥ 4,5 |
+| `text.secondary` | 13,06 / 11,38 / 9,31 | 9,71 / 11,18 / 9,80 | ≥ 4,5 |
+| `text.muted` | 10,27 / 8,95 / 7,32 | 7,10 / 8,17 / 7,17 | ≥ 4,5 |
+| `text.faint` | 8,81 / 7,67 / 6,28 | 6,17 / 7,10 / 6,22 | ≥ 4,5 |
+| `accent.text` | 14,80 / 12,90 / 10,55 | 6,04 / 6,95 / 6,10 | ≥ 4,5 |
+| `accent.line` | 14,80 / 12,90 / 10,55 | 4,07 / 4,68 / 4,10 | ≥ 3 |
+| `status.success.text` | 10,61 / 9,25 / 7,56 | 6,79 / 7,82 / 6,86 | ≥ 4,5 |
+| `status.warning.text` | 10,24 / 8,93 / 7,30 | 7,56 / 8,70 / 7,63 | ≥ 4,5 |
+| `status.danger.text` | 8,71 / 7,59 / 6,21 | 6,21 / 7,14 / 6,27 | ≥ 4,5 |
+| `status.danger.base` (Icon, Rand) | 5,36 / 4,67 / 3,82 | 5,11 / 5,88 / 5,16 | ≥ 3 |
+| `status.info.text` | 10,62 / 9,25 / 7,57 | 6,42 / 7,39 / 6,48 | ≥ 4,5 |
+| `border.control` (zusätzlich Karte 3) | 6,49 / 5,65 / 4,62 / 3,84 | 4,71 / 5,41 / 4,75 / 4,26 | ≥ 3 |
+| `lineart.dim` | 5,60 / 4,88 / 3,99 | 4,41 / 5,07 / 4,45 | ≥ 3 |
 
 Die folgenden Paare sind im Material classic gerechnet; die Entsprechungen im Glas prüft `check_tokens.py` mit denselben Sollwerten.
 
@@ -172,13 +172,14 @@ Glas gilt auf jeder Seite ohne weiteres Attribut, in beiden Themes und auch in T
 
 | Fläche | Grund | Karten | Bedienung | Wofür |
 |---|---|---|---|---|
-| Arbeit (Standard) | ruhig getönt: #E9F0F7 hell, #070D1C dunkel | deckend: #FFFFFF / #131C33 | Glas | Dashboard, Detailseite, Lesetext |
-| Einstieg (`.odsv-scene`) | Himmel mit weichem Licht und drei Wellen | mattes Glas | Glas | Website-Kopf, Schluss |
+| Arbeit (Standard) | ruhiges Grau: #EEEFF1 hell, #141517 dunkel | deckend: #FFFFFF / #212224 | Glas | Dashboard, Detailseite, Lesetext |
+| Einstieg (`.odsv-scene`) | Graphit (hell: Silber) mit weichem Licht und drei grauen Wellen | mattes Glas | Glas | Website-Kopf, Schluss |
 
 **Regeln**
 
 - **Glas trägt Bedienung, nicht Inhalt.** Top-Bar, Seitenleiste, Umschalter, Pillen und Nebenbuttons sind durchscheinend. Karten, Diagramme und Tabellen bleiben auf Arbeitsflächen deckend.
 - **Nie Glas auf Glas.** Bedienung in einer Karte oder Leiste wird zur Mulde (`glass.well.*`). Das erledigt `odsv.css`.
+- **Flächen sind grau, Farbe hat eine Aufgabe.** Grund, Karten, Bedienung und Szene sind Graphit bzw. Silber mit einem Hauch Kühle. Farbe tragen nur Signet, Hauptaktion, Status, Listenpunkte und Daten. Blau steht nur für Daten (`dv-2`, `div-neg`) und den Status Info.
 - **Gelb gehört der Hauptaktion.** Auswahl ist eine helle Lupe (`glass.lens`). In Diagrammen führt Pink (`dv-1`), Gold übernimmt `dv-3`.
 - **Höchstens zwei Szenen je Seite,** nie auf Dashboards oder Detailseiten. `--scene-x` stellt das Licht, `--scene-y` die Höhe der Wellen. Kein Signet und kein Muster als Hintergrund.
 - **Schrift:** normale Schreibweise, enge Laufweite; Headlines bis ca. 44 Zeichen.
@@ -1145,6 +1146,8 @@ Semantische Versionierung `MAJOR.MINOR.PATCH`, Stand in `tokens.json → $extens
 - Entfernte Tokens bleiben eine MINOR-Version lang als Alias mit `$deprecated` erhalten.
 - Jede Änderung besteht `check_tokens.py`, bevor sie veröffentlicht wird.
 - Produkte nennen die verwendete Version (Kommentar in der CSS-Datei, Notizfeld im Folienmaster).
+
+**v2.3.0 (29.12.2026)** – Graphit statt Blau im Material Glas. Grund, Karten, Bedienung, Ränder und Textstufen sind neutrales, minimal kühles Dunkelgrau (Grund #141517, Karte #212224), im hellen Theme Silbergrau (Grund #EEEFF1). Die Szene zeigt graue Wellen mit weichem Verlauf statt Himmel, Pflaume und Rost. Auch die deckenden Ersatzflächen für „Transparenz reduzieren“, „Kontrast erhöhen“ und Browser ohne Glas sind umgestellt. Blau bleiben die Datenfarben `dv-2` und `div-neg` sowie der Status Info. Token-Namen, Rollen, Klassen und Markup sind unverändert; classic, Druck und Folien ebenso. MINOR statt PATCH, weil jede Seite im Web sichtbar anders aussieht. Seiten mit eigener Kopie der Werte stellt `tools/migrate.py` um, eigene Themes nehmen die neue `tokens/theme-glass.css`.
 
 **v2.2.1 (27.12.2026)** – Korrekturen. `.odsv-textarea` nutzt im Material Glas `radius.inset` (18 px) statt der Pille, `.odsv-toast` `radius.card`, damit mehrzeiliger Text nicht an die Rundung stößt; einzeilige Felder und classic unverändert. Die Lade-Pille `.odsv-stage__loading` steht im Material Glas in normaler Schreibweise. `lint-html.js` warnt unter `auswahl` bei `.odsv-btn[aria-pressed]` und verweist auf `.odsv-segmented` und `.odsv-pill`.
 

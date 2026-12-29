@@ -1,6 +1,6 @@
 # ODSV – Anleitung für AI-Agents
 
-ODSV 2.2.1 ist ein markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Im Web gilt das Material Glas: durchscheinende Bedienung, deckende Karten, Headlines in normaler Schreibweise, Gelb nur für die Hauptaktion. Du musst dafür nichts einschalten. Folien und Druck nutzen den Stil classic (dunkel, gesperrte Versalien). Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
+ODSV 2.3.0 ist ein markenneutrales Design-System für **Websites, Dashboards und Präsentationen**. Im Web gilt das Material Glas: graue Flächen (Graphit, hell Silber), durchscheinende Bedienung, deckende Karten, Headlines in normaler Schreibweise, Gelb nur für die Hauptaktion. Du musst dafür nichts einschalten. Folien und Druck nutzen den Stil classic (dunkel, gesperrte Versalien). Diese Datei ist der Einstieg: Sie sagt, was du liest, was du baust und wie du prüfst. Menschen lesen `SPEC.md`.
 
 <!-- odsv-cli -->
 **Schnellster Einstieg:** `python3 tools/odsv.py build "<Zweck>"` nennt Vorlage, Komponenten, Diagrammformen, Signet und Prüfschritte für dein Vorhaben. Details ohne Volltext: `component <id>`, `chart <id>`, `search <Begriff>`, `list`; `--json` für Maschinen. Die CLI liest nur `catalog/`, braucht nur Python und fragt nie zurück. Die Regeln dieser Datei gelten weiter.
@@ -76,7 +76,7 @@ In Klammern steht die Regel-ID, die `tools/lint-html.js` meldet.
 10. Kein seitliches Scrollen bei 390 px (ueberlauf). Auf Touch sind alle Ziele mindestens 44 px groß (erledigt `odsv.css`).
 11. Icons dekorativ mit `aria-hidden="true"`, allein stehend mit Namen (icon). Höchstens eine gelbe Icon-Kachel je Ansicht (akzent).
 12. Wortmarke in der Top-Bar höchstens ca. 24 Zeichen; Seitentitel gehören in die Headline-Gruppe, Projekttitel nur mit `.odsv-brand--title` (wortmarke).
-13. Glas ist Standard, kein Attribut nötig. Kein Glas auf Glas; `.odsv-scene` (Himmel) höchstens zweimal, nur an Kopf und Schluss einer Website, nie auf Dashboards oder Detailseiten (material). `data-material="classic"` nur auf Wunsch und nur an `<html>`.
+13. Glas ist Standard, kein Attribut nötig. Kein Glas auf Glas; `.odsv-scene` (graue Wellen) höchstens zweimal, nur an Kopf und Schluss einer Website, nie auf Dashboards oder Detailseiten (material). `data-material="classic"` nur auf Wunsch und nur an `<html>`.
 
 ### 3.1 Meldung → Behebung
 
@@ -229,7 +229,7 @@ Zahlen: deutsches Format (1.284; 2,1), Einheit mit geschütztem Leerzeichen, „
 | Stand, Quellen, Impressum am Seitenende | `footer` |
 | nur vorlesen, Abstand oben, ausblenden, Druck | `utilities` |
 | Beschriftung auf Bild/3D | `label3d` |
-| durchscheinende Bedienung im Glas-Stil, Himmel hinter dem Seitenkopf | `glass` (Standard; Szene nur am Einstieg, SPEC 3.4) |
+| durchscheinende Bedienung im Glas-Stil, Wellen hinter dem Seitenkopf | `glass` (Standard; Szene nur am Einstieg, SPEC 3.4) |
 | Markenmoment | `signet` (einmal; Variante nach Kernthema: `#odsv-signet-ai`, `-network`, `-data`, `-code`, `-swarm`, `-mountains`, `-bike`, `-outdoor`, `-route`; im Zweifel Basis) |
 
 ## 8. Fertig, wenn

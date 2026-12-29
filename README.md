@@ -5,7 +5,7 @@
   </picture>
 </a>
 
-# ODSV – Design-System v2.2.1
+# ODSV – Design-System v2.3.0
 
 Bedienung aus Glas, deckende Karten, Gelb nur für die Hauptaktion. Für Websites, Dashboards und Präsentationen. Den Stil bis 1.x (dunkel, gesperrte Versalien) gibt es weiter: `<html data-material="classic">`; Folien nutzen ihn immer.
 
@@ -30,10 +30,11 @@ Beiträge per Zweig und Pull Request nach [`CONTRIBUTING.md`](CONTRIBUTING.md). 
 
 ## Releasenotes
 
-Aktuelle Version: **2.2.1** (27.12.2026). Details in [`SPEC.md`](SPEC.md) Kapitel 14, jede Version ist als Git-Tag (`v1.2.0` usw.) abrufbar.
+Aktuelle Version: **2.3.0** (29.12.2026). Details in [`SPEC.md`](SPEC.md) Kapitel 14, jede Version ist als Git-Tag (`v1.2.0` usw.) abrufbar.
 
 | Version | Datum | Was ist neu |
 |---|---|---|
+| **2.3.0** | 29.12.2026 | **Neue Grundfarbe:** Edles Dunkelgrau (Graphit) ersetzt im Web das Blau, im hellen Theme Silbergrau. Der Seitenkopf zeigt graue Wellen statt Himmel. Blau bleibt nur in Diagrammen und beim Status Info. Klassen und Markup sind unverändert; Folien, Druck und classic ebenso. |
 | **2.2.1** | 27.12.2026 | **Korrektur:** Mehrzeilige Eingabefelder und mehrzeilige Toasts haben im Glas-Stil normale Ecken statt einer Pillenform, die Lade-Pille steht in normaler Schreibweise. Die HTML-Prüfung warnt, wenn ein Button als Auswahl dient und den gewählten Zustand nicht zeigt. |
 | **2.2.0** | 27.12.2026 | **Neu:** Alle 18 Signets im Glas-Stil: feine Linie, Glasscheibe, Punkt, passend zum hellen und dunklen Theme. IDs und Markup bleiben gleich; Folien, Druck und classic behalten die bisherigen Zeichen. |
 | **2.1.0** | 27.12.2026 | **Neu:** Listenpunkte sind im Web pink statt gelb. Gelb steht damit nur noch für das, worauf es ankommt, zum Beispiel den Hauptbutton. |
