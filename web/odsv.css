@@ -1,4 +1,4 @@
-/* odsv:css v2.2.1 */
+/* odsv:css v2.3.0 */
 /* ==========================================================================
    ODSV v2.0 – Komponentenbibliothek (Web)
    Voraussetzung: tokens.css VOR dieser Datei einbinden.
@@ -1046,14 +1046,14 @@ button.odsv-legend__item { background: none; border: 0; padding: var(--odsv-spac
   .odsv-reveal, .odsv-tabpanel, .odsv-accordion__body { animation: none; }
 }
 
-/* Szene ohne Himmel (Material classic, Druck): eigenes Theme braucht eigenen Grund */
+/* Szene ohne Wellen (Material classic, Druck): eigenes Theme braucht eigenen Grund */
 .odsv-scene[data-theme] { background: var(--odsv-color-bg-base); }
 
 /* ---------- 12 Material Glas: Standard im Web (SPEC 3.4) ----------
    Gilt für jede Seite, außer <html data-material="classic"> (Stil bis 1.x, Abschnitte 1–11 allein). Im Druck wirkt es nicht.
    :where() hält die Spezifität bei einer Klasse, damit eigene Regeln weiter greifen.
    Zwei Flächen. ARBEIT (Standard): ruhiger Grund, deckende Karten, nur die Bedienung ist Glas.
-   EINSTIEG (.odsv-scene): Himmel, darauf Karten aus mattem Glas. Nie Glas auf Glas: in Flächen wird Bedienung zur Mulde. */
+   EINSTIEG (.odsv-scene): graue Wellen, darauf Karten aus mattem Glas. Nie Glas auf Glas: in Flächen wird Bedienung zur Mulde. */
 .odsv-glass { border-radius: var(--odsv-radius-pill); background: var(--odsv-color-surface-overlay); border: var(--odsv-border-width-hairline) solid var(--odsv-color-border-strong); }
 @media screen {
   :root:where(:not([data-material="classic"])), :root:where(:not([data-material="classic"])) [data-theme] { color: var(--odsv-color-text-body); background-color: var(--odsv-color-bg-base); scrollbar-color: var(--odsv-color-border-strong) transparent; }
